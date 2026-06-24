@@ -141,6 +141,8 @@ Signed production publish also requires a real platform admin identity and the p
 
 ### Superadmin Solution Builder
 
+The Superadmin solution builder is the operator-facing control plane for creating reusable accelerator apps. In this handoff, "app" means a tenant-scoped portal/network experience backed by a solution draft, a portal binding, release metadata, primitive run records, and optionally a Temporal provisioning workflow that packages durable artifacts.
+
 1. Open `/admin/accelerator/solutions`.
 2. Select or create a tenant.
 3. Create a solution draft.
@@ -149,12 +151,57 @@ Signed production publish also requires a real platform admin identity and the p
 6. Prepare signed publish intent.
 7. Publish release through Temporal.
 
+#### Controls And What They Do
+
+| Control | User-facing purpose | Backend/runtime effect |
+| --- | --- | --- |
+| Tenant selector | Choose which accelerator tenant owns the solution. | Passes `tenantSlug` through Superadmin route context and tenant auth checks. |
+| Create demo tenant | Create a test tenant from the Superadmin surface. | Calls admin tenant APIs, adds tenant option state, and prepares a tenant namespace for solution drafts. |
+| Verify domain | Confirm a custom tenant domain is ready. | Calls domain verification API and updates tenant domain readiness in the UI model. |
+| Create solution | Start a new app/portal solution draft. | `POST /api/admin/accelerator/solutions` builds and persists a `ClientPortalSolutionDraft`. |
+| Design workspace | Configure portal object class, widgets, source setup, questionnaire/design surfaces, and runtime copy. | Mutates solution draft state through `src/lib/accelerator/solutions/client-portal/*`. |
+| Source setup | Declare expected data sources such as Airtable, documents, or connector-backed inputs. | Produces connector/source summaries used by validation and publish preflight. |
+| Metric contracts | Define what the generated app must satisfy before release. | Saves solution metric contract state and feeds release readiness. |
+| Create portal | Bind the solution draft to an actual tenant portal. | Calls `/portal` route, creates or claims a portal create intent, then binds the draft to `portalId`. |
+| Prepare signed intent | Generate release-scoped evidence and required confirmation phrase. | Calls `/publish-intent`, builds signed evidence over tenant, operator, portal, connectors, access policy, and release metadata. |
+| Publish release | Execute signed publish through the accelerator runtime. | Calls `/publish`, verifies the signed intent, claims the draft, starts Temporal provisioning, persists release/runtime outputs, and returns generated app details. |
+
+#### Superadmin Request Flow
+
+```text
+Superadmin UI
+  -> workspace page loader
+  -> admin route context
+  -> solution draft service
+  -> validation / portal binding / publish intent
+  -> Temporal client
+  -> accelerator Temporal worker
+  -> state engine + artifact persistence
+  -> generated app / portal runtime outputs
+```
+
+The important safety feature is that production publish does not accept a loose boolean confirmation. The publish endpoint requires a signed publish intent whose evidence must match the current draft, portal, tenant, connector bindings, operator identity, access policy, and release hash. If any of that evidence drifts, publish fails before provisioning.
+
 Key files:
 
 - `src/components/dashboard/accelerator/solutions-builder/SuperAdminSolutionsDashboard.tsx`
 - `src/components/dashboard/accelerator/solutions-builder/SolutionReleaseReviewWorkspace.tsx`
+- `src/components/dashboard/accelerator/solutions-builder/SolutionReleaseProvisioning.ts`
+- `src/app/api/admin/accelerator/solutions/route.ts`
+- `src/app/api/admin/accelerator/solutions/[solutionSlug]/portal/route.ts`
+- `src/app/api/admin/accelerator/solutions/[solutionSlug]/publish-intent/route.ts`
 - `src/app/api/admin/accelerator/solutions/[solutionSlug]/publish/route.ts`
 - `src/lib/accelerator/solutions/client-portal-service.ts`
+- `src/lib/accelerator/solutions/client-portal/publish-intent.ts`
+- `src/lib/accelerator/solutions/client-portal/publisher.ts`
+- `src/lib/accelerator/solutions/client-portal/publisher-temporal.ts`
+
+#### What To Improve Next
+
+- Extract release-review network mutations into a controller hook/client module.
+- Add component tests for disabled publish states and signed-intent confirmation matching.
+- Make portal create and publish error states easier to distinguish in the UI.
+- Add a fully scripted seeded demo that proves the create-draft to Temporal-publish path.
 
 ### Primitive Runtime
 
@@ -170,6 +217,69 @@ Key files:
 - `scripts/accelerator-block-pocket-mcp-server.ts`
 - `src/lib/accelerator/orchestration/temporal/primitive-function-workflows.ts`
 
+### In-Code Accelerator BFN System
+
+The BFN accelerator is not just content in the database. A large part of the product behavior is encoded in TypeScript as tenant presets, widget contracts, directory renderers, RBAC rules, productization config, seed data, demo admin access, and BFN-specific runtime adapters. That in-code layer is what makes the `bfn-uoft` tenant behave like a polished accelerator workspace rather than a generic portal.
+
+#### Main Concepts
+
+| Concept | What it means | Where to look |
+| --- | --- | --- |
+| Tenant preset | Defines BFN as a specific accelerator product shape: pages, labels, widgets, source profiles, notification presets, and branding. | `src/lib/accelerator/productization/tenant-presets.ts` |
+| Product config | Resolves tenant-specific behavior from database config plus preset defaults. | `src/lib/accelerator/productization/tenant-product-config.ts` |
+| BFN access/RBAC | Controls demo admin, mentor/member scope, and accessible portal/member relationships. | `src/lib/accelerator/bfn/rbac.ts`, `src/lib/accelerator/bfn/demo-admin-access.ts` |
+| Directory renderer | Turns tenant/member/portal state into the public/private BFN directory surface. | `src/lib/accelerator/network-directory/*` |
+| Portfolio shell | Renders founder/member profiles with BFN widget layout and editable surfaces. | `src/components/accelerator/shell/*`, `src/lib/accelerator/portfolio/*` |
+| Widget registry | Defines the BFN widgets and their render modules. | `src/lib/widgets/registry.ts`, `src/components/accelerator/portfolio/*` |
+| Demo founders | Provides synthetic BFN founder/member data for local demos and tests. | `src/lib/accelerator/demo/bfn-demo-founders.ts`, `scripts/seed-bfn-demo-founders.ts` |
+| Tenant automation | Handles Airtable tenant intake and portal provisioning support. | `src/lib/accelerator/bfn/tenant-intake-automation.ts` |
+
+#### BFN Request Flow
+
+```text
+Route: /bfn-uoft/directory
+  -> tenant slug resolution
+  -> product preset/config resolution
+  -> auth/RBAC and demo-admin checks
+  -> tenant portfolio index / portal data
+  -> directory render model
+  -> BFN directory React components
+```
+
+Dashboard routes follow the same tenant/product config idea, but render operator/admin workspace pages under `/bfn-uoft/dashboard/*`. The pages are enabled by the accelerator tenant preset rather than hard-coded one-off routes for BFN.
+
+#### Why BFN Is In Code
+
+The BFN path is encoded in code for three reasons:
+
+1. **Repeatability:** the same preset can seed or rehydrate a tenant consistently.
+2. **Runtime safety:** RBAC, widget visibility, page availability, and source mappings are reviewed in code and covered by tests.
+3. **Productization:** BFN acts as the reference implementation for generalized accelerator/network apps. The Superadmin solution builder should eventually create more BFN-like apps without adding BFN-specific forks.
+
+#### BFN Files To Read First
+
+- `src/lib/accelerator/productization/tenant-presets.ts`
+- `src/lib/accelerator/productization/bfn-tenant-config.ts`
+- `src/lib/accelerator/productization/tenant-product-config.ts`
+- `src/lib/accelerator/bfn/pages.tsx`
+- `src/lib/accelerator/bfn/rbac.ts`
+- `src/lib/accelerator/bfn/demo-admin-access.ts`
+- `src/lib/accelerator/network-directory/render-workspace-directory-page.tsx`
+- `src/components/accelerator/network/BfnNetworkDirectory.tsx`
+- `src/components/accelerator/shell/bfn-view-model.ts`
+- `src/lib/accelerator/demo/bfn-demo-founders.ts`
+- `scripts/seed-bfn-demo-founders.ts`
+- `scripts/sync-bfn-tenant-product-config.ts`
+
+#### BFN Tests To Run First
+
+- `tests/unit/bfn-tenant-config.test.ts`
+- `tests/unit/bfn-directory-access.test.ts`
+- `tests/unit/bfn-network-directory-render.test.ts`
+- `tests/unit/bfn-demo-founders.test.ts`
+- `tests/unit/accelerator-directory-public-renderer.test.ts`
+- `tests/api/bfn-uoft-smoke.test.ts`
+
 ### BFN Directory
 
 1. Seed or configure the `bfn-uoft` tenant.
@@ -184,6 +294,22 @@ Key files:
 - `src/lib/accelerator/bfn/*`
 - `scripts/seed-bfn-demo-founders.ts`
 - `scripts/sync-bfn-tenant-product-config.ts`
+
+### How Superadmin And BFN Connect
+
+The long-term product idea is that Superadmin creates reusable app primitives that can reproduce BFN-like network experiences for other communities. BFN is the in-code reference implementation; Superadmin solutions are the operator tool for turning that reference architecture into configurable tenant apps.
+
+```text
+BFN in-code preset
+  -> proves pages, widgets, directory, RBAC, and data model
+  -> informs available Superadmin widgets/source kinds/object classes
+  -> Superadmin creates solution draft
+  -> signed publish creates portal app runtime
+  -> Temporal packages durable app artifacts
+  -> primitive/runtime records make the generated app inspectable
+```
+
+When extending the product, prefer making a concept generic in `src/lib/accelerator/productization`, `src/lib/accelerator/solutions`, or `src/lib/accelerator/state-engine` before adding another BFN-only branch. BFN-specific code should remain a reference preset and compatibility layer, not the only place new platform behavior lives.
 
 ## Verification
 

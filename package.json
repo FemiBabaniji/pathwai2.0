@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit --incremental false",
     "handoff:verify": "node scripts/verify-handoff.mjs",
     "handoff:quality": "npm run handoff:verify",
+    "handoff:status": "node scripts/handoff-status.mjs --write",
     "cron:configure:db": "node --import tsx scripts/configure-process-jobs-db-cron.ts",
     "jobs:process": "node --import tsx scripts/process-jobs.ts",
     "ci:migration-dry-run": "node --import tsx scripts/ci/migration-dry-run.ts",

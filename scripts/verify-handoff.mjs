@@ -9,9 +9,13 @@ const requiredPaths = [
   "README.md",
   "HANDOFF.md",
   "ARCHITECTURE.md",
+  "CONTRIBUTING.md",
   "docs/HANDOFF_DEMO_SCRIPT.md",
+  "docs/HANDOFF_ENVIRONMENT.md",
+  "docs/HANDOFF_STATUS.md",
   "docs/NEXT_DEVELOPER_MAP.md",
   "docs/KNOWN_LIMITATIONS.md",
+  "docs/QUALITY_GATES.md",
   ".env.example",
   "compose.yml",
   "Dockerfile",
@@ -41,6 +45,7 @@ const requiredPackageScripts = [
   "lint",
   "typecheck",
   "handoff:verify",
+  "handoff:status",
   "worker:temporal:accelerator",
   "worker:temporal:accelerator:dev",
   "test:accelerator:platform",
@@ -149,7 +154,7 @@ if (exists("compose.yml")) {
   }
 }
 
-for (const docPath of ["HANDOFF.md", "ARCHITECTURE.md", "docs/HANDOFF_DEMO_SCRIPT.md"]) {
+for (const docPath of ["HANDOFF.md", "ARCHITECTURE.md", "CONTRIBUTING.md", "docs/HANDOFF_DEMO_SCRIPT.md", "docs/QUALITY_GATES.md"]) {
   if (!exists(docPath)) continue;
   const doc = readFile(docPath);
   for (const phrase of ["Temporal", "Superadmin", "BFN"]) {
