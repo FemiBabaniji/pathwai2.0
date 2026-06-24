@@ -166,6 +166,45 @@ The Superadmin solution builder is the operator-facing control plane for creatin
 | Prepare signed intent | Generate release-scoped evidence and required confirmation phrase. | Calls `/publish-intent`, builds signed evidence over tenant, operator, portal, connectors, access policy, and release metadata. |
 | Publish release | Execute signed publish through the accelerator runtime. | Calls `/publish`, verifies the signed intent, claims the draft, starts Temporal provisioning, persists release/runtime outputs, and returns generated app details. |
 
+#### Superadmin Control Details
+
+The Superadmin builder has two jobs: let an operator describe the app they want, and make release dangerous enough that it cannot happen accidentally. A next developer should treat the UI as a thin command surface over a set of backend invariants, not as the source of truth.
+
+**Tenant and domain controls**
+
+- Tenant selection determines the active `tenantSlug` and scopes every solution list, draft mutation, portal create request, and publish request.
+- Demo tenant creation exists for local and demo readiness. It is useful for producing a tenant namespace with predictable settings before testing the solution builder.
+- Domain verification is a readiness check, not app publication. It refreshes the tenant domain provisioning summary so the operator can see whether a branded portal URL is safe to use.
+- If tenant switching behaves strangely, inspect the tenant options model first, then route context, then the backing tenant lookup. Most downstream bugs are caused by stale tenant identity, not by the publish endpoint itself.
+
+**Solution creation controls**
+
+- Create solution starts a `ClientPortalSolutionDraft` and immediately routes the operator into the design workspace for that draft.
+- The draft owns title, slug, solution design session id, connector bindings, widget requirements, metric contracts, metadata, status, timestamps, and later `portalId`.
+- Draft saves must preserve `updatedAt` because later portal and publish requests pass `expectedUpdatedAt` for concurrency protection.
+- The design workspace should remain draft-oriented. Avoid letting UI-only preview state become release state unless the state is validated and persisted through the solution service.
+
+**Design workspace controls**
+
+- Object class chooses the app's primary runtime object, for example member/community/profile-like records.
+- Widget selection determines what surfaces the generated app will expose and what shared widget sync jobs may need to be queued at publish time.
+- Source setup describes how the app receives data. The current handoff most often points at Airtable-style intake, document inputs, connector bindings, or primitive-backed routes.
+- Metric contracts define the release promises. They are not just decorative labels; they should be used by preflight and by later QA to prove the generated app matches the operator's intent.
+- Access/member settings control who can activate or view the generated app and whether activation creates a tenant membership.
+
+**Portal creation controls**
+
+- Create portal is an idempotent binding step. The request includes the solution design session id as the portal create idempotency key.
+- A successful create returns the updated solution with `portalId`, plus portal identity that later appears in signed publish evidence.
+- Portal creation should happen before signed intent generation. If a portal is created after the signed intent, the evidence has changed and the intent should be regenerated.
+
+**Signed publish controls**
+
+- Prepare signed intent creates a release envelope. It captures tenant id/slug/name, operator evidence, draft identity, portal identity, connector bindings, access policy, generated app URL, release id, release hash, and expiry.
+- The confirmation phrase is derived from the signed evidence. Operators are intentionally forced to copy the exact phrase so the publish action proves they reviewed the current release target.
+- Publish release re-computes expected evidence, verifies the signature, verifies the phrase, checks expiry, claims the draft for publish, and only then starts provisioning.
+- If publish fails, do not bypass the intent layer. Fix the evidence mismatch, stale draft, expired intent, missing portal binding, or missing publish secret.
+
 #### Superadmin Request Flow
 
 ```text
@@ -182,6 +221,37 @@ Superadmin UI
 
 The important safety feature is that production publish does not accept a loose boolean confirmation. The publish endpoint requires a signed publish intent whose evidence must match the current draft, portal, tenant, connector bindings, operator identity, access policy, and release hash. If any of that evidence drifts, publish fails before provisioning.
 
+#### What Gets Created When An App Is Published
+
+Publishing through Superadmin can produce several durable artifacts, depending on environment and configured adapters:
+
+- Updated solution draft status and release metadata.
+- Tenant portal identity and generated app URL.
+- Portal app package/runtime snapshot.
+- Source intake plan and source mapping records.
+- Member access activation jobs when the access policy requires them.
+- Shared widget sync jobs for widgets that need runtime persistence.
+- Primitive run records and audit records for operator traceability.
+- Temporal workflow execution metadata when `TEMPORAL_ADDRESS`, namespace, and task queue are configured.
+- Object-store artifacts under `ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR` for generated portal packages.
+
+#### Temporal Boundary
+
+Superadmin is the control plane. Temporal is the durable execution boundary. The UI should not try to perform long-running release work directly. It should ask the publish route to validate and enqueue work, then display the resulting workflow, provisioning, and app-runtime facts.
+
+```text
+publish route
+  -> signed-intent verification
+  -> draft claim / stale-write guard
+  -> publisher preflight
+  -> publisher-temporal adapter
+  -> accelerator Temporal task queue
+  -> portal app provisioning / state-engine writes
+  -> release response with app URL and audit facts
+```
+
+Local development can run without Temporal for some paths, but the handoff target is a Temporal-backed release path. When debugging, verify the route payload first, then the signed intent evidence, then Temporal worker connectivity, then state-engine persistence.
+
 Key files:
 
 - `src/components/dashboard/accelerator/solutions-builder/SuperAdminSolutionsDashboard.tsx`
@@ -193,8 +263,14 @@ Key files:
 - `src/app/api/admin/accelerator/solutions/[solutionSlug]/publish/route.ts`
 - `src/lib/accelerator/solutions/client-portal-service.ts`
 - `src/lib/accelerator/solutions/client-portal/publish-intent.ts`
+- `src/lib/accelerator/solutions/client-portal/publisher-preflight.ts`
+- `src/lib/accelerator/solutions/client-portal/publisher-provisioning-gate.ts`
 - `src/lib/accelerator/solutions/client-portal/publisher.ts`
+- `src/lib/accelerator/solutions/client-portal/publisher-finalize.ts`
 - `src/lib/accelerator/solutions/client-portal/publisher-temporal.ts`
+- `src/lib/accelerator/state-engine/portal-app-package.ts`
+- `src/lib/accelerator/state-engine/portal-app-provisioning.ts`
+- `src/lib/accelerator/state-engine/release-graph.ts`
 
 #### What To Improve Next
 
@@ -234,6 +310,39 @@ The BFN accelerator is not just content in the database. A large part of the pro
 | Demo founders | Provides synthetic BFN founder/member data for local demos and tests. | `src/lib/accelerator/demo/bfn-demo-founders.ts`, `scripts/seed-bfn-demo-founders.ts` |
 | Tenant automation | Handles Airtable tenant intake and portal provisioning support. | `src/lib/accelerator/bfn/tenant-intake-automation.ts` |
 
+#### What BFN Means In This Codebase
+
+BFN is the Black Founders Network accelerator tenant implementation. It is both a real tenant experience and a reference product pattern for future network apps.
+
+The BFN implementation answers questions that the Superadmin app factory is meant to generalize:
+
+- What pages does a founder-network tenant need?
+- What data source shape should founder intake normalize into?
+- What widgets belong on a founder or venture portfolio?
+- What directory access policy should protect member records?
+- Which roles are operator roles versus member/viewer roles?
+- How should public directory pages differ from authenticated workspace pages?
+- How should a tenant-specific brand sit on top of shared accelerator primitives?
+
+The important handoff point: BFN is not only a route. It is a bundle of product decisions encoded as presets, page renderers, access checks, seed scripts, design tokens, widget contracts, and data loaders.
+
+#### BFN Preset Anatomy
+
+The `bfn_networking` preset currently declares:
+
+- enabled pages: `directory`, `solutions`, `fleet`, `requests`, `results`, `campaigns`, `questionnaires`, `records`, `ask`, `rollout`, and `settings`;
+- theme and shell presets for the editorial accelerator workspace;
+- workspace structure and widget set keys for founder portfolio editing;
+- document filtering capability preset;
+- BFN founder intake mapping and Airtable source mapping profiles;
+- notification preset;
+- standard security profile;
+- directory access policy of `member_or_portal_holder`;
+- BFN logo metadata and default AI highlight color;
+- RBAC defaults, including platform-level Superadmin emails and operator tenant roles.
+
+When a next developer adds a new accelerator tenant, they should first decide whether it can be expressed as another preset using the same schema. Only add custom tenant branches when the preset model cannot represent the behavior.
+
 #### BFN Request Flow
 
 ```text
@@ -247,6 +356,48 @@ Route: /bfn-uoft/directory
 ```
 
 Dashboard routes follow the same tenant/product config idea, but render operator/admin workspace pages under `/bfn-uoft/dashboard/*`. The pages are enabled by the accelerator tenant preset rather than hard-coded one-off routes for BFN.
+
+#### BFN Page And Runtime Map
+
+The BFN surface has several route families:
+
+- `/bfn-uoft/directory` renders the network directory, with tenant resolution, access policy checks, saved search context, founder profile hydration, and public/private render models.
+- `/bfn-uoft/dashboard/*` renders operator workspace pages such as directory, fleet, campaigns, questionnaires, rollout, settings, requests, results, records, ask, and solutions.
+- Founder and venture workspace pages render portfolio/editorial shells using BFN-specific view models and shared accelerator shell components.
+- Demo admin routes support local/demo access paths. They must stay clearly separated from production authorization.
+- Generated portal routes such as `/app/portal/[portalId]`, `/i/portal/[slug]`, and `/t/portal/[slug]` are the direction Superadmin-published apps move toward.
+
+At render time, most BFN pages follow this pattern:
+
+```text
+tenant slug
+  -> tenant record
+  -> tenant vertical must be accelerator
+  -> product config/preset
+  -> page enabled check
+  -> auth and role resolution
+  -> tenant/member/portal data loaders
+  -> BFN or shared accelerator component tree
+```
+
+#### BFN Data And Access Model
+
+- Tenant identity comes from the `bfn-uoft` slug and should resolve to an accelerator vertical.
+- Product config is loaded from persisted tenant config with preset fallback.
+- Operator roles are owner/admin/editor style roles; they unlock dashboard surfaces.
+- Directory access is more permissive than tenant-members-only because `member_or_portal_holder` allows known portal holders into the network experience.
+- Demo admin access is a local/demo convenience and should never become the production authorization model.
+- Founder data can come from seeded demo records, Airtable intake mappings, tenant portfolio index records, and persisted portal/member state.
+- Directory rendering works from normalized directory profiles and match/search models rather than raw source rows.
+
+#### BFN Components By Responsibility
+
+- Product definition: preset, tenant product config, terminology, source mapping, intake mapping, capability presets.
+- Access: BFN role guards, demo admin access, page role requirements, directory access policy.
+- Directory: route loader, directory data hydration, result paging, match cards, filters, saved searches, drawer/detail views.
+- Portfolio: founder/venture shells, widget picker, editable demo composition, view model, widget metadata.
+- Operator workspace: dashboard shell, fleet, campaigns, questionnaires, rollout, settings, records, ask, requests, results.
+- Seed and sync: demo founder seeding, tenant product config sync, Airtable intake automation.
 
 #### Why BFN Is In Code
 
@@ -310,6 +461,17 @@ BFN in-code preset
 ```
 
 When extending the product, prefer making a concept generic in `src/lib/accelerator/productization`, `src/lib/accelerator/solutions`, or `src/lib/accelerator/state-engine` before adding another BFN-only branch. BFN-specific code should remain a reference preset and compatibility layer, not the only place new platform behavior lives.
+
+#### Practical Product Relationship
+
+Think of the two systems this way:
+
+- BFN proves the product shape in code: network directory, founder profile, workspace pages, access model, data normalization, and tenant-branded experience.
+- Superadmin is the emerging factory: it should let an operator create those same classes of apps for new tenants without asking an engineer to add a bespoke BFN-style branch.
+- Temporal is the execution substrate: it makes app creation and primitive provisioning durable, inspectable, retryable, and auditable.
+- The state engine is the runtime contract: it records packages, releases, portal instances, source events, snapshots, and access state.
+
+If a future feature is useful for BFN and also useful for generated apps, put the core behavior into shared accelerator modules first. Then let BFN consume it as a preset/reference tenant and let Superadmin expose it as an operator control.
 
 ## Verification
 
