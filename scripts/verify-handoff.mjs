@@ -51,6 +51,7 @@ const requiredPackageScripts = [
   "typecheck",
   "handoff:verify",
   "handoff:typecheck",
+  "handoff:lint",
   "handoff:smoke",
   "handoff:status",
   "worker:temporal:accelerator",

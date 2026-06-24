@@ -15,12 +15,14 @@ Use this checklist before claiming the handoff is ready for a new developer, dem
 ```bash
 npm run handoff:verify
 npm run handoff:typecheck
+npm run handoff:lint
 npm run handoff:smoke
 npm run handoff:status
 ```
 
 - [ ] `handoff:verify` passes.
 - [ ] `handoff:typecheck` passes.
+- [ ] `handoff:lint` passes.
 - [ ] `handoff:smoke` passes.
 - [ ] `docs/HANDOFF_STATUS.md` is refreshed after meaningful changes.
 - [ ] Any new blocker is recorded in `docs/KNOWN_LIMITATIONS.md`.

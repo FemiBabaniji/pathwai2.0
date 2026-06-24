@@ -17,6 +17,7 @@ nvm use
 npm ci
 npm run handoff:verify
 npm run handoff:typecheck
+npm run handoff:lint
 npm run handoff:smoke
 npm run handoff:status
 ```
@@ -47,6 +48,7 @@ Always run:
 ```bash
 npm run handoff:verify
 npm run handoff:typecheck
+npm run handoff:lint
 npm run handoff:smoke
 ```
 
