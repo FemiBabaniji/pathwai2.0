@@ -1,0 +1,107 @@
+import {
+  createPathwaiStyle,
+} from "@/lib/design-system/pathwai/style";
+import { typographyReferenceTokens } from "@/lib/design-system/typography/tokens";
+
+export const bfnUoftDirectoryTheme = createPathwaiStyle({
+  palette: {
+    canvas: "#FFFFFF",
+    canvasShade: "#F4F4F1",
+    surface: "#FFFFFF",
+    surfaceSoft: "#F4F4F1",
+    surfaceMuted: "#EFEFEA",
+    surfaceDark: "#1F2533",
+    text: "#1F2533",
+    textMuted: "#6F7485",
+    textSoft: "#9CA1B1",
+    border: "#E7E4DC",
+    borderStrong: "#D8D3C8",
+    lavender: "#4F46E5",
+    lavenderSoft: "#E9EDF7",
+    plum: "#4F46E5",
+    plumSoft: "#E9EDF7",
+    green: "#2D7A54",
+    greenSoft: "#EDF5F0",
+    sage: "#2D7A54",
+    sageSoft: "#EDF5F0",
+    amber: "#B68C2E",
+    amberSoft: "#F8F0DE",
+  },
+  font: {
+    sans: typographyReferenceTokens.family.brandSans,
+    display: typographyReferenceTokens.family.brandSans,
+    mono: typographyReferenceTokens.family.brandMono,
+    featureSans: typographyReferenceTokens.feature.brandSans,
+    featureMono: typographyReferenceTokens.feature.brandMono,
+  },
+  radius: {
+    tight: 999,
+    control: 14,
+    panel: 24,
+    card: 24,
+    badge: 999,
+    button: 14,
+  },
+  divider: {
+    subtle: "#E8E5DD",
+    strong: "#D9D5CB",
+    accent: "#5C6AF4",
+    weight: 1,
+  },
+  shadow: {
+    hairlineInset: "none",
+    hairline: "none",
+    panel: "none",
+    mutedInset: "none",
+  },
+  spacing: {
+    xxs: 4,
+    xs: 8,
+    sm: 12,
+    md: 16,
+    lg: 20,
+    xl: 24,
+    xxl: 32,
+    xxxl: 48,
+    section: 56,
+    page: 72,
+  },
+  layout: {
+    pageMaxWidth: "1540px",
+    contentMaxWidth: "1040px",
+    railWidth: "300px",
+    railWideWidth: "340px",
+  },
+  control: {
+    inputMinHeight: 48,
+    buttonMinHeight: 40,
+    pillMinHeight: 30,
+    toolbarMinHeight: 40,
+  },
+  density: {
+    comfortable: { gap: 16, paddingX: 18, paddingY: 14, controlMinHeight: 44 },
+    compact: { gap: 12, paddingX: 16, paddingY: 12, controlMinHeight: 40 },
+    table: { gap: 8, paddingX: 12, paddingY: 10, controlMinHeight: 36 },
+    mobile: { gap: 12, paddingX: 14, paddingY: 12, controlMinHeight: 44 },
+  },
+  button: {
+    colorways: {
+      accent: { background: "#1F2533", border: "#1F2533", color: "#FFFFFF" },
+      surface: { background: "#FFFFFF", border: "#E7E4DC", color: "#1F2533" },
+      inverse: {
+        background: "rgba(255,255,255,0.08)",
+        border: "rgba(255,255,255,0.2)",
+        color: "#FFFFFF",
+      },
+    },
+  },
+  tag: {
+    tones: {
+      accent: { background: "#E9EDF7", border: "#E9EDF7", color: "#1F2533" },
+      success: { background: "#EDF5F0", border: "#EDF5F0", color: "#2D7A54" },
+      warning: { background: "#F8F0DE", border: "#F8F0DE", color: "#B68C2E" },
+      neutral: { background: "#FFFFFF", border: "#E7E4DC", color: "#6F7485" },
+    },
+  },
+  kicker: { lineColor: "#D8DEFF" },
+});

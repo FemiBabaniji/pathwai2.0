@@ -1,0 +1,70 @@
+{
+  "placeholders": {
+    "zone_id": "ZONE_ID",
+    "app_hostname": "APP_HOSTNAME",
+    "portal_hostname": "PORTAL_HOSTNAME",
+    "tenant_wildcard_hostname": "TENANT_WILDCARD_HOSTNAME"
+  },
+  "custom_waf_ruleset": {
+    "name": "coarray-public-surface-waf",
+    "kind": "zone",
+    "phase": "http_request_firewall_custom",
+    "rules": [
+      {
+        "description": "Block obvious SQL injection probes on portal, webhook, and intake routes",
+        "enabled": true,
+        "action": "block",
+        "expression": "((starts_with(http.request.uri.path, \"/portal/\") or starts_with(http.request.uri.path, \"/portal/owner/\") or starts_with(http.request.uri.path, \"/t/portal/\") or starts_with(http.request.uri.path, \"/api/portal/\") or starts_with(http.request.uri.path, \"/api/intake/owner\") or starts_with(http.request.uri.path, \"/api/intake/tally\") or starts_with(http.request.uri.path, \"/api/webhooks/\")) and (lower(http.request.uri.path) contains \"../\" or lower(http.request.uri.path) contains \"%2e%2e\" or lower(http.request.uri.query) contains \"union select\" or lower(http.request.uri.query) contains \"or 1=1\" or lower(http.request.uri.query) contains \"information_schema\" or lower(http.request.uri.query) contains \"sleep(\" or lower(http.request.uri.query) contains \"<script\" or lower(http.request.uri.query) contains \"%3cscript\"))"
+      }
+    ]
+  },
+  "rate_limit_ruleset": {
+    "name": "coarray-public-surface-rate-limits",
+    "kind": "zone",
+    "phase": "http_ratelimit",
+    "rules": [
+      {
+        "description": "Throttle portal HTML and JSON scraping bursts",
+        "enabled": true,
+        "action": "managed_challenge",
+        "expression": "starts_with(http.request.uri.path, \"/portal/\") or starts_with(http.request.uri.path, \"/t/portal/\") or starts_with(http.request.uri.path, \"/api/portal/\")",
+        "ratelimit": {
+          "characteristics": [
+            "cf.colo.id",
+            "ip.src"
+          ],
+          "period": 60,
+          "requests_per_period": 120,
+          "mitigation_timeout": 600
+        }
+      },
+      {
+        "description": "Throttle webhook floods before they hit app-level verification",
+        "enabled": true,
+        "action": "block",
+        "expression": "starts_with(http.request.uri.path, \"/api/webhooks/\") or starts_with(http.request.uri.path, \"/api/intake/tally\")",
+        "ratelimit": {
+          "characteristics": [
+            "ip.src"
+          ],
+          "period": 60,
+          "requests_per_period": 30,
+          "mitigation_timeout": 600
+        }
+      }
+    ]
+  },
+  "bot_management_ruleset": {
+    "name": "coarray-bot-challenges",
+    "kind": "zone",
+    "phase": "http_request_firewall_custom",
+    "rules": [
+      {
+        "description": "Challenge likely bots on public portal and signup surfaces without blocking verified bots globally",
+        "enabled": true,
+        "action": "managed_challenge",
+        "expression": "(starts_with(http.request.uri.path, \"/portal/\") or starts_with(http.request.uri.path, \"/t/portal/\") or starts_with(http.request.uri.path, \"/auth/login\") or starts_with(http.request.uri.path, \"/intake/owner\")) and cf.bot_management.score lt 30 and not cf.client.bot"
+      }
+    ]
+  }
+}

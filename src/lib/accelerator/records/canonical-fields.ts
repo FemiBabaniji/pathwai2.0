@@ -1,0 +1,126 @@
+import type {
+  AcceleratorRecordAggregateOwner,
+  AcceleratorRecordCanonicalFieldDefinition,
+  AcceleratorRecordCanonicalFieldPath,
+  AcceleratorRecordTopLevelDomain,
+} from "./types";
+
+const OWNER_BY_DOMAIN: Readonly<Record<AcceleratorRecordTopLevelDomain, AcceleratorRecordAggregateOwner>> = {
+  identity: "founder",
+  contact: "founder",
+  snapshot: "founder",
+  interaction: "founder",
+  venture: "venture",
+  traction: "venture",
+  fundraising: "venture",
+  program: "program",
+  networkIntent: "program",
+  evidence: "relationship",
+  team: "relationship",
+  portal: "relationship",
+  questionnaires: "relationship",
+};
+
+function define(path: AcceleratorRecordCanonicalFieldPath, label: string): AcceleratorRecordCanonicalFieldDefinition {
+  const domain = path.split(".")[0] as AcceleratorRecordTopLevelDomain;
+  return {
+    path,
+    domain,
+    owner: OWNER_BY_DOMAIN[domain],
+    label,
+  };
+}
+
+export const ACCELERATOR_RECORD_CANONICAL_FIELD_REGISTRY = [
+  define("identity.name", "Founder name"),
+  define("identity.role", "Founder role"),
+  define("identity.image", "Founder image"),
+  define("identity.gradientKey", "Founder identity gradient"),
+  define("identity.location", "Founder location"),
+  define("identity.primaryLink", "Founder primary link"),
+  define("identity.socials", "Founder and startup socials"),
+  define("identity.summary", "Founder summary"),
+  define("contact.phone", "Founder phone"),
+  define("contact.email", "Founder email"),
+  define("contact.website", "Startup website"),
+  define("contact.scheduleUrl", "Scheduling link"),
+  define("snapshot.bio", "Founder bio"),
+  define("snapshot.experience", "Founder experience"),
+  define("snapshot.education", "Founder education"),
+  define("snapshot.strengths", "Founder strengths"),
+  define("snapshot.growthAreas", "Founder growth areas"),
+  define("interaction.lastActivityAt", "Last activity time"),
+  define("interaction.lastUpdatedAt", "Last synced time"),
+  define("interaction.sourcePortalId", "Source portal"),
+  define("venture.startupName", "Startup name"),
+  define("venture.logoUrl", "Startup logo"),
+  define("venture.stage", "Startup stage"),
+  define("venture.revenueStatus", "Revenue status"),
+  define("venture.oneLiner", "Startup one-liner"),
+  define("venture.businessModel", "Business model"),
+  define("venture.industries", "Industries"),
+  define("venture.companyName", "Company name"),
+  define("venture.market", "Market"),
+  define("venture.location", "Startup location"),
+  define("venture.website", "Venture website"),
+  define("venture.demoUrl", "Demo URL"),
+  define("venture.problem", "Problem"),
+  define("venture.solution", "Solution"),
+  define("venture.vision", "Vision"),
+  define("venture.founded", "Founded date"),
+  define("venture.teamSize", "Team size"),
+  define("venture.incorporated", "Incorporation status"),
+  define("venture.socialHandles", "Social handles"),
+  define("traction.summary", "Traction summary"),
+  define("traction.metrics", "Traction metrics"),
+  define("fundraising.ask", "Fundraising ask"),
+  define("fundraising.externalFunding", "External funding"),
+  define("program.cohort", "Cohort"),
+  define("program.goals", "Program goals"),
+  define("program.milestones", "Program milestones"),
+  define("program.challenges", "Program challenges"),
+  define("program.successDefinition", "Success definition"),
+  define("program.expectations", "Expectations"),
+  define("networkIntent.openTo", "Open to"),
+  define("networkIntent.supportAreas", "Support areas"),
+  define("networkIntent.supportQuestions", "Support questions"),
+  define("networkIntent.mentorExpertise", "Mentor expertise"),
+  define("networkIntent.expertiseOffered", "Expertise offered"),
+  define("networkIntent.peerTopics", "Peer topics"),
+  define("networkIntent.strengths", "Networking strengths"),
+  define("networkIntent.growthAreas", "Networking growth areas"),
+  define("networkIntent.qualitiesSought", "Qualities sought"),
+  define("networkIntent.qualitiesContext", "Qualities context"),
+  define("networkIntent.personalDevelopmentGoals", "Personal development goals"),
+  define("networkIntent.currentTools", "Current tools"),
+  define("networkIntent.resourceGaps", "Resource gaps"),
+  define("networkIntent.biggestHurdle", "Biggest hurdle"),
+  define("networkIntent.learningPreference", "Learning preference"),
+  define("networkIntent.giveHelpStyle", "Give-help style"),
+  define("networkIntent.workingStyle", "Working style"),
+  define("networkIntent.feedbackApproach", "Feedback approach"),
+  define("evidence.deck", "Deck asset"),
+  define("evidence.resources", "Supporting resources"),
+  define("evidence.latestDocumentRefs", "Latest indexed documents"),
+  define("evidence.questionnaireResponses", "Questionnaire responses"),
+  define("team.founders", "Founders"),
+  define("team.members", "Team members"),
+  define("team.advisors", "Advisors"),
+  define("portal.portalSlug", "Portal slug"),
+  define("portal.portalName", "Portal name"),
+  define("portal.founderClaimed", "Founder claimed"),
+  define("questionnaires.responses", "Questionnaire responses"),
+  define("questionnaires.drafts", "Questionnaire drafts"),
+] as const satisfies readonly AcceleratorRecordCanonicalFieldDefinition[];
+
+export const ACCELERATOR_RECORD_CANONICAL_FIELDS_BY_PATH = Object.freeze(
+  Object.fromEntries(
+    ACCELERATOR_RECORD_CANONICAL_FIELD_REGISTRY.map((field) => [field.path, field]),
+  ) as Record<string, AcceleratorRecordCanonicalFieldDefinition>,
+);
+
+export const ACCELERATOR_RECORD_DOMAIN_OWNERS = OWNER_BY_DOMAIN;
+
+export function resolveAcceleratorRecordFieldDefinition(path: string) {
+  return ACCELERATOR_RECORD_CANONICAL_FIELDS_BY_PATH[path] ?? null;
+}

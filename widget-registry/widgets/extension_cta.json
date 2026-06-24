@@ -1,0 +1,26 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "extension_cta",
+  "name": "Extension CTA",
+  "version": "1.0.0",
+  "family": "operational",
+  "purpose": "Bottom-of-portal upsell block for stay extensions once an active corporate stay is underway.",
+  "customer_types": ["corporate"],
+  "valid_stages": ["active_stay", "closeout"],
+  "required_pack_fields": ["domain.active_stay.extension_body"],
+  "optional_pack_fields": ["domain.active_stay.extension_cta_label"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "title": {
+      "type": "string",
+      "default": "Need more time?",
+      "description": "Heading shown above the extension body copy."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Low-friction extension strip placed near the bottom of the active-stay portal. Left side contains the extension rationale and timing note; right side contains a bordered CTA button for requesting more time."
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hb.portal.co/schemas/registry-index-schema.json",
+  "title": "HB Widget Registry Index",
+  "type": "object",
+  "required": [
+    "registry_version",
+    "updated_at",
+    "description",
+    "widgets",
+    "family_counts",
+    "status_counts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "registry_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "widgets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/index_widget_entry"
+      }
+    },
+    "family_counts": {
+      "type": "object",
+      "required": ["structural", "analytical", "narrative", "actionable", "operational"],
+      "additionalProperties": false,
+      "properties": {
+        "structural": { "type": "integer", "minimum": 0 },
+        "analytical": { "type": "integer", "minimum": 0 },
+        "narrative": { "type": "integer", "minimum": 0 },
+        "actionable": { "type": "integer", "minimum": 0 },
+        "operational": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "status_counts": {
+      "type": "object",
+      "required": ["active", "reserved", "deprecated", "experimental"],
+      "additionalProperties": false,
+      "properties": {
+        "active": { "type": "integer", "minimum": 0 },
+        "reserved": { "type": "integer", "minimum": 0 },
+        "deprecated": { "type": "integer", "minimum": 0 },
+        "experimental": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "index_widget_entry": {
+      "type": "object",
+      "required": ["file", "version", "status", "family"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^widgets/[a-z0-9_]+\\.json$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "deprecated", "reserved", "experimental"]
+        },
+        "family": {
+          "type": "string",
+          "enum": ["structural", "analytical", "narrative", "actionable", "operational"]
+        }
+      }
+    }
+  }
+}

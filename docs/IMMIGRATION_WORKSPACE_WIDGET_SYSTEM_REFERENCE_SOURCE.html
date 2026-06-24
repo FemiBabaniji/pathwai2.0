@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maple Pathway — Priya Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:            #FBFBFA;
+    --surface:       #FFFFFF;
+    --surface-alt:   #F6F5F2;
+    --surface-hover: #F1F0EC;
+    --ink:           #1B1B18;
+    --ink-2:         #46443E;
+    --ink-3:         #87857C;
+    --ink-4:         #B6B3A8;
+    --line:          rgba(27, 27, 24, 0.08);
+    --line-2:        rgba(27, 27, 24, 0.14);
+    --line-3:        rgba(27, 27, 24, 0.22);
+    --ok:            #1F7A4D;
+    --ok-soft:       #E5F1EA;
+    --warn:          #B07300;
+    --warn-soft:     #FBF3DF;
+    --magic:         #5B3FCC;
+    --magic-soft:    #F0EDFB;
+    --radius:    6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  button { font-family: inherit; font-size: inherit; cursor: pointer; }
+  a { text-decoration: none; color: inherit; }
+
+  /* TOP BAR */
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 28px;
+    border-bottom: 0.5px solid var(--line);
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .top-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .partner {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .partner .firm { font-weight: 550; color: var(--ink); }
+  .partner .div { width: 0.5px; height: 12px; background: var(--line-2); }
+  .crumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+  .crumbs .sep { color: var(--ink-4); }
+  .crumbs .here { color: var(--ink); font-weight: 500; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+
+  .btn {
+    height: 30px; padding: 0 12px;
+    font-size: 13px; font-weight: 450;
+    color: var(--ink-2); background: var(--surface);
+    border: 0.5px solid var(--line-2); border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 1px 0 rgba(27,27,24,0.02);
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--line-3); color: var(--ink); }
+  .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+  .btn-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+  .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #000; }
+  .btn-magic { color: var(--magic); }
+  .btn-magic:hover { background: var(--magic-soft); border-color: rgba(91,63,204,0.25); color: var(--magic); }
+  .btn .req-badge {
+    margin-left: 4px; background: var(--ink); color: #fff;
+    font-size: 10.5px; font-weight: 500;
+    padding: 0 5px; border-radius: 9px; height: 14px;
+    display: inline-flex; align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .icon { width: 14px; height: 14px; stroke-width: 1.5; }
+
+  /* PAGE */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 28px 80px;
+    transition: filter 0.25s, transform 0.25s;
+  }
+  .page.layered { filter: blur(0.5px); }
+
+  /* Hero */
+  .hero {
+    display: flex; align-items: flex-start; gap: 18px;
+    margin-bottom: 28px;
+  }
+  .av-lg {
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    background: #EFE6D9;
+    color: #6B4F20;
+    display: grid; place-items: center;
+    font-size: 22px; font-weight: 550;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+  .hero-name {
+    font-size: 22px; font-weight: 500;
+    letter-spacing: -0.018em;
+    margin: 0 0 3px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .verified {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px;
+    color: var(--ok);
+    background: var(--ok-soft);
+    padding: 2px 7px; border-radius: 999px;
+    font-weight: 500;
+  }
+  .verified svg { width: 9px; height: 9px; stroke-width: 2.5; }
+  .hero-role { font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
+  .hero-meta {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12.5px; color: var(--ink-3);
+    flex-wrap: wrap;
+  }
+  .hero-meta .item { display: inline-flex; align-items: center; gap: 5px; }
+  .hero-meta .sep { color: var(--ink-4); }
+  .stage-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--warn); display: inline-block; }
+  .stage-dot.live {
+    background: var(--ok);
+    box-shadow: 0 0 0 0 rgba(31,122,77,0.45);
+    animation: dot-breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes dot-breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(31,122,77,0.45); }
+    50%      { box-shadow: 0 0 0 4px rgba(31,122,77,0); }
+  }
+
+  /* WIDGET SYSTEM */
+  .canvas {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    grid-auto-rows: minmax(120px, auto);
+  }
+
+  .w {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.12s, transform 0.12s, box-shadow 0.12s;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .w:hover {
+    border-color: var(--line-3);
+    box-shadow: 0 1px 2px rgba(27,27,24,0.04), 0 4px 12px rgba(27,27,24,0.04);
+  }
+  .w:hover .w-drill {
+    color: var(--ink);
+    background: var(--surface-alt);
+  }
+
+  .w-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .w-head-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .w-icon {
+    width: 18px; height: 18px;
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .w-icon svg { width: 13px; height: 13px; stroke-width: 1.6; }
+  .w-title {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .w-drill {
+    width: 22px; height: 22px;
+    border-radius: var(--radius);
+    background: transparent;
+    border: none;
+    color: var(--ink-4);
+    display: grid; place-items: center;
+    transition: color 0.1s, background 0.1s;
+  }
+  .w-drill svg { width: 12px; height: 12px; stroke-width: 1.6; }
+
+  .w-body { flex: 1; min-width: 0; }
+
+  .w.span-6 { grid-column: span 6; }
+  .w.span-4 { grid-column: span 4; }
+  .w.span-3 { grid-column: span 3; }
+  .w.span-2 { grid-column: span 2; }
+
+  .w-headline {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+  }
+  .w-summary {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .w-summary.muted { color: var(--ink-3); }
+
+  .w-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .w-tag {
+    font-size: 11.5px;
+    padding: 2px 7px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink-2);
+  }
+
+  .w-goals { display: flex; flex-direction: column; gap: 0; }
+  .w-goal {
+    display: grid; grid-template-columns: 16px 1fr auto;
+    gap: 10px; padding: 8px 0;
+    border-bottom: 0.5px solid var(--line);
+    align-items: center;
+  }
+  .w-goal:last-child { border-bottom: none; }
+  .w-goal-num { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .w-goal-text { font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .w-goal-due { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+
+  .w-docs { display: flex; flex-direction: column; gap: 0; }
+  .w-doc {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--line);
+    font-size: 12.5px;
+  }
+  .w-doc:last-child { border-bottom: none; }
+  .w-doc-icon { width: 22px; height: 22px; border-radius: 5px; background: var(--surface-alt); color: var(--ink-3); display: grid; place-items: center; flex-shrink: 0; }
+  .w-doc-icon svg { width: 11px; height: 11px; }
+  .w-doc-name { flex: 1; min-width: 0; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .w-doc-meta { font-size: 11px; color: var(--ink-3); }
+  .w-doc-status {
+    font-size: 10.5px; padding: 1px 6px; border-radius: 4px;
+    background: var(--ok-soft); color: var(--ok); font-weight: 500;
+  }
+  .w-doc-status.pending { background: var(--warn-soft); color: var(--warn); }
+
+  .w-lanes { display: flex; flex-direction: column; gap: 0; }
+  .w-lane {
+    display: grid; grid-template-columns: 18px 1fr auto;
+    gap: 10px; padding: 9px 0;
+    border-bottom: 0.5px solid var(--line);
+    align-items: center;
+  }
+  .w-lane:last-child { border-bottom: none; }
+  .w-lane svg.lane-i { width: 13px; height: 13px; color: var(--ink-3); stroke-width: 1.6; }
+  .w-lane-name { font-size: 12.5px; color: var(--ink); }
+  .w-lane-arrow { color: var(--ink-4); font-size: 12px; }
+
+  .w-act { display: flex; flex-direction: column; gap: 0; }
+  .w-act-row {
+    display: grid; grid-template-columns: 12px 1fr auto;
+    gap: 10px; padding: 7px 0;
+    align-items: center;
+    font-size: 12.5px;
+  }
+  .w-act-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ink-4);
+    margin-left: 3px;
+  }
+  .w-act-dot.live { background: var(--ok); animation: dot-breathe 2.6s ease-in-out infinite; }
+  .w-act-text { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .w-act-time { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+
+  .w-bio {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0;
+    font-style: italic;
+  }
+  .w-bio::before {
+    content: '“';
+    color: var(--ink-4);
+    font-size: 28px;
+    line-height: 0;
+    vertical-align: -8px;
+    margin-right: 4px;
+    font-family: Georgia, serif;
+    font-style: normal;
+  }
+
+  .w-kv {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    font-size: 12.5px;
+  }
+  .w-kv .k { color: var(--ink-3); }
+  .w-kv .v { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ============ TIMELINE WIDGET (mini, on dashboard) ============ */
+  .tl-mini {
+    position: relative;
+    padding: 6px 0 18px;
+  }
+  .tl-mini-track {
+    position: relative;
+    height: 2px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    margin: 22px 8px 8px;
+  }
+  .tl-mini-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: var(--ok);
+    border-radius: 999px;
+  }
+  .tl-mini-now {
+    position: absolute;
+    top: -4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--ok);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 0 rgba(31,122,77,0.45);
+    animation: dot-breathe 2.6s ease-in-out infinite;
+    transform: translateX(-50%);
+  }
+  .tl-mini-marks {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 0;
+    padding: 0 4px;
+  }
+  .tl-mini-mark {
+    position: relative;
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+  }
+  .tl-mini-mark::before {
+    content: '';
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ink-4);
+    border: 1.5px solid var(--bg);
+  }
+  .tl-mini-mark.done::before { background: var(--ok); }
+  .tl-mini-mark.now::before {
+    width: 10px; height: 10px;
+    background: var(--ok);
+    top: -21px;
+    box-shadow: 0 0 0 0 rgba(31,122,77,0.45);
+    animation: dot-breathe 2.6s ease-in-out infinite;
+  }
+  .tl-mini-label {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tl-mini-mark.done .tl-mini-label { color: var(--ink-2); }
+  .tl-mini-mark.now .tl-mini-label { color: var(--ink); font-weight: 500; }
+  .tl-mini-date {
+    font-size: 10px;
+    color: var(--ink-4);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tl-mini-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 2px;
+    margin-top: 14px;
+    font-size: 12.5px;
+  }
+  .tl-mini-summary .here {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .tl-mini-summary .est {
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-mini-summary .est b {
+    color: var(--ink); font-weight: 500;
+  }
+
+  /* ============ FULL TIMELINE (drilldown) ============ */
+  .tl-full { margin-top: 4px; }
+  .tl-band {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tl-band-cell {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .tl-band-cell .b-k { letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
+  .tl-band-cell .b-v { color: var(--ink); font-size: 13px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .tl-band-cell.now { background: var(--ok-soft); border-color: rgba(31,122,77,0.18); }
+  .tl-band-cell.now .b-k, .tl-band-cell.now .b-v { color: var(--ok); }
+
+  .tl-track {
+    position: relative;
+    margin: 32px 0 24px;
+    padding: 0 12px;
+  }
+  .tl-rail {
+    position: absolute;
+    top: 8px;
+    left: 12px; right: 12px;
+    height: 2px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+  }
+  .tl-rail-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: var(--ok);
+    border-radius: 999px;
+  }
+  .tl-rail-future {
+    position: absolute;
+    top: 0; height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--line-2) 0,
+      var(--line-2) 4px,
+      transparent 4px,
+      transparent 8px
+    );
+  }
+  .tl-nodes {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    position: relative;
+    z-index: 1;
+  }
+  .tl-node {
+    text-align: center;
+    padding-top: 0;
+  }
+  .tl-node-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    border: 1.5px solid var(--line-2);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .tl-node.done .tl-node-dot {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+  .tl-node.done .tl-node-dot::after {
+    content: '✓';
+    color: #fff;
+    font-size: 9px;
+    line-height: 13px;
+    display: block;
+  }
+  .tl-node.now .tl-node-dot {
+    background: var(--ok);
+    border: 2.5px solid var(--bg);
+    box-shadow: 0 0 0 1.5px var(--ok), 0 0 0 0 rgba(31,122,77,0.45);
+    animation: dot-breathe 2.6s ease-in-out infinite;
+    width: 18px; height: 18px;
+  }
+  .tl-node-label {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .tl-node.done .tl-node-label { color: var(--ink-2); }
+  .tl-node.now .tl-node-label { color: var(--ink); }
+  .tl-node-date {
+    font-size: 10.5px;
+    color: var(--ink-4);
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-node.now .tl-node-date { color: var(--ok); font-weight: 500; }
+
+  .tl-detail {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .tl-detail-h {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .tl-detail-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .tl-detail-when {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-detail-when.done { color: var(--ok); }
+  .tl-detail-when.now { color: var(--ok); font-weight: 500; }
+  .tl-detail-body {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .tl-detail-meta {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+  .tl-detail.is-now {
+    border-color: rgba(31,122,77,0.25);
+    background: var(--ok-soft);
+  }
+  .tl-detail.is-now .tl-detail-name { color: var(--ok); }
+
+  /* IRCC processing context box */
+  .ircc-box {
+    background: var(--magic-soft);
+    border: 0.5px solid rgba(91,63,204,0.15);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin: 18px 0 22px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .ircc-box-icon {
+    width: 22px; height: 22px;
+    color: var(--magic);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ircc-box-icon svg { width: 13px; height: 13px; stroke-width: 1.8; }
+  .ircc-box-text { flex: 1; min-width: 0; }
+  .ircc-box-text b {
+    color: var(--magic);
+    font-weight: 500;
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ircc-box-text p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  /* ============ BOOK A CALL WIDGET (mini) ============ */
+  .bk-mini-next {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+  .bk-mini-next b { color: var(--ink); font-weight: 500; }
+  .bk-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bk-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-radius: 5px;
+    font-size: 11.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.1s, border-color 0.1s;
+  }
+  .bk-slot:hover {
+    background: var(--surface);
+    border-color: var(--line-3);
+  }
+  .bk-slot-day { color: var(--ink-3); font-size: 11px; }
+  .bk-slot-time { font-variant-numeric: tabular-nums; font-weight: 500; }
+
+  /* ============ SCHEDULER (drilldown) ============ */
+  .sch-top {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+  .sch-av {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #DEE6F0;
+    color: #294166;
+    display: grid; place-items: center;
+    font-size: 14px; font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+  .sch-name { font-size: 16px; font-weight: 500; margin: 0 0 2px; }
+  .sch-role { font-size: 12.5px; color: var(--ink-3); margin: 0; }
+
+  /* Meeting type chips */
+  .sch-types {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .sch-type {
+    padding: 7px 12px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.1s, background 0.1s;
+  }
+  .sch-type:hover { border-color: var(--line-3); background: var(--surface-alt); }
+  .sch-type.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .sch-type-dur {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .sch-type.active .sch-type-dur { color: rgba(255,255,255,0.7); }
+
+  /* Calendar grid */
+  .sch-cal {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .sch-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .sch-cal-month {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .sch-cal-nav {
+    display: flex;
+    gap: 2px;
+  }
+  .sch-cal-nav button {
+    width: 26px; height: 26px;
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    border-radius: var(--radius);
+    display: grid; place-items: center;
+  }
+  .sch-cal-nav button:hover { background: var(--surface-alt); color: var(--ink); }
+  .sch-cal-nav svg { width: 13px; height: 13px; stroke-width: 1.8; }
+
+  .sch-cal-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 8px 14px 4px;
+    font-size: 10.5px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: center;
+    font-weight: 500;
+  }
+  .sch-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 4px 8px 12px;
+    gap: 2px;
+  }
+  .sch-day {
+    aspect-ratio: 1;
+    display: grid; place-items: center;
+    font-size: 12.5px;
+    color: var(--ink);
+    border-radius: 6px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    transition: background 0.1s;
+  }
+  .sch-day:hover:not(:disabled) { background: var(--surface-alt); }
+  .sch-day.muted { color: var(--ink-4); }
+  .sch-day:disabled {
+    color: var(--ink-4);
+    cursor: not-allowed;
+    text-decoration: line-through;
+    text-decoration-thickness: 0.5px;
+  }
+  .sch-day.has-slots {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .sch-day.has-slots::after {
+    content: '';
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--ok);
+    margin-top: 18px;
+  }
+  .sch-day { position: relative; }
+  .sch-day.selected {
+    background: var(--ink);
+    color: #fff;
+  }
+  .sch-day.selected.has-slots::after { background: #fff; }
+
+  .sch-slots-h {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    margin: 0 0 10px;
+  }
+  .sch-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+  .sch-slot-btn {
+    padding: 9px 0;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.1s, background 0.1s;
+  }
+  .sch-slot-btn:hover {
+    border-color: var(--ink);
+    background: var(--surface-alt);
+  }
+  .sch-slot-btn.selected {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .sch-confirm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+  .sch-confirm-info {
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .sch-confirm-info b { color: var(--ink); font-weight: 500; }
+
+  /* ============ FAMILY SWITCHER ============ */
+  .w-fam-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .w-fam-tab {
+    flex: 1;
+    padding: 5px 6px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.1s, border-color 0.1s;
+  }
+  .w-fam-tab:hover { border-color: var(--line-3); }
+  .w-fam-tab.active {
+    background: var(--surface);
+    border-color: var(--ink);
+  }
+  .w-fam-tab-name {
+    font-size: 11px;
+    color: var(--ink-2);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .w-fam-tab.active .w-fam-tab-name { color: var(--ink); }
+  .w-fam-tab-role {
+    font-size: 9.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .w-fam-progress {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 0.5px solid var(--line);
+  }
+  .w-fam-prog-bar {
+    height: 3px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .w-fam-prog-bar > i {
+    display: block; height: 100%;
+    background: var(--ok);
+    border-radius: 999px;
+  }
+  .w-fam-prog-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .w-fam-prog-meta b { color: var(--ink); font-weight: 500; }
+
+  /* Family checklist (drilldown) */
+  .fam-hero {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .fam-hero-av {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 16px;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  .fam-hero-name { font-size: 18px; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+  .fam-hero-role { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 0; }
+  .fam-hero-prog {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .fam-hero-prog-v {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ok);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .fam-hero-prog-l {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  .fam-switcher {
+    display: flex;
+    gap: 4px;
+    margin: 22px 0 24px;
+    padding-bottom: 14px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .fam-sw-tab {
+    padding: 7px 12px;
+    background: transparent;
+    border: 0.5px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.1s;
+  }
+  .fam-sw-tab:hover { background: var(--surface-alt); }
+  .fam-sw-tab.active {
+    background: var(--surface);
+    border-color: var(--line-2);
+    box-shadow: 0 1px 0 rgba(27,27,24,0.02);
+  }
+  .fam-sw-av {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 9.5px;
+    font-weight: 550;
+  }
+  .fam-sw-meta {
+    text-align: left;
+    line-height: 1.2;
+  }
+  .fam-sw-name {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .fam-sw-tab.active .fam-sw-name { color: var(--ink); }
+  .fam-sw-role {
+    font-size: 10px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 1px;
+  }
+
+  /* Family checklist groups */
+  .fam-group { margin-bottom: 22px; }
+  .fam-group-h {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .fam-group-h h3 {
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+  .fam-group-count {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fam-item {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 12px;
+    padding: 11px 12px;
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    margin-bottom: 6px;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.1s, background 0.1s;
+  }
+  .fam-item:hover { border-color: var(--line-3); background: var(--surface-alt); }
+  .fam-item-icon {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 0.5px solid var(--line-3);
+    display: grid; place-items: center;
+  }
+  .fam-item.done .fam-item-icon {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+  .fam-item.done .fam-item-icon::after { content: '✓'; color: #fff; font-size: 9px; }
+  .fam-item.pending .fam-item-icon {
+    background: var(--warn-soft);
+    border-color: rgba(176,115,0,0.3);
+  }
+  .fam-item.pending .fam-item-icon::after {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+  .fam-item.na .fam-item-icon {
+    background: var(--surface-alt);
+    border-style: dashed;
+  }
+  .fam-item-name {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 450;
+  }
+  .fam-item.done .fam-item-name { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-4); }
+  .fam-item.na .fam-item-name { color: var(--ink-3); }
+  .fam-item-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .fam-item-status {
+    font-size: 10.5px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-weight: 500;
+    background: var(--ok-soft);
+    color: var(--ok);
+  }
+  .fam-item.pending .fam-item-status {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .fam-item.na .fam-item-status {
+    background: var(--surface-alt);
+    color: var(--ink-3);
+  }
+  .fam-item.todo .fam-item-status {
+    background: var(--surface-alt);
+    color: var(--ink-2);
+  }
+
+  /* DRILL STACK */
+  .stack-scrim {
+    position: fixed; inset: 0;
+    background: rgba(20, 20, 18, 0.32);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 20;
+    backdrop-filter: blur(2px);
+  }
+  .stack-scrim.show { opacity: 1; pointer-events: auto; }
+
+  .layer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(640px, 92vw);
+    background: var(--bg);
+    border-left: 0.5px solid var(--line-2);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -16px 0 40px rgba(0,0,0,0.06);
+  }
+  .layer.show { transform: translateX(0); }
+  .layer.pushed {
+    transform: translateX(-32px);
+    box-shadow: -16px 0 40px rgba(0,0,0,0.04);
+  }
+  .layer.pushed::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(20, 20, 18, 0.18);
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  /* Layer 1 = case detail layer, full width */
+  .layer.l1 {
+    z-index: 31;
+    width: min(960px, 96vw);
+  }
+  .layer.l2 { z-index: 32; right: -16px; padding-right: 16px; }
+  .layer.l3 { z-index: 33; right: -32px; padding-right: 32px; }
+
+  .l-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 0.5px solid var(--line);
+    background: var(--bg);
+  }
+  .l-crumbs {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .l-crumb {
+    background: transparent; border: none;
+    padding: 2px 6px; border-radius: 4px;
+    color: var(--ink-3);
+    font-family: inherit; font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .l-crumb:hover { background: var(--surface-hover); color: var(--ink); }
+  .l-crumb.here { color: var(--ink); font-weight: 500; }
+  .l-crumbs .sep { color: var(--ink-4); }
+  .l-back {
+    width: 26px; height: 26px;
+    border: none; background: transparent;
+    border-radius: var(--radius);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .l-back:hover { background: var(--surface-hover); color: var(--ink); }
+  .l-back svg { width: 13px; height: 13px; stroke-width: 1.8; }
+  .l-actions { display: flex; gap: 4px; }
+
+  .l-body {
+    flex: 1; overflow: auto;
+    padding: 32px 40px 80px;
+  }
+  /* Tighter padding for L2/L3 since they're narrower */
+  .layer.l2 .l-body, .layer.l3 .l-body { padding: 22px 24px; }
+
+  .l-title {
+    font-size: 20px; font-weight: 500;
+    letter-spacing: -0.015em;
+    margin: 0 0 4px;
+  }
+  .l-sub {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin: 0 0 22px;
+    line-height: 1.55;
+  }
+  .l-sec { margin-bottom: 22px; }
+  .l-sec-h {
+    font-size: 11px; color: var(--ink-3);
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .l-dl {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 8px 16px; font-size: 13px;
+  }
+  .l-dl dt { color: var(--ink-3); }
+  .l-dl dd { color: var(--ink); margin: 0; }
+
+  .l-list {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .l-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 0.5px solid var(--line);
+    align-items: center;
+    cursor: pointer;
+  }
+  .l-row:last-child { border-bottom: none; }
+  .l-row:hover { background: var(--surface-alt); }
+  .l-row-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .l-row-name { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .l-row-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+  .l-row-arrow { color: var(--ink-4); font-size: 14px; }
+
+  .l-row-icon {
+    width: 28px; height: 28px;
+    border-radius: 5px;
+    background: var(--surface-alt);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .l-row-icon svg { width: 13px; height: 13px; stroke-width: 1.6; }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0 6px;
+  }
+  .progress-bar > i {
+    display: block; height: 100%;
+    background: var(--ok);
+    border-radius: 999px;
+  }
+  .milestones { display: flex; flex-direction: column; gap: 0; }
+  .milestone {
+    display: grid; grid-template-columns: 18px 1fr auto;
+    gap: 10px; padding: 9px 0;
+    border-bottom: 0.5px solid var(--line);
+    font-size: 13px;
+  }
+  .milestone:last-child { border-bottom: none; }
+  .milestone-check {
+    width: 14px; height: 14px;
+    border-radius: 4px;
+    border: 0.5px solid var(--line-3);
+    margin-top: 1px;
+  }
+  .milestone-check.done {
+    background: var(--ok);
+    border-color: var(--ok);
+    display: grid; place-items: center;
+  }
+  .milestone-check.done::after { content: '✓'; color: #fff; font-size: 9px; }
+  .milestone-name { color: var(--ink); }
+  .milestone.done .milestone-name { color: var(--ink-3); text-decoration: line-through; }
+  .milestone-due { font-size: 11.5px; color: var(--ink-3); }
+
+  .update {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .update-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 6px;
+  }
+  .update-av {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #EFE6D9;
+    color: #6B4F20;
+    display: grid; place-items: center;
+    font-size: 9.5px;
+    font-weight: 550;
+  }
+  .update-name { font-size: 12.5px; font-weight: 500; }
+  .update-time { font-size: 11.5px; color: var(--ink-3); margin-left: auto; }
+  .update-body { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+
+  /* ============ CASE DETAIL LAYOUT (used inside Layer 1) ============ */
+  .case-hero {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .case-logo {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    display: grid; place-items: center;
+    font-size: 16px; font-weight: 550;
+    color: #294166;
+    letter-spacing: -0.01em;
+  }
+  .case-hero-text { min-width: 0; }
+  .case-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .case-name {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    margin: 0 0 4px;
+    display: flex; align-items: center; gap: 10px;
+    flex-wrap: wrap;
+  }
+  .case-byline {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .case-byline a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; cursor: pointer; }
+  .case-byline a:hover { color: var(--ink); text-decoration-color: var(--ink-3); }
+
+  .stage-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px;
+    background: var(--warn-soft);
+    border: 0.5px solid rgba(176,115,0,0.18);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #6E4900;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .stage-chip .stage-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--warn);
+  }
+  .case-hero-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .case-summary {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+    max-width: 60ch;
+  }
+
+  .case-markets {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 24px;
+  }
+  .case-mkt {
+    font-size: 12px;
+    padding: 3px 10px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-radius: 4px;
+    color: var(--ink-2);
+    font-weight: 450;
+  }
+
+  /* Deadline callout (warn) */
+  .case-callout {
+    background: var(--warn-soft);
+    border: 0.5px solid rgba(176,115,0,0.20);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .case-callout-icon {
+    width: 22px; height: 22px;
+    color: var(--warn);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .case-callout-icon svg { width: 14px; height: 14px; stroke-width: 1.8; }
+  .case-callout-text { font-size: 13px; line-height: 1.55; color: var(--ink); min-width: 0; flex: 1; }
+  .case-callout-text b { color: #6E4900; font-weight: 500; display: block; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+  .case-callout-text .countdown {
+    font-variant-numeric: tabular-nums;
+    color: #6E4900;
+    font-weight: 500;
+  }
+
+  .case-sec { margin-bottom: 32px; }
+  .case-sec-h {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .case-sec-h h2 {
+    font-size: 14px; font-weight: 500; margin: 0; color: var(--ink);
+  }
+  .case-sec-action {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    background: transparent; border: none; padding: 0;
+  }
+  .case-sec-action:hover { color: var(--ink); }
+
+  .case-kv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 32px;
+  }
+  .case-kv {
+    display: flex; flex-direction: column;
+    gap: 2px; padding: 4px 0;
+  }
+  .case-kv .k { font-size: 11.5px; color: var(--ink-3); font-weight: 450; }
+  .case-kv .v { font-size: 13.5px; color: var(--ink); }
+  .case-kv .v.long { font-size: 13px; line-height: 1.55; color: var(--ink-2); margin-top: 2px; }
+  .case-kv.span-2 { grid-column: span 2; }
+
+  .case-help-list { display: flex; flex-direction: column; gap: 0; }
+  .case-help-row {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 0.5px solid var(--line);
+    align-items: center;
+  }
+  .case-help-row:last-child { border-bottom: none; }
+  .case-help-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--ink-2);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .case-help-icon svg { width: 14px; height: 14px; stroke-width: 1.6; }
+  .case-help-text { min-width: 0; }
+  .case-help-name {
+    font-size: 13.5px; font-weight: 500; color: var(--ink);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .case-help-desc { font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.5; }
+  .due-tag {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--warn-soft);
+    color: #6E4900;
+    border: 0.5px solid rgba(176,115,0,0.15);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .case-log { display: flex; flex-direction: column; gap: 0; }
+  .case-log-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--line);
+    align-items: flex-start;
+    font-size: 13px;
+  }
+  .case-log-row:last-child { border-bottom: none; }
+  .case-log-date {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    padding-top: 1px;
+  }
+  .case-log-text { color: var(--ink); }
+  .case-log-by { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+  .case-log-magic {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px;
+    color: var(--magic);
+    background: var(--magic-soft);
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 500;
+    margin-left: 6px;
+  }
+  .case-log-magic svg { width: 9px; height: 9px; }
+
+  .case-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .case-link-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    transition: border-color 0.1s, background 0.1s;
+    cursor: pointer;
+  }
+  .case-link-row:hover {
+    border-color: var(--line-3);
+    background: var(--surface-alt);
+  }
+  .case-link-icon {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .case-link-icon svg { width: 12px; height: 12px; }
+  .case-link-text { min-width: 0; flex: 1; }
+  .case-link-name { color: var(--ink); }
+  .case-link-url { font-size: 11.5px; color: var(--ink-3); font-family: 'JetBrains Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .case-link-arrow { color: var(--ink-4); }
+
+  @media (max-width: 720px) {
+    .case-kv-grid { grid-template-columns: 1fr; }
+    .case-links { grid-template-columns: 1fr; }
+    .case-hero { grid-template-columns: 56px 1fr; }
+    .case-hero-actions { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top">
+  <div class="top-l">
+    <div class="partner">
+      <span class="firm">Maple Pathway</span>
+      <span class="div"></span>
+      <span>Immigration Consulting · RCIC</span>
+    </div>
+    <div class="crumbs">
+      <span>Clients</span>
+      <span class="sep">/</span>
+      <span class="here">Priya Sharma</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-magic">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+      Ask Maple AI
+    </button>
+    <button class="btn btn-ghost">Share</button>
+    <button class="btn">Messages</button>
+    <button class="btn">Action items <span class="req-badge">3</span></button>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page" id="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="av-lg">PS</div>
+    <div style="min-width:0; flex:1;">
+      <h1 class="hero-name">
+        Priya Sharma
+        <span class="verified">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+          ID verified
+        </span>
+      </h1>
+      <p class="hero-role">Express Entry · Federal Skilled Worker (FSW)</p>
+      <div class="hero-meta">
+        <span class="item">Bengaluru, IN → Toronto, ON</span>
+        <span class="sep">·</span>
+        <span class="item"><span class="stage-dot"></span>ITA received</span>
+        <span class="sep">·</span>
+        <span class="item">File MP-2026-0418 · CRS 524</span>
+        <span class="sep">·</span>
+        <span class="item" style="color: var(--ok);"><span class="stage-dot live"></span>Active 18m ago</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIDGET CANVAS -->
+  <div class="canvas">
+
+    <!-- Consultant note -->
+    <div class="w span-6" data-widget="bio">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></span>
+          <span class="w-title">Note from your consultant</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <p class="w-bio">You received your Invitation to Apply on April 28. We have 60 days to submit a complete e-APR. Please upload your IMM 5669 schedule and police certificate this week so we can keep you ahead of the deadline.</p>
+    </div>
+
+    <!-- Case (4 cols) -->
+    <div class="w span-4" data-widget="case">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="w-title">Your case</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <div class="w-body">
+        <h3 class="w-headline">Permanent Residence — Express Entry</h3>
+        <p class="w-summary muted">Federal Skilled Worker stream. ITA received Apr 28, 2026. e-APR due by Jun 27, 2026.</p>
+        <div class="w-tags">
+          <span class="w-tag">FSW</span>
+          <span class="w-tag">CRS 524</span>
+          <span class="w-tag">NOC 21231</span>
+          <span class="w-tag">Spouse + 1 child</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action items -->
+    <div class="w span-2" data-widget="action-items">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+          <span class="w-title">For you to do</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <div class="w-body">
+        <div class="w-lanes">
+          <div class="w-lane"><svg class="lane-i" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg><span class="w-lane-name">Upload IMM 5669</span><span class="w-lane-arrow">›</span></div>
+          <div class="w-lane"><svg class="lane-i" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="w-lane-name">Book biometrics</span><span class="w-lane-arrow">›</span></div>
+          <div class="w-lane"><svg class="lane-i" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg><span class="w-lane-name">Police certificate</span><span class="w-lane-arrow">›</span></div>
+          <div class="w-lane"><svg class="lane-i" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="w-lane-name">Pay government fees</span><span class="w-lane-arrow">›</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stages -->
+    <div class="w span-3" data-widget="stages">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="w-title">Application stages</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <div class="w-body">
+        <div class="w-goals">
+          <div class="w-goal"><span class="w-goal-num">1</span><span class="w-goal-text">Submit complete e-APR to IRCC</span><span class="w-goal-due">Jun 27</span></div>
+          <div class="w-goal"><span class="w-goal-num">2</span><span class="w-goal-text">Medical exam &amp; biometrics</span><span class="w-goal-due">Jul</span></div>
+          <div class="w-goal"><span class="w-goal-num">3</span><span class="w-goal-text">COPR &amp; landing in Canada</span><span class="w-goal-due">Q4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="w span-3" data-widget="documents">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <span class="w-title">Documents</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <div class="w-body">
+        <div class="w-docs">
+          <div class="w-doc"><div class="w-doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><span class="w-doc-name">Passport (primary applicant)</span><span class="w-doc-status">Verified</span></div>
+          <div class="w-doc"><div class="w-doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div><span class="w-doc-name">IELTS results · CLB 9</span><span class="w-doc-status">Verified</span></div>
+          <div class="w-doc"><div class="w-doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><span class="w-doc-name">Police certificate · India</span><span class="w-doc-status pending">Pending</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- At a glance -->
+    <div class="w span-2" data-widget="glance">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="w-title">At a glance</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <div class="w-body">
+        <div class="w-kv">
+          <span class="k">CRS score</span><span class="v">524</span>
+          <span class="k">e-APR due</span><span class="v">Jun 27</span>
+          <span class="k">Days left</span><span class="v" style="color:var(--warn);">52</span>
+          <span class="k">File complete</span><span class="v" style="color:var(--ok);">78%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Book a call -->
+    <div class="w span-2" data-widget="schedule">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <span class="w-title">Book a call</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <div class="w-body">
+        <div class="bk-mini-next">Next call: <b>Wed May 14 · 9:00 AM</b></div>
+        <div class="bk-slots">
+          <div class="bk-slot">
+            <span class="bk-slot-day">Tue May 13</span>
+            <span class="bk-slot-time">2:00 PM</span>
+          </div>
+          <div class="bk-slot">
+            <span class="bk-slot-day">Thu May 15</span>
+            <span class="bk-slot-time">10:30 AM</span>
+          </div>
+          <div class="bk-slot">
+            <span class="bk-slot-day">Fri May 16</span>
+            <span class="bk-slot-time">3:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Family switcher -->
+    <div class="w span-2" data-widget="family">
+      <div class="w-head">
+        <div class="w-head-l">
+          <span class="w-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+          <span class="w-title">Family checklist</span>
+        </div>
+        <button class="w-drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 17l10-10M7 7h10v10"/></svg></button>
+      </div>
+      <div class="w-body">
+        <div class="w-fam-tabs">
+          <div class="w-fam-tab active">
+            <div class="w-fam-tab-name">Priya</div>
+            <div class="w-fam-tab-role">You</div>
+          </div>
+          <div class="w-fam-tab">
+            <div class="w-fam-tab-name">Rohan</div>
+            <div class="w-fam-tab-role">Spouse</div>
+          </div>
+          <div class="w-fam-tab">
+            <div class="w-fam-tab-name">Aarav</div>
+            <div class="w-fam-tab-role">Child</div>
+          </div>
+        </div>
+        <div class="w-fam-progress">
+          <div class="w-fam-prog-meta">
+            <span>Priya's checklist</span>
+            <span><b>9</b>/12 done</span>
+          </div>
+          <div class="w-fam-prog-bar"><i style="width: 75%;"></i></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- DRILL STACK -->
+<div class="stack-scrim" id="stack-scrim"></div>
+
+<aside class="layer l1" id="layer-1">
+  <div class="l-head">
+    <div style="display:flex; align-items:center; gap: 8px; min-width: 0;">
+      <button class="l-back" id="l1-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      <div class="l-crumbs" id="l1-crumbs">
+        <button class="l-crumb">Client</button>
+        <span class="sep">/</span>
+        <button class="l-crumb here" id="l1-title">Stages</button>
+      </div>
+    </div>
+    <div class="l-actions"><button class="btn btn-ghost" style="height:26px; font-size:12.5px;">Open full</button></div>
+  </div>
+  <div class="l-body" id="l1-body"></div>
+</aside>
+
+<aside class="layer l2" id="layer-2">
+  <div class="l-head">
+    <div style="display:flex; align-items:center; gap: 8px; min-width: 0;">
+      <button class="l-back" id="l2-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="l-crumbs" id="l2-crumbs">
+        <button class="l-crumb">Client</button>
+        <span class="sep">/</span>
+        <button class="l-crumb" id="l2-parent">Stages</button>
+        <span class="sep">/</span>
+        <button class="l-crumb here" id="l2-title">Stage 1</button>
+      </div>
+    </div>
+  </div>
+  <div class="l-body" id="l2-body"></div>
+</aside>
+
+<aside class="layer l3" id="layer-3">
+  <div class="l-head">
+    <div style="display:flex; align-items:center; gap: 8px; min-width: 0;">
+      <button class="l-back" id="l3-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="l-crumbs" id="l3-crumbs">
+        <button class="l-crumb">…</button>
+        <span class="sep">/</span>
+        <button class="l-crumb" id="l3-parent">Stage 1</button>
+        <span class="sep">/</span>
+        <button class="l-crumb here" id="l3-title">Update</button>
+      </div>
+    </div>
+  </div>
+  <div class="l-body" id="l3-body"></div>
+</aside>
+
+<script>
+const page  = document.getElementById('page');
+const scrim = document.getElementById('stack-scrim');
+const L = [
+  document.getElementById('layer-1'),
+  document.getElementById('layer-2'),
+  document.getElementById('layer-3'),
+];
+const stack = [];
+
+function renderStack() {
+  L.forEach((el, i) => {
+    if (i < stack.length) {
+      el.classList.add('show');
+      el.classList.toggle('pushed', i < stack.length - 1);
+    } else {
+      el.classList.remove('show', 'pushed');
+    }
+  });
+  if (stack.length > 0) {
+    page.classList.add('layered');
+    scrim.classList.add('show');
+  } else {
+    page.classList.remove('layered');
+    scrim.classList.remove('show');
+  }
+  if (stack.length > 0) {
+    const top = stack[stack.length - 1];
+    const level = stack.length - 1;
+    top.render(level);
+  }
+}
+
+function push(entry) {
+  if (stack.length >= 3) stack.pop();
+  stack.push(entry);
+  renderStack();
+}
+function popTo(depth) {
+  while (stack.length > depth) stack.pop();
+  renderStack();
+}
+function pop() { popTo(stack.length - 1); }
+function popAll() { popTo(0); }
+
+document.getElementById('l1-back').addEventListener('click', () => popTo(0));
+document.getElementById('l2-back').addEventListener('click', () => popTo(1));
+document.getElementById('l3-back').addEventListener('click', () => popTo(2));
+scrim.addEventListener('click', popAll);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') pop(); });
+
+const WIDGETS = {
+
+  bio: {
+    title: 'Note from your consultant',
+    parent: 'Client',
+    body: () => `
+      <h2 class="l-title">Message from Sarah Chen, RCIC</h2>
+      <p class="l-sub">Posted Apr 30, 2026 — pinned to your file.</p>
+
+      <div class="l-sec">
+        <div class="l-sec-h">Direct message</div>
+        <p style="font-size:15px; line-height:1.65; color: var(--ink); font-style: italic;">
+          “Congratulations Priya — your ITA arrived on April 28. We now have 60 days to submit a complete e-APR. Please upload your IMM 5669 schedule and police certificate this week so we stay well ahead of the Jun 27 deadline. I'll review everything within 24 hours of upload.”
+        </p>
+      </div>
+
+      <div class="l-sec">
+        <div class="l-sec-h">How we work together</div>
+        <dl class="l-dl">
+          <dt>Lead consultant</dt><dd>Sarah Chen · RCIC R512847</dd>
+          <dt>Response time</dt><dd>Within 1 business day</dd>
+          <dt>Channels</dt><dd>This portal · Email · Scheduled calls</dd>
+          <dt>Office hours</dt><dd>Mon–Fri, 9am–5pm ET</dd>
+          <dt>Time zone</dt><dd>Toronto (UTC−4)</dd>
+          <dt>Languages</dt><dd>English, Mandarin, Hindi</dd>
+        </dl>
+      </div>
+    `
+  },
+
+  /* ---------- CASE: full detail page rendered inside L1 ---------- */
+  case: {
+    title: 'Your case',
+    parent: 'Client',
+    body: () => `
+      <div class="case-hero">
+        <div class="case-logo">EE</div>
+        <div class="case-hero-text">
+          <div class="case-tag">Case file</div>
+          <h1 class="case-name">
+            Express Entry — Federal Skilled Worker
+            <span class="stage-chip">
+              <span class="stage-dot"></span>
+              ITA received
+            </span>
+          </h1>
+          <p class="case-byline">File <a>MP-2026-0418</a> · Opened Mar 8, 2026 · Lead consultant <a>Sarah Chen, RCIC R512847</a></p>
+        </div>
+        <div class="case-hero-actions">
+          <button class="btn btn-ghost">Print</button>
+          <button class="btn">Download summary</button>
+        </div>
+      </div>
+
+      <p class="case-summary">You received your Invitation to Apply on April 28, 2026 from a draw with a CRS cut-off of 491. Your application for permanent residence is being prepared as a family unit including your spouse Rohan and son Aarav. The complete electronic Application for Permanent Residence (e-APR) must be submitted to IRCC within 60 days of the ITA.</p>
+
+      <div class="case-markets">
+        <span class="case-mkt">FSW stream</span>
+        <span class="case-mkt">CRS 524</span>
+        <span class="case-mkt">NOC 21231</span>
+        <span class="case-mkt">Family of 4</span>
+      </div>
+
+      <div class="case-callout">
+        <div class="case-callout-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div class="case-callout-text">
+          <b>e-APR deadline</b>
+          Complete electronic application due to IRCC by <span class="countdown">June 27, 2026</span> · <span class="countdown">52 days remaining</span>. File is currently 78% complete — outstanding items below.
+        </div>
+      </div>
+
+      <div class="case-sec">
+        <div class="case-sec-h"><h2>File details</h2></div>
+        <div class="case-kv-grid">
+          <div class="case-kv"><span class="k">Principal applicant</span><span class="v">Priya Sharma</span></div>
+          <div class="case-kv"><span class="k">IRCC UCI</span><span class="v">1234-5678</span></div>
+          <div class="case-kv"><span class="k">Stream</span><span class="v">Federal Skilled Worker</span></div>
+          <div class="case-kv"><span class="k">NOC code</span><span class="v">21231 · Software engineers</span></div>
+          <div class="case-kv"><span class="k">CRS score</span><span class="v">524 (draw cut-off 491)</span></div>
+          <div class="case-kv"><span class="k">Language test</span><span class="v">IELTS · CLB 9 across all bands</span></div>
+          <div class="case-kv"><span class="k">ITA received</span><span class="v">April 28, 2026</span></div>
+          <div class="case-kv"><span class="k">e-APR deadline</span><span class="v" style="color: var(--warn); font-weight: 500;">June 27, 2026</span></div>
+          <div class="case-kv"><span class="k">File completeness</span><span class="v" style="color: var(--ok); font-weight: 500;">78% — on track</span></div>
+          <div class="case-kv"><span class="k">Retainer</span><span class="v">Signed Mar 8, 2026</span></div>
+          <div class="case-kv span-2">
+            <span class="k">Eligibility &amp; strategy</span>
+            <span class="v long">Meets FSW eligibility on points (above 67/100), with WES-verified Master's equivalent and three years of skilled work in NOC 21231. Spouse adds CRS points through her IELTS score and Canadian sister. Indian police certificate is the critical-path item — typically 3–4 weeks turnaround via PSK.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-sec">
+        <div class="case-sec-h">
+          <h2>What you need to do</h2>
+          <button class="case-sec-action" data-drill="open-action-items">View all →</button>
+        </div>
+        <div class="case-help-list">
+          <div class="case-help-row" data-drill="action-imm5669">
+            <div class="case-help-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+            </div>
+            <div class="case-help-text">
+              <div class="case-help-name">
+                Complete &amp; upload IMM 5669
+                <span class="due-tag">Due May 12</span>
+              </div>
+              <div class="case-help-desc">Schedule A — background declaration covering 10 years of address &amp; employment history. Sarah has pre-filled what we know.</div>
+            </div>
+            <button class="btn">Open form</button>
+          </div>
+          <div class="case-help-row" data-drill="action-police">
+            <div class="case-help-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg>
+            </div>
+            <div class="case-help-text">
+              <div class="case-help-name">
+                Request Indian police certificate
+                <span class="due-tag">Critical path</span>
+              </div>
+              <div class="case-help-desc">Apply via Passport Seva Kendra (PSK) Bengaluru. Allow 3–4 weeks. Required for both you and Rohan; Aarav is exempt.</div>
+            </div>
+            <button class="btn">View guide</button>
+          </div>
+          <div class="case-help-row" data-drill="action-funds">
+            <div class="case-help-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <div class="case-help-text">
+              <div class="case-help-name">
+                Provide proof of funds
+                <span class="due-tag">Due May 22</span>
+              </div>
+              <div class="case-help-desc">$36,455 CAD threshold for family of 4. Six months of bank history, liquid funds only — no real estate or fixed deposits.</div>
+            </div>
+            <button class="btn">Upload</button>
+          </div>
+          <div class="case-help-row" data-drill="action-employer">
+            <div class="case-help-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
+            </div>
+            <div class="case-help-text">
+              <div class="case-help-name">
+                Updated employer reference letter
+                <span class="due-tag">Due May 18</span>
+              </div>
+              <div class="case-help-desc">Must be on company letterhead with duties matching NOC 21231 explicitly. We've shared a template you can forward to HR.</div>
+            </div>
+            <button class="btn">Get template</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-sec">
+        <div class="case-sec-h">
+          <h2>Case history</h2>
+          <button class="case-sec-action">View all →</button>
+        </div>
+        <div class="case-log">
+          <div class="case-log-row">
+            <div class="case-log-date">May 5</div>
+            <div>
+              <div class="case-log-text">
+                Auto-flagged 2 form gaps in IMM 5669 draft
+                <span class="case-log-magic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+                  AI
+                </span>
+              </div>
+              <div class="case-log-by">Sarah is reviewing · Section 9 travel history and Section 11 memberships</div>
+            </div>
+          </div>
+          <div class="case-log-row">
+            <div class="case-log-date">May 3</div>
+            <div>
+              <div class="case-log-text">ITA letter uploaded to file</div>
+              <div class="case-log-by">Sarah · Apr 28 PDF from IRCC portal</div>
+            </div>
+          </div>
+          <div class="case-log-row">
+            <div class="case-log-date">Apr 30</div>
+            <div>
+              <div class="case-log-text">IELTS results verified</div>
+              <div class="case-log-by">CLB 9 confirmed across all four bands · maximum language points</div>
+            </div>
+          </div>
+          <div class="case-log-row">
+            <div class="case-log-date">Apr 28</div>
+            <div>
+              <div class="case-log-text">ITA received from IRCC</div>
+              <div class="case-log-by">Draw cut-off 491 · your CRS 524 cleared comfortably</div>
+            </div>
+          </div>
+          <div class="case-log-row">
+            <div class="case-log-date">Apr 12</div>
+            <div>
+              <div class="case-log-text">WES Educational Credential Assessment received</div>
+              <div class="case-log-by">Master's equivalent confirmed</div>
+            </div>
+          </div>
+          <div class="case-log-row">
+            <div class="case-log-date">Mar 8</div>
+            <div>
+              <div class="case-log-text">Retainer signed · file opened</div>
+              <div class="case-log-by">FSW stream recommended after eligibility assessment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-sec">
+        <div class="case-sec-h"><h2>Forms and resources</h2></div>
+        <div class="case-links">
+          <a class="case-link-row">
+            <div class="case-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+            <div class="case-link-text">
+              <div class="case-link-name">IRCC Express Entry guide</div>
+              <div class="case-link-url">canada.ca/express-entry</div>
+            </div>
+            <span class="case-link-arrow">↗</span>
+          </a>
+          <a class="case-link-row">
+            <div class="case-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <div class="case-link-text">
+              <div class="case-link-name">IMM 5669 — fillable template</div>
+              <div class="case-link-url">PDF · 240 KB</div>
+            </div>
+            <span class="case-link-arrow">↗</span>
+          </a>
+          <a class="case-link-row">
+            <div class="case-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>
+            <div class="case-link-text">
+              <div class="case-link-name">Employer reference letter template</div>
+              <div class="case-link-url">DOCX · 38 KB</div>
+            </div>
+            <span class="case-link-arrow">↗</span>
+          </a>
+          <a class="case-link-row">
+            <div class="case-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M10 11l5 3-5 3v-6z" fill="currentColor"/></svg></div>
+            <div class="case-link-text">
+              <div class="case-link-name">Walkthrough — Filling IMM 5669</div>
+              <div class="case-link-url">Loom · 6:42</div>
+            </div>
+            <span class="case-link-arrow">↗</span>
+          </a>
+          <a class="case-link-row">
+            <div class="case-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>
+            <div class="case-link-text">
+              <div class="case-link-name">Proof of funds checklist</div>
+              <div class="case-link-url">PDF · 120 KB</div>
+            </div>
+            <span class="case-link-arrow">↗</span>
+          </a>
+          <a class="case-link-row">
+            <div class="case-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg></div>
+            <div class="case-link-text">
+              <div class="case-link-name">PSK Bengaluru — appointment booking</div>
+              <div class="case-link-url">passportindia.gov.in</div>
+            </div>
+            <span class="case-link-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    `
+  },
+
+  'action-items': {
+    title: 'Action items for you',
+    parent: 'Client',
+    body: () => `
+      <h2 class="l-title">Action items for you</h2>
+      <p class="l-sub">Items waiting on you. Tap any row for instructions.</p>
+
+      <div class="l-list">
+        <div class="l-row" data-drill="action-imm5669">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <div><div class="l-row-name">Upload IMM 5669 (Schedule A)</div><div class="l-row-sub">Background declaration · due May 12</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="action-biometrics">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div><div class="l-row-name">Book biometrics appointment</div><div class="l-row-sub">VFS Global Bengaluru · book after e-APR submission</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="action-police">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg></div>
+          <div><div class="l-row-name">Request Indian police certificate</div><div class="l-row-sub">Allow 3–4 weeks · request this week</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="action-fees">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div><div class="l-row-name">Pay government fees</div><div class="l-row-sub">$2,140 CAD total · paid at e-APR submission</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+      </div>
+    `
+  },
+
+  stages: {
+    title: 'Application stages',
+    parent: 'Client',
+    body: () => `
+      <h2 class="l-title">Application stages</h2>
+      <p class="l-sub">From ITA to landing in Canada — the full path.</p>
+
+      <div class="l-list">
+        <div class="l-row" data-drill="stage-1">
+          <div class="l-row-num">1</div>
+          <div>
+            <div class="l-row-name">Submit complete e-APR to IRCC</div>
+            <div class="l-row-sub">Due Jun 27 · 78% complete</div>
+          </div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="stage-2">
+          <div class="l-row-num">2</div>
+          <div>
+            <div class="l-row-name">Medical exam &amp; biometrics</div>
+            <div class="l-row-sub">Expected July · panel physician booked</div>
+          </div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="stage-3">
+          <div class="l-row-num">3</div>
+          <div>
+            <div class="l-row-name">COPR issued &amp; landing in Canada</div>
+            <div class="l-row-sub">Expected Q4 2026 · IRCC service standard 6 months</div>
+          </div>
+          <span class="l-row-arrow">›</span>
+        </div>
+      </div>
+    `
+  },
+
+  documents: {
+    title: 'Documents on file',
+    parent: 'Client',
+    body: () => `
+      <h2 class="l-title">Documents on file</h2>
+      <p class="l-sub">All documents collected for your application. Green = verified.</p>
+
+      <div class="l-list">
+        <div class="l-row" data-drill="doc-passport">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <div><div class="l-row-name">Passport — primary applicant</div><div class="l-row-sub">PDF · valid until Aug 2031 · Verified</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="doc-ielts">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>
+          <div><div class="l-row-name">IELTS results · CLB 9</div><div class="l-row-sub">PDF · 1.2 MB · Verified Apr 30</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="doc-eca">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+          <div><div class="l-row-name">WES Educational Credential Assessment</div><div class="l-row-sub">PDF · Master's equivalent · Verified</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="doc-police">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/></svg></div>
+          <div><div class="l-row-name">Police certificate · India</div><div class="l-row-sub">Pending — requested via VFS Global</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="doc-employment">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>
+          <div><div class="l-row-name">Employment reference letter</div><div class="l-row-sub">Pending — requested from HR · NOC 21231 duties required</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+      </div>
+    `
+  },
+
+  glance: {
+    title: 'At a glance',
+    parent: 'Client',
+    body: () => `
+      <h2 class="l-title">At a glance</h2>
+      <p class="l-sub">Key facts on your file.</p>
+      <dl class="l-dl">
+        <dt>File opened</dt><dd>March 8, 2026</dd>
+        <dt>Lead consultant</dt><dd>Sarah Chen, RCIC R512847</dd>
+        <dt>Stream</dt><dd>Express Entry — FSW</dd>
+        <dt>CRS score</dt><dd>524 (draw cut-off 491)</dd>
+        <dt>e-APR deadline</dt><dd style="color: var(--warn); font-weight:500;">June 27, 2026</dd>
+        <dt>Days remaining</dt><dd style="color: var(--warn); font-weight:500;">52 days</dd>
+        <dt>File completeness</dt><dd style="color: var(--ok); font-weight: 500;">78%</dd>
+        <dt>Languages</dt><dd>English, Hindi, Kannada</dd>
+        <dt>Time zone</dt><dd>Bengaluru (UTC+5:30)</dd>
+        <dt>Next call</dt><dd>Wed May 14 · 9am ET</dd>
+      </dl>
+    `
+  },
+
+  activity: {
+    title: 'Recent activity',
+    parent: 'Client',
+    body: () => `
+      <h2 class="l-title">Recent activity</h2>
+      <p class="l-sub">Everything that happened on your file recently.</p>
+
+      <div class="l-list">
+        <div class="l-row" data-drill="act-ita">
+          <div class="l-row-icon" style="background:transparent; border: 0.5px solid var(--line-2);"><span style="width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(31,122,77,0.45);animation:dot-breathe 2.6s ease-in-out infinite;"></span></div>
+          <div><div class="l-row-name">Sarah uploaded ITA letter</div><div class="l-row-sub">1 day ago · Apr 28 ITA from IRCC</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row" data-drill="act-ielts">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div><div class="l-row-name">IELTS results verified</div><div class="l-row-sub">5 days ago · CLB 9 confirmed</div></div>
+          <span class="l-row-arrow">›</span>
+        </div>
+        <div class="l-row">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <div><div class="l-row-name">Retainer agreement signed</div><div class="l-row-sub">3 weeks ago</div></div>
+        </div>
+        <div class="l-row">
+          <div class="l-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div><div class="l-row-name">Eligibility assessment completed</div><div class="l-row-sub">3 weeks ago · FSW recommended</div></div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ---------- TIMELINE: full journey view ---------- */
+  timeline: {
+    title: 'Your journey',
+    parent: 'Client',
+    body: () => {
+      const stops = [
+        { key: 'eligibility', label: 'Eligibility', date: 'Mar 8, 2026', state: 'done',
+          desc: 'Initial assessment with Sarah confirmed FSW eligibility. Recommended approach: Express Entry profile creation, target IELTS CLB 9.', meta: 'Completed Mar 8 · documented in retainer' },
+        { key: 'pool', label: 'Profile in pool', date: 'Apr 14, 2026', state: 'done',
+          desc: 'Express Entry profile submitted to IRCC pool with CRS 524. Above the typical FSW draw cut-off.', meta: 'Active in pool for 14 days before ITA' },
+        { key: 'ita', label: 'ITA received', date: 'Apr 28, 2026', state: 'done',
+          desc: 'Invitation to Apply received from IRCC. Draw cut-off was 491 — your 524 cleared comfortably.', meta: '60-day window to submit complete e-APR' },
+        { key: 'eapr', label: 'e-APR preparation', date: 'Now · Due Jun 27', state: 'now',
+          desc: 'Currently gathering remaining documents and forms. Police certificate is the critical-path item. We aim to submit by mid-June to keep buffer.', meta: '52 days remaining · 78% file complete' },
+        { key: 'aor', label: 'Acknowledgement of Receipt', date: 'Est. Jul 2026', state: 'future',
+          desc: 'Within 2 weeks of e-APR submission, IRCC issues an AOR. This officially starts the processing clock and triggers the medical exam request.', meta: 'IRCC standard: AOR within 14 days of submission' },
+        { key: 'medbio', label: 'Medical &amp; biometrics', date: 'Est. Aug 2026', state: 'future',
+          desc: 'After AOR, IRCC issues medical instructions and a biometrics letter. Panel physician exam for all 3 family members; biometrics at VFS Bengaluru.', meta: 'Must be completed within 30 days of letters' },
+        { key: 'copr', label: 'COPR issued', date: 'Est. Q4 2026', state: 'future',
+          desc: 'Confirmation of Permanent Residence and PR visa stamp. IRCC service standard for FSW is approximately 5–6 months from AOR.', meta: 'IRCC current avg: 5.2 months' },
+        { key: 'landing', label: 'Landing in Canada', date: 'Est. Nov–Dec 2026', state: 'future',
+          desc: 'Travel to Canada and complete the landing interview at the port of entry. After landing, you have 5 years to apply for citizenship.', meta: 'Must land before COPR expiry · landing checklist prepared closer to date' },
+      ];
+      const labels = {
+        done: { cls: 'done', text: 'Completed' },
+        now:  { cls: 'now',  text: 'In progress' },
+        future: { cls: '',   text: 'Upcoming' },
+      };
+      return `
+        <h2 class="l-title">Your journey to Canada</h2>
+        <p class="l-sub">From first consultation to landing — every step, with realistic timing.</p>
+
+        <div class="tl-band">
+          <div class="tl-band-cell">
+            <div class="b-k">Started</div>
+            <div class="b-v">Mar 8, 2026</div>
+          </div>
+          <div class="tl-band-cell now">
+            <div class="b-k">You're here</div>
+            <div class="b-v">e-APR prep · Day 60</div>
+          </div>
+          <div class="tl-band-cell">
+            <div class="b-k">Est. landing</div>
+            <div class="b-v">Nov–Dec 2026</div>
+          </div>
+          <div class="tl-band-cell">
+            <div class="b-k">~ Time left</div>
+            <div class="b-v">7 months</div>
+          </div>
+        </div>
+
+        <div class="tl-track">
+          <div class="tl-rail">
+            <div class="tl-rail-fill" style="width: 38%;"></div>
+            <div class="tl-rail-future" style="left: 38%; width: 62%;"></div>
+          </div>
+          <div class="tl-nodes">
+            ${stops.map(s => `
+              <div class="tl-node ${s.state === 'done' ? 'done' : ''} ${s.state === 'now' ? 'now' : ''}">
+                <div class="tl-node-dot"></div>
+                <div class="tl-node-label">${s.label}</div>
+                <div class="tl-node-date">${s.date.replace(/^Est\. /, '~ ').replace(/, 2026/g, '')}</div>
+              </div>
+            `).slice(0, 7).join('')}
+          </div>
+        </div>
+
+        <div class="ircc-box">
+          <div class="ircc-box-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+          </div>
+          <div class="ircc-box-text">
+            <b>IRCC processing context</b>
+            <p>IRCC currently processes FSW applications in approximately <b style="font-weight:500;">5.2 months</b> from AOR. Federal Skilled Worker draws have run roughly every 2 weeks in 2026. These timelines are public IRCC averages and can shift — Sarah will flag any policy change that affects your file.</p>
+          </div>
+        </div>
+
+        <div class="l-sec">
+          <div class="l-sec-h">Step-by-step</div>
+          ${stops.map(s => `
+            <div class="tl-detail ${s.state === 'now' ? 'is-now' : ''}">
+              <div class="tl-detail-h">
+                <span class="tl-detail-name">${s.label}</span>
+                <span class="tl-detail-when ${s.state === 'done' ? 'done' : ''} ${s.state === 'now' ? 'now' : ''}">${labels[s.state].text} · ${s.date}</span>
+              </div>
+              <div class="tl-detail-body">${s.desc}</div>
+              <div class="tl-detail-meta">${s.meta}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+  },
+
+  /* ---------- BOOK A CALL ---------- */
+  schedule: {
+    title: 'Book a call',
+    parent: 'Client',
+    body: () => `
+      <div class="sch-top">
+        <div class="sch-av">SC</div>
+        <div>
+          <h2 class="sch-name">Sarah Chen, RCIC</h2>
+          <p class="sch-role">Lead consultant · R512847 · Toronto (UTC−4)</p>
+        </div>
+      </div>
+
+      <div class="l-sec">
+        <div class="l-sec-h">Meeting type</div>
+        <div class="sch-types">
+          <div class="sch-type active" data-type="checkin">
+            <span>Check-in</span>
+            <span class="sch-type-dur">15 min</span>
+          </div>
+          <div class="sch-type" data-type="review">
+            <span>Document review</span>
+            <span class="sch-type-dur">30 min</span>
+          </div>
+          <div class="sch-type" data-type="strategy">
+            <span>Strategy call</span>
+            <span class="sch-type-dur">45 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="l-sec">
+        <div class="l-sec-h">Pick a date</div>
+        <div class="sch-cal">
+          <div class="sch-cal-head">
+            <span class="sch-cal-month">May 2026</span>
+            <div class="sch-cal-nav">
+              <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="sch-cal-week">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div class="sch-cal-grid" id="sch-cal-grid">
+            <button class="sch-day muted" disabled>26</button>
+            <button class="sch-day muted" disabled>27</button>
+            <button class="sch-day muted" disabled>28</button>
+            <button class="sch-day muted" disabled>29</button>
+            <button class="sch-day muted" disabled>30</button>
+            <button class="sch-day muted" disabled>1</button>
+            <button class="sch-day muted" disabled>2</button>
+
+            <button class="sch-day" disabled>3</button>
+            <button class="sch-day" disabled>4</button>
+            <button class="sch-day" disabled>5</button>
+            <button class="sch-day" disabled>6</button>
+            <button class="sch-day has-slots">7</button>
+            <button class="sch-day has-slots">8</button>
+            <button class="sch-day" disabled>9</button>
+
+            <button class="sch-day" disabled>10</button>
+            <button class="sch-day has-slots">11</button>
+            <button class="sch-day has-slots">12</button>
+            <button class="sch-day has-slots selected">13</button>
+            <button class="sch-day has-slots">14</button>
+            <button class="sch-day has-slots">15</button>
+            <button class="sch-day" disabled>16</button>
+
+            <button class="sch-day" disabled>17</button>
+            <button class="sch-day has-slots">18</button>
+            <button class="sch-day" disabled>19</button>
+            <button class="sch-day has-slots">20</button>
+            <button class="sch-day has-slots">21</button>
+            <button class="sch-day has-slots">22</button>
+            <button class="sch-day" disabled>23</button>
+
+            <button class="sch-day" disabled>24</button>
+            <button class="sch-day has-slots">25</button>
+            <button class="sch-day has-slots">26</button>
+            <button class="sch-day has-slots">27</button>
+            <button class="sch-day has-slots">28</button>
+            <button class="sch-day has-slots">29</button>
+            <button class="sch-day" disabled>30</button>
+
+            <button class="sch-day" disabled>31</button>
+            <button class="sch-day muted" disabled>1</button>
+            <button class="sch-day muted" disabled>2</button>
+            <button class="sch-day muted" disabled>3</button>
+            <button class="sch-day muted" disabled>4</button>
+            <button class="sch-day muted" disabled>5</button>
+            <button class="sch-day muted" disabled>6</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="l-sec">
+        <p class="sch-slots-h">Tuesday, May 13 · Available times</p>
+        <div class="sch-slots-grid">
+          <button class="sch-slot-btn">9:00 AM</button>
+          <button class="sch-slot-btn">9:30 AM</button>
+          <button class="sch-slot-btn selected">2:00 PM</button>
+          <button class="sch-slot-btn">2:30 PM</button>
+          <button class="sch-slot-btn">3:00 PM</button>
+          <button class="sch-slot-btn">4:30 PM</button>
+        </div>
+      </div>
+
+      <div class="sch-confirm">
+        <div class="sch-confirm-info">
+          <b>15-min check-in</b> with Sarah · <b>Tue May 13, 2:00 PM ET</b>
+        </div>
+        <button class="btn btn-primary">Confirm booking</button>
+      </div>
+    `,
+    afterRender: () => {
+      // Meeting type toggle
+      document.querySelectorAll('.sch-type').forEach(t => {
+        t.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.sch-type').forEach(x => x.classList.remove('active'));
+          t.classList.add('active');
+        });
+      });
+      // Day selection
+      document.querySelectorAll('.sch-day:not(:disabled)').forEach(d => {
+        d.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.sch-day').forEach(x => x.classList.remove('selected'));
+          d.classList.add('selected');
+        });
+      });
+      // Slot selection
+      document.querySelectorAll('.sch-slot-btn').forEach(s => {
+        s.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.sch-slot-btn').forEach(x => x.classList.remove('selected'));
+          s.classList.add('selected');
+        });
+      });
+    }
+  },
+
+  family: {
+    title: 'Family checklist',
+    parent: 'Client',
+    body: () => {
+      const tabs = ['priya', 'rohan', 'aarav'];
+      return `
+        <div class="fam-switcher" id="fam-switcher">
+          ${tabs.map((k, i) => {
+            const m = FAMILY_MEMBERS[k];
+            const role = m.role.indexOf('Principal') === 0 ? 'You' : (m.role.indexOf('Spouse') === 0 ? 'Spouse' : 'Child');
+            return `
+              <button class="fam-sw-tab ${i === 0 ? 'active' : ''}" data-member="${k}">
+                <div class="fam-sw-av" style="background:${m.bg}; color:${m.fg};">${m.initials}</div>
+                <div class="fam-sw-meta">
+                  <div class="fam-sw-name">${m.name.split(' ')[0]}</div>
+                  <div class="fam-sw-role">${role}</div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div id="fam-content">${renderFamilyMember('priya')}</div>
+      `;
+    },
+    afterRender: () => {
+      const tabs = document.querySelectorAll('#fam-switcher .fam-sw-tab');
+      const content = document.getElementById('fam-content');
+      tabs.forEach(t => {
+        t.addEventListener('click', (e) => {
+          e.stopPropagation();
+          tabs.forEach(x => x.classList.remove('active'));
+          t.classList.add('active');
+          content.innerHTML = renderFamilyMember(t.dataset.member);
+        });
+      });
+    }
+  },
+};
+
+/* ---------- Family data + renderers (module scope) ---------- */
+const FAMILY_MEMBERS = {
+  priya: {
+    initials: 'PS', bg: '#EFE6D9', fg: '#6B4F20',
+    name: 'Priya Sharma', role: 'Principal applicant',
+    age: 32, progress: 75, done: 9, total: 12,
+  },
+  rohan: {
+    initials: 'RS', bg: '#DEE6F0', fg: '#294166',
+    name: 'Rohan Sharma', role: 'Spouse · accompanying',
+    age: 34, progress: 50, done: 5, total: 10,
+  },
+  aarav: {
+    initials: 'AS', bg: '#E5E1EE', fg: '#443873',
+    name: 'Aarav Sharma', role: 'Dependent child · accompanying',
+    age: 4, progress: 33, done: 2, total: 6,
+  },
+};
+const FAMILY_CHECKLISTS = {
+  priya: {
+    identity: [
+      { name: 'Passport', sub: 'Valid until Aug 2031', state: 'done', status: 'Verified' },
+      { name: 'Photos (digital, IRCC spec)', sub: '2 photos · last 6 months', state: 'done', status: 'Verified' },
+      { name: 'National ID (Aadhaar)', sub: 'Translated copy required', state: 'pending', status: 'Pending' },
+    ],
+    forms: [
+      { name: 'IMM 5669 · Schedule A', sub: 'Background declaration · 10 yr history', state: 'pending', status: 'In progress' },
+      { name: 'IMM 0008 · Generic application form', sub: 'Pre-filled by Sarah', state: 'done', status: 'Verified' },
+      { name: 'Schedule 4 · Economic class', sub: 'FSW-specific declarations', state: 'done', status: 'Verified' },
+    ],
+    credentials: [
+      { name: 'IELTS results · CLB 9', sub: 'PDF · valid 2 years', state: 'done', status: 'Verified' },
+      { name: 'WES Educational Credential Assessment', sub: 'M.Tech equivalent · IIT Madras', state: 'done', status: 'Verified' },
+      { name: 'Employer reference letter', sub: 'NOC 21231 duties · on letterhead', state: 'todo', status: 'Requested' },
+    ],
+    police: [
+      { name: 'Indian police certificate', sub: 'Apply via PSK Bengaluru', state: 'todo', status: 'Required' },
+      { name: 'Other country certificates', sub: 'No other countries 6+ months in 10 years', state: 'na', status: 'Not required' },
+    ],
+    medical: [
+      { name: 'Upfront medical exam', sub: 'Triggered after AOR · panel physician', state: 'todo', status: 'After AOR' },
+    ],
+  },
+  rohan: {
+    identity: [
+      { name: 'Passport', sub: 'Valid until Mar 2030', state: 'done', status: 'Verified' },
+      { name: 'Photos (digital, IRCC spec)', sub: '2 photos · last 6 months', state: 'done', status: 'Verified' },
+      { name: 'National ID (Aadhaar)', sub: 'Translated copy required', state: 'pending', status: 'Pending' },
+    ],
+    forms: [
+      { name: 'IMM 5669 · Schedule A (spouse)', sub: 'Background declaration · 10 yr history', state: 'pending', status: 'In progress' },
+      { name: 'IMM 5406 · Additional family info', sub: 'Spouse-specific form', state: 'todo', status: 'To start' },
+    ],
+    credentials: [
+      { name: 'IELTS results · CLB 7', sub: 'Adds spouse CRS points', state: 'done', status: 'Verified' },
+      { name: 'WES ECA (spouse)', sub: 'Optional · for spouse education points', state: 'na', status: 'Not pursuing' },
+    ],
+    marriage: [
+      { name: 'Marriage certificate', sub: 'Translated copy filed', state: 'done', status: 'Verified' },
+    ],
+    police: [
+      { name: 'Indian police certificate', sub: 'Apply via PSK Bengaluru · same trip as Priya', state: 'todo', status: 'Required' },
+    ],
+    medical: [
+      { name: 'Upfront medical exam', sub: 'Triggered after AOR · panel physician', state: 'todo', status: 'After AOR' },
+    ],
+  },
+  aarav: {
+    identity: [
+      { name: 'Passport', sub: 'Valid until Sept 2027', state: 'done', status: 'Verified' },
+      { name: 'Photos (digital, IRCC spec)', sub: '2 photos · last 6 months', state: 'pending', status: 'Pending upload' },
+    ],
+    forms: [
+      { name: 'IMM 5707 · Family information for child', sub: 'Filled by Priya as parent', state: 'todo', status: 'To start' },
+    ],
+    documents: [
+      { name: 'Birth certificate', sub: 'Translated copy filed', state: 'done', status: 'Verified' },
+      { name: 'School records', sub: 'Pre-school enrollment letter (optional)', state: 'na', status: 'Not required' },
+    ],
+    medical: [
+      { name: 'Upfront medical exam', sub: 'Required for all family members', state: 'todo', status: 'After AOR' },
+    ],
+    police: [
+      { name: 'Police certificate', sub: 'Not required — under 18', state: 'na', status: 'Not required' },
+    ],
+  },
+};
+const FAMILY_GROUP_TITLES = {
+  identity: 'Identity', forms: 'Forms', credentials: 'Credentials',
+  police: 'Police certificates', medical: 'Medical', documents: 'Supporting documents',
+  marriage: 'Relationship'
+};
+
+function renderFamilyItem(it) {
+  return `
+    <div class="fam-item ${it.state}">
+      <div class="fam-item-icon"></div>
+      <div>
+        <div class="fam-item-name">${it.name}</div>
+        <div class="fam-item-sub">${it.sub}</div>
+      </div>
+      <span class="fam-item-status">${it.status}</span>
+    </div>
+  `;
+}
+function renderFamilyGroup(title, items) {
+  const doneCount = items.filter(i => i.state === 'done').length;
+  const naCount = items.filter(i => i.state === 'na').length;
+  const total = items.length - naCount;
+  return `
+    <div class="fam-group">
+      <div class="fam-group-h">
+        <h3>${title}</h3>
+        <span class="fam-group-count">${doneCount}/${total} complete</span>
+      </div>
+      ${items.map(renderFamilyItem).join('')}
+    </div>
+  `;
+}
+function renderFamilyMember(key) {
+  const m = FAMILY_MEMBERS[key];
+  const lists = FAMILY_CHECKLISTS[key];
+  return `
+    <div class="fam-hero">
+      <div class="fam-hero-av" style="background:${m.bg}; color:${m.fg};">${m.initials}</div>
+      <div>
+        <h2 class="fam-hero-name">${m.name}</h2>
+        <p class="fam-hero-role">${m.role} · age ${m.age}</p>
+      </div>
+      <div class="fam-hero-prog">
+        <div class="fam-hero-prog-v">${m.done}/${m.total}</div>
+        <div class="fam-hero-prog-l">Items done</div>
+      </div>
+    </div>
+    <div class="progress-bar"><i style="width:${m.progress}%;"></i></div>
+    ${Object.keys(lists).map(g => renderFamilyGroup(FAMILY_GROUP_TITLES[g], lists[g])).join('')}
+  `;
+}
+
+const SUB = {
+  'stage-1': {
+    parent: 'Stages',
+    title: 'Stage 1',
+    body: () => `
+      <h2 class="l-title">Submit complete e-APR to IRCC</h2>
+      <p class="l-sub">Owner: Sarah Chen · Due June 27 · 78% complete</p>
+
+      <div class="progress-bar"><i style="width:78%;"></i></div>
+
+      <div class="l-sec">
+        <div class="l-sec-h">Checklist</div>
+        <div class="milestones">
+          <div class="milestone done"><span class="milestone-check done"></span><span class="milestone-name">ITA accepted in IRCC portal</span><span class="milestone-due">Apr 29</span></div>
+          <div class="milestone done"><span class="milestone-check done"></span><span class="milestone-name">IELTS results verified (CLB 9)</span><span class="milestone-due">Apr 30</span></div>
+          <div class="milestone done"><span class="milestone-check done"></span><span class="milestone-name">WES ECA on file</span><span class="milestone-due">May 1</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">IMM 5669 Schedule A — primary &amp; spouse</span><span class="milestone-due">May 12</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Indian police certificate received</span><span class="milestone-due">May 28</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Updated employer reference letter</span><span class="milestone-due">May 18</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Proof of funds (6-month history)</span><span class="milestone-due">May 22</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Final review &amp; submission</span><span class="milestone-due">Jun 18</span></div>
+        </div>
+      </div>
+
+      <div class="l-sec">
+        <div class="l-sec-h">Updates · 2</div>
+        <div class="update" data-drill="update-1">
+          <div class="update-head">
+            <div class="update-av">SC</div>
+            <div class="update-name">Sarah Chen, RCIC</div>
+            <div class="update-time">2 days ago</div>
+          </div>
+          <div class="update-body">ITA letter uploaded. Started drafting your IMM 5669 — please review the address-history section I pre-filled and confirm any gaps. <span style="color:var(--ink-3);">Click to read full update →</span></div>
+        </div>
+        <div class="update" data-drill="update-2">
+          <div class="update-head">
+            <div class="update-av">SC</div>
+            <div class="update-name">Sarah Chen, RCIC</div>
+            <div class="update-time">5 days ago</div>
+          </div>
+          <div class="update-body">IELTS results verified — CLB 9 across all bands gives you the maximum language points. Strong result.</div>
+        </div>
+      </div>
+
+      <div class="l-sec">
+        <div class="l-sec-h">Risks</div>
+        <p style="font-size: 13px; color: var(--ink-3); margin: 0;">Indian police certificate has 3–4 week turnaround. Request must go in this week to keep buffer.</p>
+      </div>
+    `
+  },
+  'stage-2': {
+    parent: 'Stages', title: 'Stage 2',
+    body: () => `
+      <h2 class="l-title">Medical exam &amp; biometrics</h2>
+      <p class="l-sub">Owner: Priya · Expected July · Not started</p>
+      <div class="progress-bar"><i style="width:0%;"></i></div>
+      <div class="l-sec">
+        <div class="l-sec-h">Checklist</div>
+        <div class="milestones">
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Receive medical instructions from IRCC</span><span class="milestone-due">After AOR</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Book panel physician appointment</span><span class="milestone-due">Jul 1</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Complete IME (all family members)</span><span class="milestone-due">Jul 15</span></div>
+          <div class="milestone"><span class="milestone-check"></span><span class="milestone-name">Biometrics at VFS Bengaluru</span><span class="milestone-due">Jul 20</span></div>
+        </div>
+      </div>
+    `
+  },
+  'stage-3': {
+    parent: 'Stages', title: 'Stage 3',
+    body: () => `
+      <h2 class="l-title">COPR &amp; landing in Canada</h2>
+      <p class="l-sub">Expected Q4 2026 · IRCC service standard 6 months from AOR</p>
+      <div class="progress-bar"><i style="width:0%;"></i></div>
+      <p style="font-size:13px; color:var(--ink-2);">Once IRCC issues your Confirmation of Permanent Residence (COPR) and PR visa, you'll have 6 months to land in Canada. We'll prepare a landing checklist (SIN, OHIP, settlement funds, customs declaration) closer to the date.</p>
+    `
+  },
+  'fam-priya': {
+    parent: 'Family on file', title: 'Priya Sharma',
+    body: () => `
+      <h2 class="l-title">Priya Sharma</h2>
+      <p class="l-sub">Principal applicant</p>
+      <dl class="l-dl">
+        <dt>Date of birth</dt><dd>March 14, 1994 · age 32</dd>
+        <dt>Country of citizenship</dt><dd>India</dd>
+        <dt>Country of residence</dt><dd>India</dd>
+        <dt>Current occupation</dt><dd>Senior software engineer · NOC 21231</dd>
+        <dt>Education</dt><dd>M.Tech, IIT Madras (WES verified)</dd>
+        <dt>Language</dt><dd>IELTS · CLB 9</dd>
+      </dl>
+    `
+  },
+  'fam-rohan': {
+    parent: 'Family on file', title: 'Rohan Sharma',
+    body: () => `
+      <h2 class="l-title">Rohan Sharma</h2>
+      <p class="l-sub">Spouse · accompanying</p>
+      <dl class="l-dl">
+        <dt>Date of birth</dt><dd>July 22, 1991 · age 34</dd>
+        <dt>Country of citizenship</dt><dd>India</dd>
+        <dt>Current occupation</dt><dd>Product designer</dd>
+        <dt>Language</dt><dd>IELTS · CLB 7 (adds CRS points)</dd>
+      </dl>
+    `
+  },
+  'fam-aarav': {
+    parent: 'Family on file', title: 'Aarav Sharma',
+    body: () => `
+      <h2 class="l-title">Aarav Sharma</h2>
+      <p class="l-sub">Dependent child · accompanying</p>
+      <dl class="l-dl">
+        <dt>Date of birth</dt><dd>September 3, 2021 · age 4</dd>
+        <dt>Country of citizenship</dt><dd>India</dd>
+        <dt>Relationship</dt><dd>Son of principal applicant</dd>
+      </dl>
+    `
+  },
+  'action-imm5669': {
+    parent: 'Action items', title: 'IMM 5669',
+    body: () => `
+      <h2 class="l-title">Upload IMM 5669 — Schedule A</h2>
+      <p class="l-sub">Background declaration · Due May 12</p>
+      <div class="l-sec">
+        <div class="l-sec-h">What this is</div>
+        <p style="font-size:13px;color:var(--ink-2); line-height: 1.6;">Schedule A is IRCC's mandatory background declaration. It captures every address you've lived at and every job you've held over the past 10 years, plus personal history details.</p>
+      </div>
+      <div class="l-sec">
+        <div class="l-sec-h">How to complete it</div>
+        <p style="font-size:13px;color:var(--ink-2); line-height: 1.6;">We've pre-filled what we know. Please review and fill the blue-highlighted fields. The most common gaps are short employment periods (under 3 months) and address changes within the same city.</p>
+      </div>
+      <div class="l-sec">
+        <button class="btn btn-primary" style="height:34px;">Open form</button>
+        <button class="btn" style="height:34px;">Watch walkthrough (6 min)</button>
+      </div>
+    `
+  },
+  'action-police': {
+    parent: 'Action items', title: 'Police certificate',
+    body: () => `
+      <h2 class="l-title">Request Indian police certificate</h2>
+      <p class="l-sub">Allow 3–4 weeks · request this week</p>
+      <div class="l-sec">
+        <div class="l-sec-h">Where to request</div>
+        <p style="font-size:13px;color:var(--ink-2); line-height: 1.6;">In India, police certificates for IRCC are issued via the Passport Seva Kendra (PSK) or VFS Global. Apply online, then attend an in-person appointment at your local PSK with original passport and Aadhaar.</p>
+      </div>
+      <div class="l-sec">
+        <div class="l-sec-h">Important</div>
+        <p style="font-size:13px;color:var(--ink-2); line-height: 1.6;">The certificate must be issued no more than 6 months before submission. You and Rohan both need one. Aarav (under 18) does not.</p>
+      </div>
+    `
+  },
+  'action-biometrics': {
+    parent: 'Action items', title: 'Biometrics',
+    body: () => `<h2 class="l-title">Book biometrics appointment</h2><p class="l-sub">VFS Global Bengaluru · book after AOR</p><p style="font-size:13px;color:var(--ink-2);">IRCC will issue a Biometric Instruction Letter (BIL) after we submit the e-APR. You'll then have 30 days to attend an appointment.</p>`
+  },
+  'action-funds': {
+    parent: 'Action items', title: 'Proof of funds',
+    body: () => `<h2 class="l-title">Provide proof of funds</h2><p class="l-sub">$36,455 CAD threshold for family of 4</p><p style="font-size:13px;color:var(--ink-2);">We need 6 months of bank statements showing readily available funds. Must be liquid — no real estate, RRSPs, or fixed deposits with penalties.</p>`
+  },
+  'action-employer': {
+    parent: 'Action items', title: 'Employer letter',
+    body: () => `<h2 class="l-title">Updated employer reference letter</h2><p class="l-sub">Due May 18</p><p style="font-size:13px;color:var(--ink-2);">The letter must be on company letterhead, signed by HR or your manager, and explicitly state that your duties match NOC 21231. We've shared a fillable template you can forward.</p>`
+  },
+  'action-fees': {
+    parent: 'Action items', title: 'Government fees',
+    body: () => `<h2 class="l-title">Pay government fees</h2><p class="l-sub">$2,140 CAD total · paid at e-APR submission</p><p style="font-size:13px;color:var(--ink-2);">Includes processing fees, RPRF, and biometrics fees for the whole family. We pay these inside the IRCC portal at submission.</p>`
+  },
+  'doc-passport': {
+    parent: 'Documents', title: 'Passport',
+    body: () => `
+      <h2 class="l-title">Passport — Priya Sharma</h2>
+      <p class="l-sub">PDF · 1.8 MB · Verified Apr 12 · Valid until Aug 2031</p>
+      <div style="background:var(--surface); border: 0.5px solid var(--line); border-radius: var(--radius-md); height: 280px; display:grid; place-items:center; color:var(--ink-3); margin-top: 12px;">Document preview</div>
+      <div style="display:flex; gap:6px; margin-top: 12px;">
+        <button class="btn">Download</button>
+        <button class="btn btn-ghost">Replace</button>
+      </div>
+    `
+  },
+  'doc-ielts': { parent: 'Documents', title: 'IELTS results', body: () => `<h2 class="l-title">IELTS results · CLB 9</h2><p class="l-sub">Verified Apr 30</p>` },
+  'doc-eca': { parent: 'Documents', title: 'WES ECA', body: () => `<h2 class="l-title">WES Educational Credential Assessment</h2><p class="l-sub">Master's equivalent · Verified</p>` },
+  'doc-police': { parent: 'Documents', title: 'Police certificate', body: () => `<h2 class="l-title">Police certificate · India</h2><p class="l-sub">Pending · requested via PSK Bengaluru</p>` },
+  'doc-employment': { parent: 'Documents', title: 'Employment letter', body: () => `<h2 class="l-title">Employment reference letter</h2><p class="l-sub">Pending · template shared with HR</p>` },
+  'act-ita': { parent: 'Activity', title: 'ITA upload', body: () => `<h2 class="l-title">Sarah uploaded ITA letter</h2><p class="l-sub">1 day ago</p><p style="font-size:13px;color:var(--ink-2);">Apr 28 ITA from IRCC, draw cut-off CRS 491. Your score 524 cleared comfortably.</p>` },
+  'act-ielts': { parent: 'Activity', title: 'IELTS verified', body: () => `<h2 class="l-title">IELTS results verified</h2><p class="l-sub">5 days ago</p>` },
+};
+
+const SUB2 = {
+  'update-1': {
+    parent: 'Stage 1', title: 'Update',
+    body: () => `
+      <h2 class="l-title">IMM 5669 draft started</h2>
+      <p class="l-sub">Posted by Sarah Chen, RCIC · 2 days ago</p>
+      <div class="l-sec">
+        <p style="font-size: 14px; color: var(--ink); line-height: 1.65;">
+          I've started your IMM 5669 using everything we collected during eligibility assessment. The address history is pre-filled back to 2016, and your three employers in NOC 21231 are mapped to the correct positions.
+        </p>
+        <p style="font-size: 14px; color: var(--ink); line-height: 1.65;">
+          Please review the blue-highlighted fields, especially Section 9 (your travel history) and Section 11 (memberships in organizations). These are the spots IRCC scrutinizes most. Aim to upload by May 12 so we have time for a careful review.
+        </p>
+      </div>
+      <div class="l-sec">
+        <div class="l-sec-h">Comments · 2</div>
+        <div class="update">
+          <div class="update-head"><div class="update-av" style="background:#EFE6D9;color:#6B4F20;">PS</div><div class="update-name">Priya Sharma</div><div class="update-time">1d ago</div></div>
+          <div class="update-body">Thanks Sarah — quick question on Section 11. Does my IEEE membership count, or only formal political/religious organizations?</div>
+        </div>
+        <div class="update">
+          <div class="update-head"><div class="update-av">SC</div><div class="update-name">Sarah Chen, RCIC</div><div class="update-time">22h ago</div></div>
+          <div class="update-body">Yes — list IEEE. Section 11 covers all professional/social/political/cultural organizations. Better to over-disclose here.</div>
+        </div>
+      </div>
+    `
+  },
+  'update-2': {
+    parent: 'Stage 1', title: 'Update',
+    body: () => `<h2 class="l-title">IELTS verified</h2><p class="l-sub">5 days ago</p>`
+  }
+};
+
+document.querySelectorAll('[data-widget]').forEach(w => {
+  w.addEventListener('click', e => {
+    const key = w.dataset.widget;
+    const def = WIDGETS[key];
+    if (!def) return;
+    push({
+      id: key,
+      render: (level) => {
+        document.getElementById('l1-title').textContent = def.title;
+        document.getElementById('l1-crumbs').innerHTML = `
+          <button class="l-crumb">${def.parent}</button>
+          <span class="sep">/</span>
+          <button class="l-crumb here">${def.title}</button>
+        `;
+        document.getElementById('l1-body').innerHTML = def.body();
+        wireDrills('#l1-body', SUB, pushSub);
+        // Special: "View all" inside case detail jumps to action-items widget
+        document.querySelectorAll('#l1-body [data-drill="open-action-items"]').forEach(el => {
+          el.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            popTo(0);
+            const trigger = document.querySelector('[data-widget="action-items"]');
+            if (trigger) trigger.click();
+          });
+        });
+        document.querySelectorAll('#l1-crumbs .l-crumb:not(.here)').forEach(b => {
+          b.addEventListener('click', () => popTo(0));
+        });
+        if (typeof def.afterRender === 'function') def.afterRender();
+      }
+    });
+  });
+});
+
+function pushSub(key) {
+  const def = SUB[key];
+  if (!def) return;
+  push({
+    id: key,
+    render: (level) => {
+      document.getElementById('l2-title').textContent = def.title;
+      document.getElementById('l2-parent').textContent = def.parent;
+      document.getElementById('l2-body').innerHTML = def.body();
+      wireDrills('#l2-body', SUB2, pushSub2);
+      document.querySelectorAll('#l2-crumbs .l-crumb').forEach((b, i) => {
+        b.addEventListener('click', () => popTo(i));
+      });
+    }
+  });
+}
+
+function pushSub2(key) {
+  const def = SUB2[key];
+  if (!def) return;
+  push({
+    id: key,
+    render: (level) => {
+      document.getElementById('l3-title').textContent = def.title;
+      document.getElementById('l3-parent').textContent = def.parent;
+      document.getElementById('l3-body').innerHTML = def.body();
+      document.querySelectorAll('#l3-crumbs .l-crumb').forEach((b, i) => {
+        b.addEventListener('click', () => popTo(i));
+      });
+    }
+  });
+}
+
+function wireDrills(scope, dict, push) {
+  document.querySelectorAll(`${scope} [data-drill]`).forEach(el => {
+    if (el.dataset.drill === 'open-action-items') return; // handled separately
+    el.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      push(el.dataset.drill);
+    });
+  });
+}
+</script>
+
+</body>
+</html>

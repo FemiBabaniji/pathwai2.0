@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founder portal · editor</title>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --surface-2: #F7F6F2;
+    --muted: #F2F1ED;
+    --hover: #EAE9E3;
+    --text: #1A1A19;
+    --text-2: #6B6A65;
+    --text-3: #9A9893;
+    --border: rgba(0,0,0,0.07);
+    --border-strong: rgba(0,0,0,0.14);
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --r-card: 20px;
+    --select: #185FA5;
+    --select-bg: #E6F1FB;
+    --green: #1D9E75;
+    --green-bg: #E1F5EE;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--muted);
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, textarea { font-family: inherit; }
+
+  /* App layout — inspector collapses when empty */
+  .app {
+    display: grid;
+    grid-template-columns: 1fr 0;
+    height: 100vh;
+    transition: grid-template-columns 0.24s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .app.has-selection {
+    grid-template-columns: 1fr 320px;
+  }
+
+  /* CANVAS PANE */
+  .canvas-pane {
+    overflow-y: auto;
+    background: var(--muted);
+  }
+  .frame {
+    max-width: 920px;
+    margin: 24px auto;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .preview-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .strip-label {
+    font-size: 11px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+  .strip-right { display: flex; align-items: center; gap: 8px; }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .breadcrumb .home {
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .breadcrumb .home:hover { color: var(--text); }
+  .breadcrumb .sep { color: var(--text-3); font-size: 12px; }
+  .breadcrumb .now { color: var(--text); font-weight: 500; }
+  .readonly-pill {
+    font-size: 11px;
+    padding: 3px 9px;
+    background: var(--muted);
+    color: var(--text-2);
+    border-radius: 999px;
+  }
+
+  .context-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 22px;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .ctx-left { display: flex; align-items: center; gap: 10px; }
+  .tenant-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 9px;
+    background: var(--muted);
+    border-radius: var(--r-sm);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .tenant-chip .dot {
+    width: 6px; height: 6px;
+    background: #4F46E5;
+    border-radius: 50%;
+  }
+  .ctx-sep { color: var(--text-3); font-size: 12px; }
+  .ctx-page { font-size: 13px; color: var(--text); font-weight: 500; }
+  .ctx-right { display: flex; align-items: center; gap: 9px; }
+  .role-pill {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: #EEEDFE;
+    color: #534AB7;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  /* ===================== DASHBOARD ===================== */
+  .greeting {
+    padding: 24px 22px 18px;
+  }
+  .greeting h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    letter-spacing: -0.018em;
+  }
+  .greeting p {
+    font-size: 13px;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .canvas {
+    padding: 0 22px 28px;
+    position: relative;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  /* Widget cards */
+  .w {
+    background: var(--surface);
+    border-radius: var(--r-card);
+    padding: 18px;
+    min-height: 158px;
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid transparent;
+    box-shadow: 0 0 0 0.5px var(--border);
+    position: relative;
+    transition: all 0.22s cubic-bezier(0.2, 0, 0, 1);
+    cursor: pointer;
+    user-select: none;
+  }
+  .w:hover {
+    box-shadow: 0 0 0 0.5px var(--border-strong), 0 6px 20px rgba(0,0,0,0.05);
+    transform: translateY(-1px);
+  }
+  .w:hover .expand-hint {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  .w.selected {
+    border-color: var(--select);
+    box-shadow: 0 0 0 4px var(--select-bg), 0 6px 18px rgba(24,95,165,0.10);
+  }
+  .w.span-1 { grid-column: span 1; }
+  .w.span-2 { grid-column: span 2; }
+  .w.span-4 { grid-column: span 4; }
+
+  .expand-hint {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translate(2px, -2px);
+    transition: opacity 0.15s, transform 0.15s;
+    font-size: 12px;
+  }
+  .expand-hint i { font-size: 13px; }
+
+  .w-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.18),
+      inset 0 -1px 0 rgba(0,0,0,0.04);
+  }
+  .w-icon i {
+    font-size: 18px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15));
+  }
+  .w-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 50%);
+    pointer-events: none;
+  }
+  .w-icon.teal    { background: linear-gradient(135deg, #2DBE94 0%, #1D9E75 100%); }
+  .w-icon.coral   { background: linear-gradient(135deg, #F37A52 0%, #D85A30 100%); }
+  .w-icon.purple  { background: linear-gradient(135deg, #6A60D4 0%, #534AB7 100%); }
+  .w-icon.blue    { background: linear-gradient(135deg, #2E7BC4 0%, #185FA5 100%); }
+  .w-icon.amber   { background: linear-gradient(135deg, #D89535 0%, #BA7517 100%); }
+  .w-icon.pink    { background: linear-gradient(135deg, #E36F95 0%, #D4537E 100%); }
+  .w-icon.indigo  { background: linear-gradient(135deg, #6B65EC 0%, #4F46E5 100%); }
+  .w-icon.graphite{ background: linear-gradient(135deg, #4A4A48 0%, #2C2C2A 100%); }
+  .w-icon.mint    { background: linear-gradient(135deg, #58D6B5 0%, #2DBE94 100%); }
+
+  .w-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    letter-spacing: -0.005em;
+  }
+  .w-sub {
+    font-size: 11.5px;
+    color: var(--text-3);
+    line-height: 1.4;
+  }
+
+  /* Feature card */
+  .feature-card {
+    grid-column: span 4;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--r-card);
+    padding: 22px 24px;
+    border: 1.5px solid transparent;
+    box-shadow: 0 0 0 0.5px var(--border);
+    position: relative;
+    display: flex;
+    gap: 22px;
+    min-height: 180px;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .feature-card:hover {
+    box-shadow: 0 0 0 0.5px var(--border-strong), 0 6px 20px rgba(0,0,0,0.05);
+    transform: translateY(-1px);
+  }
+  .feature-card:hover .expand-hint {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  .feature-card.selected {
+    border-color: var(--select);
+    box-shadow: 0 0 0 4px var(--select-bg), 0 6px 18px rgba(24,95,165,0.10);
+  }
+  .feature-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6A60D4 0%, #4F46E5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--surface);
+    font-size: 20px;
+    font-weight: 600;
+    flex-shrink: 0;
+    box-shadow:
+      0 4px 14px rgba(83, 74, 183, 0.22),
+      inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+  .feature-body { flex: 1; min-width: 0; }
+  .feature-eyebrow {
+    font-size: 10.5px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .feature-name {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .feature-bio {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.55;
+    margin-bottom: 14px;
+    max-width: 600px;
+  }
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .feature-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    background: var(--muted);
+    color: var(--text-2);
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .feature-tag.accent {
+    background: var(--text);
+    color: var(--surface);
+  }
+
+  /* Lists, tags, kpi */
+  .w-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+  }
+  .w-list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .row-icon {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow:
+      0 1px 1.5px rgba(0,0,0,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .row-icon i { font-size: 13px; color: #fff; position: relative; z-index: 1; }
+  .row-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%);
+  }
+  .row-icon.coral { background: linear-gradient(135deg, #F37A52 0%, #D85A30 100%); }
+  .row-icon.graphite { background: linear-gradient(135deg, #4A4A48 0%, #2C2C2A 100%); }
+  .row-icon.mint { background: linear-gradient(135deg, #58D6B5 0%, #2DBE94 100%); }
+  .row-icon.indigo { background: linear-gradient(135deg, #6B65EC 0%, #4F46E5 100%); }
+  .row-icon.purple { background: linear-gradient(135deg, #6A60D4 0%, #534AB7 100%); }
+  .row-icon.blue { background: linear-gradient(135deg, #2E7BC4 0%, #185FA5 100%); }
+
+  .w-list-row .row-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .w-list-row .row-when {
+    margin-left: auto;
+    color: var(--text-3);
+    font-size: 11px;
+  }
+
+  .w-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .tag-chip {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    background: var(--muted);
+    color: var(--text-2);
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  .kpi-strip {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: auto;
+  }
+  .kpi { display: flex; flex-direction: column; gap: 2px; }
+  .kpi-label {
+    font-size: 10.5px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .kpi-value {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  /* ============================================== */
+  /* WORKSPACE VIEW                                  */
+  /* ============================================== */
+  .workspace { display: none; padding: 0; }
+  .canvas-pane.workspace-mode .greeting,
+  .canvas-pane.workspace-mode .canvas {
+    display: none;
+  }
+  .canvas-pane.workspace-mode .workspace.active { display: block; }
+
+  /* Workspace header */
+  .ws-header {
+    padding: 28px 28px 22px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .ws-icon-lg {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow:
+      0 2px 8px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.22),
+      inset 0 -1px 0 rgba(0,0,0,0.04);
+  }
+  .ws-icon-lg i {
+    font-size: 26px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15));
+  }
+  .ws-icon-lg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 50%);
+  }
+  /* Avatar style header for Founder workspace */
+  .ws-avatar-lg {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6A60D4 0%, #4F46E5 100%);
+    color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 600;
+    flex-shrink: 0;
+    box-shadow:
+      0 4px 16px rgba(83, 74, 183, 0.22),
+      inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+  .ws-title-block { flex: 1; min-width: 0; }
+  .ws-eyebrow {
+    font-size: 11px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ws-name {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .ws-meta {
+    font-size: 13px;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ws-meta a {
+    color: var(--text-2);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 2px;
+  }
+  .ws-meta i { font-size: 11px; color: var(--text-3); }
+
+  /* Bio paragraph */
+  .ws-summary {
+    padding: 18px 28px 22px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .ws-summary-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    max-width: 680px;
+  }
+  .ws-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .ws-tags .tag {
+    padding: 4px 11px;
+    background: var(--muted);
+    color: var(--text-2);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Sections */
+  .ws-section {
+    padding: 22px 28px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .ws-section:last-child { border-bottom: none; }
+  .ws-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .ws-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+  .ws-section-count {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* Timeline rows — experience & education */
+  .ws-timeline {
+    display: flex;
+    flex-direction: column;
+  }
+  .ws-tl-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .ws-tl-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .ws-tl-row:first-child {
+    padding-top: 0;
+  }
+  .ws-tl-logo {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--muted);
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .ws-tl-logo.gradient-1 { background: linear-gradient(135deg, #6A60D4 0%, #4F46E5 100%); color: #fff; }
+  .ws-tl-logo.gradient-2 { background: linear-gradient(135deg, #2DBE94 0%, #1D9E75 100%); color: #fff; }
+  .ws-tl-logo.gradient-3 { background: linear-gradient(135deg, #F37A52 0%, #D85A30 100%); color: #fff; }
+  .ws-tl-logo.gradient-4 { background: linear-gradient(135deg, #2E7BC4 0%, #185FA5 100%); color: #fff; }
+  .ws-tl-logo.gradient-5 { background: linear-gradient(135deg, #D89535 0%, #BA7517 100%); color: #fff; }
+  .ws-tl-body { flex: 1; min-width: 0; }
+  .ws-tl-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    letter-spacing: -0.005em;
+  }
+  .ws-tl-org {
+    font-size: 13px;
+    color: var(--text-2);
+    margin-bottom: 3px;
+  }
+  .ws-tl-date {
+    font-size: 11.5px;
+    color: var(--text-3);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ws-tl-date .dot-sep {
+    width: 3px; height: 3px;
+    background: var(--text-3);
+    border-radius: 50%;
+  }
+  .ws-tl-desc {
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+    max-width: 580px;
+  }
+  .ws-tl-tags {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .ws-tl-tags .mini-tag {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    background: var(--muted);
+    color: var(--text-2);
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* Highlights / quick facts grid */
+  .ws-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .ws-highlight {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ws-highlight .label {
+    font-size: 10.5px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .ws-highlight .value {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .ws-highlight .value.sm {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .ws-highlight .sub {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  /* Skills / expertise pills */
+  .ws-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skill-pill {
+    padding: 5px 12px;
+    background: var(--muted);
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .skill-pill.endorsed {
+    background: var(--green-bg);
+    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .skill-pill.endorsed::before {
+    content: "";
+    width: 5px; height: 5px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+
+  /* Links section */
+  .ws-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .ws-link-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13px;
+  }
+  .ws-link-row:last-child { border-bottom: none; }
+  .ws-link-row:first-child { padding-top: 0; }
+  .ws-link-row .lnk-icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    background: var(--muted);
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ws-link-row .lnk-icon i { font-size: 14px; }
+  .ws-link-row .label {
+    color: var(--text-2);
+    min-width: 100px;
+    font-size: 12.5px;
+  }
+  .ws-link-row .value {
+    flex: 1;
+    color: var(--text);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ws-link-row .ext {
+    color: var(--text-3);
+    font-size: 13px;
+  }
+
+  /* Edit affordance */
+  [data-token-editable] {
+    transition: background 0.12s, outline 0.12s;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+  body.editor-mode [data-token-editable]:hover {
+    background: var(--select-bg);
+    outline: 1px dashed var(--select);
+    outline-offset: 2px;
+  }
+  body.editor-mode [data-token-editable].active-edit {
+    background: var(--select-bg);
+    outline: 1.5px solid var(--select);
+    outline-offset: 2px;
+  }
+
+  /* ===================== INSPECTOR ===================== */
+  .inspector {
+    background: var(--surface);
+    border-left: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.18s 0.06s;
+  }
+  .app.has-selection .inspector {
+    opacity: 1;
+  }
+
+  .insp-header {
+    padding: 16px 18px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .insp-header .icon-mini {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  .insp-header .icon-mini::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 50%);
+  }
+  .insp-header .icon-mini i { font-size: 14px; color: #fff; position: relative; z-index: 1; }
+  .insp-header .icon-mini.teal { background: linear-gradient(135deg, #2DBE94 0%, #1D9E75 100%); }
+  .insp-header .icon-mini.coral { background: linear-gradient(135deg, #F37A52 0%, #D85A30 100%); }
+  .insp-header .icon-mini.purple { background: linear-gradient(135deg, #6A60D4 0%, #534AB7 100%); }
+  .insp-header .icon-mini.blue { background: linear-gradient(135deg, #2E7BC4 0%, #185FA5 100%); }
+  .insp-header .icon-mini.amber { background: linear-gradient(135deg, #D89535 0%, #BA7517 100%); }
+  .insp-header .icon-mini.pink { background: linear-gradient(135deg, #E36F95 0%, #D4537E 100%); }
+  .insp-header .icon-mini.indigo { background: linear-gradient(135deg, #6B65EC 0%, #4F46E5 100%); }
+  .insp-header .body { flex: 1; min-width: 0; }
+  .insp-header .name {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .insp-header .id {
+    font-size: 11px;
+    color: var(--text-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    margin-top: 2px;
+  }
+  .insp-header .close {
+    padding: 4px;
+    line-height: 0;
+    color: var(--text-3);
+    border-radius: var(--r-sm);
+  }
+  .insp-header .close:hover { background: var(--muted); color: var(--text); }
+  .insp-header .close i { font-size: 15px; }
+
+  .insp-tabs {
+    display: flex;
+    padding: 0 18px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 12px;
+  }
+  .insp-tab {
+    padding: 10px 12px 11px;
+    color: var(--text-2);
+    cursor: pointer;
+    border-bottom: 1.5px solid transparent;
+    margin-bottom: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .insp-tab i { font-size: 13px; }
+  .insp-tab:hover { color: var(--text); }
+  .insp-tab.active {
+    color: var(--text);
+    font-weight: 500;
+    border-bottom-color: var(--text);
+  }
+
+  .insp-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 18px 24px;
+  }
+  .insp-section { margin-bottom: 18px; }
+  .insp-section-label {
+    font-size: 10.5px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .insp-section-label .count {
+    color: var(--text-3);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 11px;
+  }
+
+  .token-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .token-row:hover {
+    background: var(--bg);
+    border-color: var(--border-strong);
+  }
+  .token-row.active-row {
+    border-color: var(--select);
+    background: var(--select-bg);
+  }
+  .token-row .tk {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--text);
+    background: var(--muted);
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .token-row.active-row .tk { background: var(--surface); }
+  .token-row .arrow { color: var(--text-3); font-size: 11px; }
+  .token-row .src {
+    flex: 1;
+    min-width: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .token-row .status {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .token-row .status.bound { background: var(--green); }
+  .token-row .status.unbound { background: #BA7517; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .field-label {
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .field-input {
+    padding: 7px 10px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: 12.5px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border 0.12s, box-shadow 0.12s;
+  }
+  .field-input:focus {
+    border-color: var(--select);
+    box-shadow: 0 0 0 3px var(--select-bg);
+  }
+  textarea.field-input {
+    min-height: 70px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .pills {
+    display: flex;
+    gap: 3px;
+    padding: 2px;
+    background: var(--muted);
+    border-radius: var(--r-md);
+  }
+  .pill-btn {
+    flex: 1;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    color: var(--text-2);
+    text-align: center;
+    border-radius: 5px;
+  }
+  .pill-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .source-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    margin-bottom: 5px;
+    cursor: pointer;
+    background: var(--surface);
+  }
+  .source-card:hover {
+    border-color: var(--border-strong);
+    background: var(--bg);
+  }
+  .source-card.selected {
+    border-color: var(--select);
+    background: var(--select-bg);
+  }
+  .source-card .si {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--muted);
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .source-card .si i { font-size: 14px; }
+  .source-card.selected .si {
+    background: var(--select);
+    color: var(--surface);
+  }
+  .source-card .body { flex: 1; min-width: 0; }
+  .source-card .name { font-size: 12.5px; font-weight: 500; }
+  .source-card .meta {
+    font-size: 10.5px;
+    color: var(--text-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    margin-top: 1px;
+  }
+  .source-card .check {
+    color: var(--select);
+    font-size: 14px;
+    opacity: 0;
+  }
+  .source-card.selected .check { opacity: 1; }
+
+  .insp-footer {
+    padding: 12px 18px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    gap: 6px;
+    background: var(--surface);
+  }
+  .insp-footer button {
+    flex: 1;
+    padding: 7px;
+    border-radius: var(--r-md);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--text);
+  }
+  .insp-footer button.danger { color: #A32D2D; }
+  .insp-footer button:hover { background: var(--muted); }
+  .insp-footer i { font-size: 13px; }
+
+  .drill-section { display: none; }
+  .inspector.drilled .insp-header,
+  .inspector.drilled .insp-tabs,
+  .inspector.drilled .main-section {
+    display: none;
+  }
+  .inspector.drilled .drill-section { display: block; }
+
+  .drill-back {
+    padding: 11px 14px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .drill-back:hover { background: var(--bg); }
+  .drill-back i { font-size: 14px; }
+
+  .drill-header {
+    padding: 14px 18px 12px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .drill-token-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-3);
+    margin-bottom: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .drill-field-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .drill-desc {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .drill-body {
+    padding: 14px 18px 24px;
+  }
+</style>
+</head>
+<body class="editor-mode">
+
+<div class="app" id="app">
+
+  <!-- CANVAS PANE -->
+  <div class="canvas-pane" id="canvasPane">
+    <div class="frame">
+
+      <div class="preview-strip">
+        <span class="strip-label">Member preview</span>
+        <div class="strip-right">
+          <div class="breadcrumb">
+            <span class="home" id="breadcrumb-home" onclick="exitWorkspace()">Dashboard</span>
+            <span class="sep" id="breadcrumb-sep" style="display:none;">/</span>
+            <span class="now" id="breadcrumb-now" style="display:none;"></span>
+          </div>
+          <span class="readonly-pill">Editor mode</span>
+        </div>
+      </div>
+
+      <div class="context-bar">
+        <div class="ctx-left">
+          <span class="tenant-chip"><span class="dot"></span>Demo Tenant</span>
+          <span class="ctx-sep">/</span>
+          <span class="ctx-page">My portfolio</span>
+        </div>
+        <div class="ctx-right">
+          <span class="role-pill">Founder</span>
+        </div>
+      </div>
+
+      <!-- DASHBOARD VIEW -->
+      <div class="greeting">
+        <h1>Good morning, <span data-token-editable data-token="datapack.member.firstName">Amara</span></h1>
+        <p>Here's what's happening with your venture today</p>
+      </div>
+
+      <div class="canvas">
+        <div class="grid" id="grid">
+
+          <!-- Founder note (clickable for workspace) -->
+          <div class="feature-card"
+               data-id="founder_note"
+               data-name="Founder note"
+               data-widget-type="founder.profile"
+               data-icon="ti-id-badge"
+               data-icon-color="purple">
+            <div class="expand-hint"><i class="ti ti-arrows-diagonal"></i></div>
+            <div class="feature-avatar">AO</div>
+            <div class="feature-body">
+              <div class="feature-eyebrow">Founder note</div>
+              <div class="feature-name">
+                <span data-token-editable data-token="datapack.member.displayName">Amara Okafor</span>
+                ·
+                <span data-token-editable data-token="datapack.startup.name">Kina Health</span>
+              </div>
+              <div class="feature-bio" data-token-editable data-token="datapack.founder.bio">
+                Kina Health provides trusted digital support for care journeys that are usually fragmented or culturally misread.
+              </div>
+              <div class="feature-tags">
+                <span class="feature-tag accent" data-token-editable data-token="datapack.startup.industry">FemTech</span>
+                <span class="feature-tag" data-token-editable>Health &amp; Wellness</span>
+                <span class="feature-tag" data-token-editable>Care Delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Venture -->
+          <div class="w span-2"
+               data-id="venture"
+               data-name="Venture"
+               data-widget-type="venture.brief"
+               data-icon="ti-rocket"
+               data-icon-color="purple">
+            <div class="expand-hint"><i class="ti ti-arrows-diagonal"></i></div>
+            <div class="w-icon purple"><i class="ti ti-rocket"></i></div>
+            <div class="w-title" data-token-editable data-token="datapack.startup.name">Kina Health</div>
+            <div class="w-sub" data-token-editable data-token="datapack.startup.oneLiner">Trusted digital support for fragmented care journeys</div>
+            <div class="kpi-strip">
+              <div class="kpi">
+                <span class="kpi-label">Stage</span>
+                <span class="kpi-value" style="font-size:14px;" data-token-editable>Pilot</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Status</span>
+                <span class="kpi-value" style="font-size:14px; color: var(--green);" data-token-editable>Network-ready</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open to -->
+          <div class="w span-2"
+               data-id="open_to"
+               data-name="Open to"
+               data-widget-type="tag_list"
+               data-icon="ti-arrows-exchange-2"
+               data-icon-color="teal">
+            <div class="expand-hint"><i class="ti ti-arrows-diagonal"></i></div>
+            <div class="w-icon teal"><i class="ti ti-arrows-exchange-2"></i></div>
+            <div class="w-title">Open to</div>
+            <div class="w-sub">What you're looking for right now</div>
+            <div class="w-tags">
+              <span class="tag-chip" data-token-editable>GTM strategy</span>
+              <span class="tag-chip" data-token-editable>Financial planning</span>
+              <span class="tag-chip" data-token-editable>Warm intros</span>
+            </div>
+          </div>
+
+          <!-- Documents -->
+          <div class="w span-2"
+               data-id="documents"
+               data-name="Deck & data room"
+               data-widget-type="document_shelf"
+               data-icon="ti-folders"
+               data-icon-color="coral">
+            <div class="expand-hint"><i class="ti ti-arrows-diagonal"></i></div>
+            <div class="w-icon coral"><i class="ti ti-folders"></i></div>
+            <div class="w-title">Deck & data room</div>
+            <div class="w-sub">Recent uploads</div>
+            <div class="w-list">
+              <div class="w-list-row">
+                <div class="row-icon coral"><i class="ti ti-presentation"></i></div>
+                <span class="row-text">Kina · pilot summary</span>
+                <span class="row-when">2d ago</span>
+              </div>
+              <div class="w-list-row">
+                <div class="row-icon mint"><i class="ti ti-table"></i></div>
+                <span class="row-text">Financial model</span>
+                <span class="row-when">2w ago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity -->
+          <div class="w span-2"
+               data-id="activity"
+               data-name="Network activity"
+               data-widget-type="line_chart"
+               data-icon="ti-wave-saw-tool"
+               data-icon-color="blue">
+            <div class="expand-hint"><i class="ti ti-arrows-diagonal"></i></div>
+            <div class="w-icon blue"><i class="ti ti-wave-saw-tool"></i></div>
+            <div class="w-title">Network activity</div>
+            <div class="w-sub">Last 7 days</div>
+            <div style="margin-top: 12px;">
+              <svg viewBox="0 0 240 50" style="width:100%; height:50px;" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#185FA5" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#185FA5" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,40 30,32 60,36 90,22 120,28 150,14 180,18 210,8 240,12 240,50 0,50" fill="url(#grad1)"/>
+                <polyline points="0,40 30,32 60,36 90,22 120,28 150,14 180,18 210,8 240,12" fill="none" stroke="#185FA5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="kpi-strip" style="margin-top: 10px;">
+              <div class="kpi"><span class="kpi-label">Intros</span><span class="kpi-value">12</span></div>
+              <div class="kpi"><span class="kpi-label">Replies</span><span class="kpi-value">8</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOUNDER NOTE WORKSPACE -->
+      <div class="workspace" id="workspace-founder_note">
+
+        <div class="ws-header">
+          <div class="ws-avatar-lg">AO</div>
+          <div class="ws-title-block">
+            <div class="ws-eyebrow">Founder profile</div>
+            <h1 class="ws-name" data-token-editable data-token="datapack.member.displayName">Amara Okafor</h1>
+            <div class="ws-meta">
+              <span data-token-editable data-token="datapack.member.role">Founder &amp; CEO at Kina Health</span>
+              <span style="color: var(--text-3);">·</span>
+              <span data-token-editable data-token="datapack.member.location">Lagos, Nigeria</span>
+              <span style="color: var(--text-3);">·</span>
+              <a href="#" data-token-editable data-token="datapack.member.linkedin">linkedin.com/in/amaraokafor</a>
+              <i class="ti ti-external-link"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="ws-summary">
+          <div class="ws-summary-text" data-token-editable data-token="datapack.founder.bio">
+            Healthcare operator and founder building trust-first digital care infrastructure for African families. Previously led product at a regional EMR scaling across three countries, and ran community health partnerships at a global NGO. I care about how culture and language shape adoption — and I'm building the playbook publicly.
+          </div>
+          <div class="ws-tags">
+            <span class="tag" data-token-editable>Healthcare</span>
+            <span class="tag" data-token-editable>FemTech</span>
+            <span class="tag" data-token-editable>Trust-first design</span>
+            <span class="tag" data-token-editable>Africa</span>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-header">
+            <h2 class="ws-section-title">Highlights</h2>
+          </div>
+          <div class="ws-highlights">
+            <div class="ws-highlight">
+              <span class="label">Years operating</span>
+              <span class="value" data-token-editable data-token="datapack.founder.yearsExp">11</span>
+              <span class="sub">Healthcare &amp; ops</span>
+            </div>
+            <div class="ws-highlight">
+              <span class="label">Ventures founded</span>
+              <span class="value" data-token-editable data-token="datapack.founder.venturesCount">2</span>
+              <span class="sub">1 active, 1 acquired</span>
+            </div>
+            <div class="ws-highlight">
+              <span class="label">Capital raised</span>
+              <span class="value" data-token-editable data-token="datapack.founder.capitalRaised">$3.8M</span>
+              <span class="sub">Across both ventures</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-header">
+            <h2 class="ws-section-title">Work experience</h2>
+            <span class="ws-section-count">4 roles</span>
+          </div>
+          <div class="ws-timeline">
+
+            <div class="ws-tl-row">
+              <div class="ws-tl-logo gradient-1">K</div>
+              <div class="ws-tl-body">
+                <div class="ws-tl-title" data-token-editable>Founder &amp; CEO</div>
+                <div class="ws-tl-org" data-token-editable>Kina Health</div>
+                <div class="ws-tl-date">
+                  <span data-token-editable>2024 — Present</span>
+                  <span class="dot-sep"></span>
+                  <span>2 yrs</span>
+                  <span class="dot-sep"></span>
+                  <span data-token-editable>Lagos, Nigeria</span>
+                </div>
+                <div class="ws-tl-desc" data-token-editable>
+                  Building trust-first digital care infrastructure for African families. Currently in pilot with three regional care networks; designing the playbook for culturally-fluent health adoption.
+                </div>
+                <div class="ws-tl-tags">
+                  <span class="mini-tag">Founder</span>
+                  <span class="mini-tag">Product</span>
+                  <span class="mini-tag">GTM</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-tl-row">
+              <div class="ws-tl-logo gradient-4">C</div>
+              <div class="ws-tl-body">
+                <div class="ws-tl-title" data-token-editable>VP of Product</div>
+                <div class="ws-tl-org" data-token-editable>Cardea EMR</div>
+                <div class="ws-tl-date">
+                  <span data-token-editable>2020 — 2024</span>
+                  <span class="dot-sep"></span>
+                  <span>4 yrs</span>
+                  <span class="dot-sep"></span>
+                  <span data-token-editable>Nairobi · Lagos · Accra</span>
+                </div>
+                <div class="ws-tl-desc" data-token-editable>
+                  Led product at a regional EMR platform scaling clinical workflows across three countries. Owned the prescription module, the offline-first sync engine, and the public-clinic pilot program with the Ghana Health Service.
+                </div>
+                <div class="ws-tl-tags">
+                  <span class="mini-tag">Product</span>
+                  <span class="mini-tag">EMR</span>
+                  <span class="mini-tag">Scale</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-tl-row">
+              <div class="ws-tl-logo gradient-2">P</div>
+              <div class="ws-tl-body">
+                <div class="ws-tl-title" data-token-editable>Head of Community Health Partnerships</div>
+                <div class="ws-tl-org" data-token-editable>PATH (Global NGO)</div>
+                <div class="ws-tl-date">
+                  <span data-token-editable>2017 — 2020</span>
+                  <span class="dot-sep"></span>
+                  <span>3 yrs</span>
+                  <span class="dot-sep"></span>
+                  <span data-token-editable>Nairobi, Kenya</span>
+                </div>
+                <div class="ws-tl-desc" data-token-editable>
+                  Designed and ran community-driven maternal and child health partnerships across five East African counties. Worked closely with traditional birth attendants and county health teams.
+                </div>
+                <div class="ws-tl-tags">
+                  <span class="mini-tag">Public health</span>
+                  <span class="mini-tag">Partnerships</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-tl-row">
+              <div class="ws-tl-logo gradient-3">M</div>
+              <div class="ws-tl-body">
+                <div class="ws-tl-title" data-token-editable>Operations Analyst</div>
+                <div class="ws-tl-org" data-token-editable>McKinsey &amp; Company</div>
+                <div class="ws-tl-date">
+                  <span data-token-editable>2015 — 2017</span>
+                  <span class="dot-sep"></span>
+                  <span>2 yrs</span>
+                  <span class="dot-sep"></span>
+                  <span data-token-editable>Johannesburg, ZA</span>
+                </div>
+                <div class="ws-tl-desc" data-token-editable>
+                  Healthcare practice. Engagements with national insurers, public-sector reform programs, and a hospital network turnaround across Sub-Saharan Africa.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-header">
+            <h2 class="ws-section-title">Education</h2>
+            <span class="ws-section-count">3 schools</span>
+          </div>
+          <div class="ws-timeline">
+
+            <div class="ws-tl-row">
+              <div class="ws-tl-logo gradient-1">SB</div>
+              <div class="ws-tl-body">
+                <div class="ws-tl-title" data-token-editable>MBA, Stanford Graduate School of Business</div>
+                <div class="ws-tl-org" data-token-editable>Stanford University</div>
+                <div class="ws-tl-date">
+                  <span data-token-editable>2013 — 2015</span>
+                  <span class="dot-sep"></span>
+                  <span data-token-editable>Healthcare Innovation focus</span>
+                </div>
+                <div class="ws-tl-desc" data-token-editable>
+                  Africa Business Club co-president. Capstone with Stanford Medicine on culturally adaptive patient onboarding flows.
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-tl-row">
+              <div class="ws-tl-logo gradient-4">YP</div>
+              <div class="ws-tl-body">
+                <div class="ws-tl-title" data-token-editable>MPH, Public Health</div>
+                <div class="ws-tl-org" data-token-editable>Yale School of Public Health</div>
+                <div class="ws-tl-date">
+                  <span data-token-editable>2011 — 2013</span>
+                  <span class="dot-sep"></span>
+                  <span data-token-editable>Global Health concentration</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ws-tl-row">
+              <div class="ws-tl-logo gradient-5">UI</div>
+              <div class="ws-tl-body">
+                <div class="ws-tl-title" data-token-editable>BSc, Biological Sciences</div>
+                <div class="ws-tl-org" data-token-editable>University of Ibadan</div>
+                <div class="ws-tl-date">
+                  <span data-token-editable>2007 — 2011</span>
+                  <span class="dot-sep"></span>
+                  <span data-token-editable>First Class Honours</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-header">
+            <h2 class="ws-section-title">Expertise</h2>
+          </div>
+          <div class="ws-skills">
+            <span class="skill-pill endorsed" data-token-editable>Healthcare product</span>
+            <span class="skill-pill endorsed" data-token-editable>Maternal &amp; child health</span>
+            <span class="skill-pill endorsed" data-token-editable>Trust-led GTM</span>
+            <span class="skill-pill" data-token-editable>EMR systems</span>
+            <span class="skill-pill" data-token-editable>Offline-first design</span>
+            <span class="skill-pill" data-token-editable>Cross-cultural research</span>
+            <span class="skill-pill" data-token-editable>Public-sector partnerships</span>
+            <span class="skill-pill" data-token-editable>Community organizing</span>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-header">
+            <h2 class="ws-section-title">Languages</h2>
+          </div>
+          <div class="ws-skills">
+            <span class="skill-pill" data-token-editable>English · Native</span>
+            <span class="skill-pill" data-token-editable>Igbo · Native</span>
+            <span class="skill-pill" data-token-editable>Yoruba · Conversational</span>
+            <span class="skill-pill" data-token-editable>Swahili · Conversational</span>
+            <span class="skill-pill" data-token-editable>French · Basic</span>
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-header">
+            <h2 class="ws-section-title">Links</h2>
+          </div>
+          <div class="ws-links">
+            <div class="ws-link-row">
+              <div class="lnk-icon"><i class="ti ti-brand-linkedin"></i></div>
+              <span class="label">LinkedIn</span>
+              <span class="value" data-token-editable>linkedin.com/in/amaraokafor</span>
+              <i class="ti ti-external-link ext"></i>
+            </div>
+            <div class="ws-link-row">
+              <div class="lnk-icon"><i class="ti ti-brand-x"></i></div>
+              <span class="label">X / Twitter</span>
+              <span class="value" data-token-editable>@amaraokafor</span>
+              <i class="ti ti-external-link ext"></i>
+            </div>
+            <div class="ws-link-row">
+              <div class="lnk-icon"><i class="ti ti-world"></i></div>
+              <span class="label">Personal site</span>
+              <span class="value" data-token-editable>amaraokafor.example</span>
+              <i class="ti ti-external-link ext"></i>
+            </div>
+            <div class="ws-link-row">
+              <div class="lnk-icon"><i class="ti ti-mail"></i></div>
+              <span class="label">Email</span>
+              <span class="value" data-token-editable>amara@kina-health.example</span>
+              <i class="ti ti-external-link ext"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VENTURE WORKSPACE (shorter version since it already existed) -->
+      <div class="workspace" id="workspace-venture">
+
+        <div class="ws-header">
+          <div class="ws-icon-lg purple" style="background: linear-gradient(135deg, #6A60D4 0%, #534AB7 100%);">
+            <i class="ti ti-rocket"></i>
+          </div>
+          <div class="ws-title-block">
+            <div class="ws-eyebrow">Venture brief</div>
+            <h1 class="ws-name" data-token-editable data-token="datapack.startup.name">Kina Health</h1>
+            <div class="ws-meta">
+              Founded by <a href="#" data-token-editable>Amara Okafor</a>
+              <span style="color: var(--text-3);">·</span>
+              <a href="#" data-token-editable>kina-health.example</a>
+              <i class="ti ti-external-link"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="ws-summary">
+          <div class="ws-summary-text" data-token-editable data-token="datapack.startup.summary">
+            Kina Health provides trusted digital support for care journeys that are usually fragmented or culturally misread.
+          </div>
+        </div>
+
+        <div class="ws-section">
+          <div class="ws-section-header">
+            <h2 class="ws-section-title">Currently seeking</h2>
+          </div>
+          <div class="ws-summary-text" style="font-size: 13px;" data-token-editable>
+            Need sharper financial models, stronger pilot-to-revenue playbooks, and examples of trust-heavy GTM execution.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INSPECTOR (collapsed when nothing selected) -->
+  <aside class="inspector" id="inspector">
+
+    <div id="inspector-loaded" style="display:none; flex-direction: column; flex: 1; overflow: hidden;">
+
+      <div class="insp-header main-section">
+        <div class="icon-mini" id="insp-icon"><i class="ti ti-id-badge"></i></div>
+        <div class="body">
+          <div class="name" id="insp-name">Founder note</div>
+          <div class="id" id="insp-id">founder.profile · founder_note</div>
+        </div>
+        <button class="close" id="insp-close"><i class="ti ti-x"></i></button>
+      </div>
+
+      <div class="insp-tabs main-section">
+        <span class="insp-tab active" data-tab="data"><i class="ti ti-braces"></i>Data</span>
+        <span class="insp-tab" data-tab="layout"><i class="ti ti-layout"></i>Layout</span>
+        <span class="insp-tab" data-tab="visibility"><i class="ti ti-eye"></i>Visibility</span>
+        <span class="insp-tab" data-tab="actions"><i class="ti ti-bolt"></i>Actions</span>
+      </div>
+
+      <div class="insp-body main-section" id="insp-body"></div>
+
+      <div class="drill-section" id="drill">
+        <div class="drill-back" onclick="backToWidget()"><i class="ti ti-chevron-left"></i>Back to widget</div>
+        <div class="drill-header">
+          <div class="drill-token-name"><i class="ti ti-braces"></i><span id="drill-token-name">datapack.founder.bio</span></div>
+          <div class="drill-field-name" id="drill-field-name">Bio</div>
+          <div class="drill-desc">Pick which source field this token reads from. Updates the contract; preview re-renders live.</div>
+        </div>
+        <div class="drill-body">
+
+          <div class="insp-section">
+            <div class="insp-section-label">Source binding</div>
+            <div class="source-card selected">
+              <div class="si"><i class="ti ti-database"></i></div>
+              <div class="body">
+                <div class="name">Airtable · members</div>
+                <div class="meta">bio · long text</div>
+              </div>
+              <i class="ti ti-check check"></i>
+            </div>
+            <div class="source-card">
+              <div class="si"><i class="ti ti-upload"></i></div>
+              <div class="body">
+                <div class="name">Portal upload · profile</div>
+                <div class="meta">bio · long text</div>
+              </div>
+              <i class="ti ti-check check"></i>
+            </div>
+            <div class="source-card">
+              <div class="si"><i class="ti ti-edit"></i></div>
+              <div class="body">
+                <div class="name">Manual entry</div>
+                <div class="meta">Operator-only</div>
+              </div>
+              <i class="ti ti-check check"></i>
+            </div>
+          </div>
+
+          <div class="insp-section">
+            <div class="insp-section-label">Current value</div>
+            <textarea class="field-input">Healthcare operator and founder building trust-first digital care infrastructure for African families.</textarea>
+          </div>
+
+          <div class="insp-section">
+            <div class="insp-section-label">Fallback</div>
+            <input class="field-input" type="text" value="Tell your story" />
+          </div>
+
+        </div>
+      </div>
+
+      <div class="insp-footer">
+        <button><i class="ti ti-copy"></i>Duplicate</button>
+        <button class="danger"><i class="ti ti-trash"></i>Remove</button>
+      </div>
+
+    </div>
+
+  </aside>
+
+</div>
+
+<script>
+  const app = document.getElementById('app');
+  const inspector = document.getElementById('inspector');
+  const loaded = document.getElementById('inspector-loaded');
+  const inspName = document.getElementById('insp-name');
+  const inspId = document.getElementById('insp-id');
+  const inspIcon = document.getElementById('insp-icon');
+  const inspBody = document.getElementById('insp-body');
+  const canvasPane = document.getElementById('canvasPane');
+  const breadcrumbSep = document.getElementById('breadcrumb-sep');
+  const breadcrumbNow = document.getElementById('breadcrumb-now');
+
+  let currentWidget = null;
+  let inWorkspace = false;
+
+  function humanize(token) {
+    if (!token) return '';
+    const parts = token.split('.');
+    const last = parts[parts.length - 1].replace(/\[\d+\]/g, '');
+    return last.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+  }
+
+  function openInspector(widget) {
+    if (currentWidget) currentWidget.classList.remove('selected');
+    widget.classList.add('selected');
+    currentWidget = widget;
+
+    const name = widget.dataset.name;
+    const type = widget.dataset.widgetType;
+    const id = widget.dataset.id;
+    const icon = widget.dataset.icon;
+    const color = widget.dataset.iconColor;
+
+    inspName.textContent = name;
+    inspId.textContent = `${type} · ${id}`;
+    inspIcon.className = 'icon-mini ' + color;
+    inspIcon.innerHTML = '<i class="ti ' + icon + '"></i>';
+
+    loaded.style.display = 'flex';
+    app.classList.add('has-selection');
+    inspector.classList.remove('drilled');
+
+    renderDataTab(widget);
+  }
+
+  function renderDataTab(widget) {
+    const tokens = widget.querySelectorAll('[data-token]');
+    const seen = new Map();
+    tokens.forEach(el => {
+      const t = el.dataset.token;
+      if (t && !seen.has(t)) {
+        seen.set(t, { token: t, label: humanize(t) });
+      }
+    });
+
+    let html = `<div class="insp-section">
+      <div class="insp-section-label">Data tokens <span class="count">${seen.size}</span></div>`;
+
+    seen.forEach(info => {
+      const ns = info.token.split('.')[1] || 'data';
+      html += `
+        <div class="token-row" data-tok="${info.token}" data-lab="${info.label}">
+          <span class="tk">{${info.token.split('.').pop().replace(/\[\d+\]/g, '')}}</span>
+          <i class="ti ti-arrow-right arrow"></i>
+          <span class="src">airtable.${ns}</span>
+          <span class="status bound"></span>
+        </div>
+      `;
+    });
+    html += '</div>';
+
+    html += `
+      <div class="insp-section">
+        <div class="insp-section-label">Title</div>
+        <input class="field-input" type="text" value="${widget.dataset.name}" />
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-label">Refresh</div>
+        <div class="pills">
+          <button class="pill-btn active">Live</button>
+          <button class="pill-btn">5m</button>
+          <button class="pill-btn">Manual</button>
+        </div>
+      </div>
+    `;
+
+    inspBody.innerHTML = html;
+
+    inspBody.querySelectorAll('.token-row').forEach(row => {
+      row.addEventListener('click', () => {
+        drillIntoToken(row.dataset.tok, row.dataset.lab);
+      });
+    });
+  }
+
+  function drillIntoToken(token, label) {
+    document.getElementById('drill-token-name').textContent = token;
+    document.getElementById('drill-field-name').textContent = label;
+
+    document.querySelectorAll('[data-token].active-edit').forEach(el => el.classList.remove('active-edit'));
+    const targets = document.querySelectorAll('[data-token="' + token + '"]');
+    targets.forEach(el => el.classList.add('active-edit'));
+
+    inspector.classList.add('drilled');
+  }
+
+  function backToWidget() {
+    inspector.classList.remove('drilled');
+    document.querySelectorAll('[data-token].active-edit').forEach(el => el.classList.remove('active-edit'));
+  }
+
+  function closeInspector() {
+    if (currentWidget) currentWidget.classList.remove('selected');
+    currentWidget = null;
+    loaded.style.display = 'none';
+    app.classList.remove('has-selection');
+    inspector.classList.remove('drilled');
+    document.querySelectorAll('[data-token].active-edit').forEach(el => el.classList.remove('active-edit'));
+  }
+
+  function enterWorkspace(widgetId) {
+    // Hide all workspaces, show this one
+    document.querySelectorAll('.workspace').forEach(w => w.classList.remove('active'));
+    const target = document.getElementById('workspace-' + widgetId);
+    if (!target) return;
+    target.classList.add('active');
+
+    canvasPane.classList.add('workspace-mode');
+    inWorkspace = true;
+    breadcrumbSep.style.display = 'inline';
+    breadcrumbNow.style.display = 'inline';
+
+    const w = document.querySelector('[data-id="' + widgetId + '"]');
+    if (w) {
+      breadcrumbNow.textContent = w.dataset.name;
+      openInspector(w);
+    }
+  }
+
+  function exitWorkspace() {
+    canvasPane.classList.remove('workspace-mode');
+    document.querySelectorAll('.workspace').forEach(w => w.classList.remove('active'));
+    inWorkspace = false;
+    breadcrumbSep.style.display = 'none';
+    breadcrumbNow.style.display = 'none';
+    closeInspector();
+  }
+
+  // Widget click
+  document.querySelectorAll('.w, .feature-card').forEach(w => {
+    w.addEventListener('click', (e) => {
+      if (e.target.closest('.expand-hint')) {
+        e.preventDefault();
+        e.stopPropagation();
+        enterWorkspace(w.dataset.id);
+        return;
+      }
+      if (inWorkspace) {
+        const tokenEl = e.target.closest('[data-token]');
+        if (tokenEl) {
+          e.stopPropagation();
+          drillIntoToken(tokenEl.dataset.token, humanize(tokenEl.dataset.token));
+          return;
+        }
+      }
+      openInspector(w);
+    });
+  });
+
+  // Workspace token click
+  document.addEventListener('click', (e) => {
+    const tokenEl = e.target.closest('.workspace [data-token]');
+    if (tokenEl && inWorkspace) {
+      e.stopPropagation();
+      drillIntoToken(tokenEl.dataset.token, humanize(tokenEl.dataset.token));
+    }
+  });
+
+  document.getElementById('insp-close').addEventListener('click', closeInspector);
+
+  document.querySelectorAll('.insp-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.insp-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.source-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.source-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    });
+  });
+
+  document.querySelectorAll('.pills').forEach(group => {
+    group.addEventListener('click', e => {
+      if (e.target.classList.contains('pill-btn')) {
+        group.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

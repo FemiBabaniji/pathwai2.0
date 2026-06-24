@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hb.portal.co/schemas/widget-schema.json",
+  "title": "HB Portal Widget Entry",
+  "description": "Meta-schema for a single widget definition. Every widget in the registry validates against this. The registry itself is the union of all widget entries keyed by id.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "family",
+    "purpose",
+    "customer_types",
+    "valid_stages",
+    "required_pack_fields",
+    "optional_pack_fields",
+    "config_options",
+    "render_note",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*[a-z0-9]$",
+      "minLength": 3,
+      "maxLength": 48
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "family": {
+      "type": "string",
+      "enum": ["structural", "analytical", "narrative", "actionable", "operational"]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200
+    },
+    "customer_types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["owner", "corporate", "investor"]
+      }
+    },
+    "valid_stages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "intake",
+          "discovery",
+          "kickoff",
+          "proposal",
+          "close",
+          "shortlist",
+          "negotiation",
+          "signed",
+          "active_stay",
+          "closeout"
+        ]
+      }
+    },
+    "required_pack_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/pack_field_path"
+      }
+    },
+    "optional_pack_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/pack_field_path"
+      }
+    },
+    "required_signals": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/signal_id"
+      }
+    },
+    "conditional_render": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/logic_expression" }
+      ]
+    },
+    "config_options": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/config_option"
+      }
+    },
+    "render_note": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1000
+    },
+    "can_pair_horizontally": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deprecated", "reserved", "experimental"]
+    },
+    "deprecated_by": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/widget_id" }
+      ]
+    },
+    "introduced_at": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "$defs": {
+    "pack_field_path": {
+      "type": "string",
+      "pattern": "^[a-z_][a-z0-9_.]*[a-z0-9_]$",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "signal_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*[a-z0-9]$",
+      "minLength": 3,
+      "maxLength": 48
+    },
+    "widget_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*[a-z0-9]$",
+      "minLength": 3,
+      "maxLength": 48
+    },
+    "config_option": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["boolean", "integer", "number", "string", "enum", "array", "object"]
+        },
+        "default": {},
+        "enum_values": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    },
+    "logic_expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "eq":       { "type": "array", "minItems": 2, "maxItems": 2 },
+            "neq":      { "type": "array", "minItems": 2, "maxItems": 2 },
+            "gt":       { "type": "array", "minItems": 2, "maxItems": 2 },
+            "gte":      { "type": "array", "minItems": 2, "maxItems": 2 },
+            "lt":       { "type": "array", "minItems": 2, "maxItems": 2 },
+            "lte":      { "type": "array", "minItems": 2, "maxItems": 2 },
+            "in":       { "type": "array", "minItems": 2, "maxItems": 2 },
+            "contains": { "type": "array", "minItems": 2, "maxItems": 2 },
+            "all":      { "type": "array", "items": { "$ref": "#/$defs/logic_expression" } },
+            "any":      { "type": "array", "items": { "$ref": "#/$defs/logic_expression" } },
+            "not":      { "$ref": "#/$defs/logic_expression" },
+            "var":      { "type": "string" }
+          },
+          "minProperties": 1,
+          "maxProperties": 1
+        },
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" }
+      ]
+    }
+  }
+}

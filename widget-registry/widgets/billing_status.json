@@ -1,0 +1,26 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "billing_status",
+  "name": "Billing status",
+  "version": "1.0.0",
+  "family": "operational",
+  "purpose": "Month-by-month billing summary for an active corporate stay, including status at the header and period rows below.",
+  "customer_types": ["corporate"],
+  "valid_stages": ["signed", "active_stay", "closeout"],
+  "required_pack_fields": ["domain.active_stay.billing_periods"],
+  "optional_pack_fields": ["domain.active_stay.billing_status"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "show_header_badge": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to render the overall billing-status pill in the top-right."
+    }
+  },
+  "can_pair_horizontally": true,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Compact billing card with a green or neutral status pill in the header and vertically stacked billing periods below. Each row shows the period on the left and paid/invoiced/upcoming value on the right."
+}

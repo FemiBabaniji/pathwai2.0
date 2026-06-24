@@ -1,0 +1,33 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "resources_list",
+  "name": "Resources list",
+  "version": "1.0.0",
+  "family": "structural",
+  "purpose": "Downloadable and forwardable list of resources available to the client at the current stage.",
+  "customer_types": ["owner", "corporate", "investor"],
+  "valid_stages": ["discovery", "kickoff", "proposal", "close", "shortlist", "negotiation", "signed", "active_stay", "closeout"],
+  "required_pack_fields": ["resources"],
+  "optional_pack_fields": ["domain.investor.nda.status", "agreement.status"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "title": {
+      "type": "string",
+      "default": "Resources",
+      "description": "Section heading shown above the resource rows."
+    },
+    "max_items": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 12,
+      "description": "Maximum rows before a 'view all' affordance is needed."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Bordered resource card with a simple vertical list of file rows. Each row has a small file icon, title, and right-aligned format/pages metadata. Hard gates should filter the list before render instead of showing locked placeholders."
+}

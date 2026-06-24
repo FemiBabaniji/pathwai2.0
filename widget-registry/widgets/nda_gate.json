@@ -1,0 +1,44 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "nda_gate",
+  "name": "NDA gate",
+  "version": "1.0.0",
+  "family": "actionable",
+  "purpose": "Full-portal replacement shown to investor clients before their NDA is signed. Once NDA is signed, this widget does not render and the full portal loads.",
+  "customer_types": ["investor"],
+  "valid_stages": ["intake", "discovery"],
+  "required_pack_fields": [
+    "domain.investor.firm",
+    "domain.investor.nda.status"
+  ],
+  "optional_pack_fields": [
+    "domain.investor.nda.version",
+    "meta.tenant_id"
+  ],
+  "required_signals": [],
+  "conditional_render": {
+    "neq": [{ "var": "domain.investor.nda.status" }, "signed"]
+  },
+  "config_options": {
+    "teaser_copy": {
+      "type": "string",
+      "default": "Premium operational real estate across 4 cities. Detailed portfolio materials available under NDA.",
+      "description": "Muted teaser paragraph shown on the gate. No specific numbers. Configured per tenant or per campaign."
+    },
+    "cta_label": {
+      "type": "string",
+      "default": "Review and sign NDA",
+      "description": "Primary CTA button text."
+    },
+    "nda_document_url": {
+      "type": "string",
+      "default": "",
+      "description": "URL to the NDA signing flow. Usually tenant-configured, not client-configured."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "When rendered, REPLACES the entire portal (no other widgets compose alongside it). Full-height centered card. Tenant logo at top (48px). Firm name of the investor below ('For {domain.investor.firm}'). Muted teaser copy at 14px. Primary CTA button with tenant accent color. Below CTA, small muted text: 'Counterparty: {tenant_name}. Version: {nda.version}.' The rendering engine must detect this widget's presence in a template and skip all other widgets for the render if conditional_render evaluates true."
+}

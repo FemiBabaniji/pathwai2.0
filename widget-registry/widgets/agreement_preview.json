@@ -1,0 +1,26 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "agreement_preview",
+  "name": "Agreement preview",
+  "version": "1.0.0",
+  "family": "actionable",
+  "purpose": "Commercial agreement review block with status, row-level artifacts, and the main agreement CTA.",
+  "customer_types": ["owner", "corporate"],
+  "valid_stages": ["proposal", "close", "negotiation", "signed"],
+  "required_pack_fields": ["domain.proposal.agreement_status"],
+  "optional_pack_fields": ["domain.proposal.agreement_rows", "domain.proposal.agreement_deadline", "domain.proposal.agreement_cta_label"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "show_preview_embed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether to show an inline preview surface. Off by default for safer document handling."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Standalone agreement card with serif heading, a warm status pill on the right, stacked document/review rows, and a footer CTA row that includes the response deadline. Matches the proposal-stage MSA section in the corporate sample."
+}

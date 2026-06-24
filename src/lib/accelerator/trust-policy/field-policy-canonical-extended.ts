@@ -1,0 +1,90 @@
+import {
+  type CanonicalFieldRule,
+  EDITORIAL_REVIEW,
+  FOUNDER_CONFIRMED_DISCOVERABLE,
+  NEVER_DISCOVERABLE,
+  OPERATOR_ONLY_DISCOVERABLE,
+  rule,
+} from "./field-policy-common";
+import { TENANT_INDEX_FIELD_POLICY_RULES } from "./field-policy-tenant-index";
+
+export const CANONICAL_FIELD_RULES_EXTENDED: Record<string, CanonicalFieldRule> = {
+  "contact.email": TENANT_INDEX_FIELD_POLICY_RULES.founderEmail,
+  "contact.phone": rule("contact.phone", {
+    visibility: "founder_private",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "forbidden",
+    containsSensitiveData: true,
+    revertClass: "approval_required",
+  }),
+  "contact.website": rule("contact.website", {
+    visibility: "founder_visible",
+    tenantDiscoverySafety: FOUNDER_CONFIRMED_DISCOVERABLE,
+    aiApprovalRequirement: EDITORIAL_REVIEW,
+    containsSensitiveData: false,
+    revertClass: "approval_required",
+  }),
+  "contact.scheduleUrl": rule("contact.scheduleUrl", {
+    visibility: "founder_private",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "forbidden",
+    containsSensitiveData: true,
+    revertClass: "approval_required",
+  }),
+  "fundraising.externalFunding": rule("fundraising.externalFunding", {
+    visibility: "operator_only",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "operator_review_required",
+    containsSensitiveData: true,
+    revertClass: "approval_required",
+  }),
+  "meta.latestActivity": rule("meta.latestActivity", {
+    visibility: "operator_only",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "operator_review_required",
+    containsSensitiveData: false,
+    revertClass: "non_revertable",
+  }),
+  "meta.readiness.score": rule("meta.readiness.score", {
+    visibility: "operator_only",
+    tenantDiscoverySafety: OPERATOR_ONLY_DISCOVERABLE,
+    aiApprovalRequirement: "operator_review_required",
+    containsSensitiveData: false,
+    revertClass: "replayable",
+  }),
+  "meta.readiness.label": rule("meta.readiness.label", {
+    visibility: "operator_only",
+    tenantDiscoverySafety: OPERATOR_ONLY_DISCOVERABLE,
+    aiApprovalRequirement: "operator_review_required",
+    containsSensitiveData: false,
+    revertClass: "replayable",
+  }),
+  "logistics.priorPrograms": rule("logistics.priorPrograms", {
+    visibility: "operator_only",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "operator_review_required",
+    containsSensitiveData: true,
+    revertClass: "approval_required",
+  }),
+  "logistics.availability": rule("logistics.availability", {
+    visibility: "founder_private",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "forbidden",
+    containsSensitiveData: true,
+    revertClass: "approval_required",
+  }),
+  "logistics.accessibility": rule("logistics.accessibility", {
+    visibility: "founder_private",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "forbidden",
+    containsSensitiveData: true,
+    revertClass: "approval_required",
+  }),
+  "logistics.wellbeingSupport": rule("logistics.wellbeingSupport", {
+    visibility: "founder_private",
+    tenantDiscoverySafety: NEVER_DISCOVERABLE,
+    aiApprovalRequirement: "forbidden",
+    containsSensitiveData: true,
+    revertClass: "approval_required",
+  }),
+};

@@ -1,0 +1,381 @@
+{
+  "name": "CoArray Sarah Form To Proposal",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "coarray/sarah/form-to-proposal",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "7d47c71e-749e-4f2a-a75f-2b2d8f0d019b",
+      "name": "Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        320
+      ],
+      "webhookId": "coarray-sarah-form-to-proposal"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body ?? $json;\nconst company = String(body.company ?? '').trim();\nconst contactName = String(body.name ?? '').trim();\nconst email = String(body.email ?? '').trim();\nconst externalRef = String(body.externalRef ?? email || company || contactName).trim();\nconst submittedAt = String(body.submittedAt ?? new Date().toISOString());\nconst roomName = company ? `${company} Demo Request` : (contactName ? `${contactName} Demo Request` : 'Demo Request');\nconst ownerName = $env.COARRAY_OWNER_NAME || 'Sales Ops';\nconst ownerEmail = $env.COARRAY_OWNER_EMAIL || 'ops@example.com';\nconst createRoomKey = `room:${externalRef}:${submittedAt}`;\nreturn [{ json: {\n  contactName,\n  email,\n  company,\n  externalRef,\n  submittedAt,\n  idempotency: {\n    createRoom: createRoomKey,\n  },\n  roomRequest: {\n    name: roomName,\n    source: 'workspace_onboarding',\n    initialPhase: 'intake',\n    owner: {\n      name: ownerName,\n      email: ownerEmail,\n    },\n    client: {\n      name: company || contactName || externalRef,\n      externalRef,\n    },\n    metadata: {\n      workflowName: 'sarah-form-to-proposal',\n      leadSource: String(body.leadSource ?? 'website_form'),\n      campaignId: String(body.campaignId ?? ''),\n      submittedAt,\n    },\n  },\n} }];"
+      },
+      "id": "cecc4d16-5b41-4dd0-b9cf-e15ef0eb5b27",
+      "name": "Build Room Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.COARRAY_BASE_URL + '/api/automation/v1/rooms'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.COARRAY_AUTOMATION_TOKEN}}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{$json.idempotency.createRoom}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.roomRequest}}",
+        "options": {}
+      },
+      "id": "43651930-5858-4679-bd8e-0638ddcf57c1",
+      "name": "Create Room",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        760,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $('Build Room Request').first().json;\nconst created = $json.data;\nconst room = created.room;\nconst recipient = body.email || '';\nreturn [{ json: {\n  room,\n  client: created.client,\n  submittedAt: body.submittedAt,\n  idempotency: {\n    createDocument: `document:${room.id}:${body.submittedAt}`,\n  },\n  email: {\n    to: recipient,\n    subject: `Your CoArray room for ${room.name}`,\n    body: `Hi ${body.contactName || 'there'},\\n\\nYour room is ready: ${room.portalUrl}\\n\\nThanks,\\n${$env.COARRAY_OWNER_NAME || 'Sales Ops'}`,\n  },\n} }];"
+      },
+      "id": "9b2b00c6-5e61-4664-afd9-f60d4a273f50",
+      "name": "Prepare Portal Email Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "amount": "={{Number($env.COARRAY_POLL_WAIT_MINUTES || 10)}}",
+        "unit": "minutes"
+      },
+      "id": "d9fd7c89-9edb-48e8-b02b-a4372d8ed748",
+      "name": "Wait For Initial Processing",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.COARRAY_BASE_URL + '/api/automation/v1/rooms/' + $json.room.id}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.COARRAY_AUTOMATION_TOKEN}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0f0eb55a-3a17-431f-9c15-2a3cf8eef6f0",
+      "name": "Fetch Room Snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        1480,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prior = $('Prepare Portal Email Payload').first().json;\nconst snapshotPayload = $json.data;\nconst counts = snapshotPayload.snapshot.activeSignalCounts || {};\nconst totalSignals = Object.values(counts).reduce((sum, value) => sum + Number(value || 0), 0);\nconst shouldGenerateProposal = Boolean(snapshotPayload.snapshot.lastProcessedObservationAt) || totalSignals > 0 || Boolean(snapshotPayload.snapshot.latestStageSuggestion);\nreturn [{ json: {\n  room: prior.room,\n  client: prior.client,\n  email: prior.email,\n  submittedAt: prior.submittedAt,\n  snapshot: snapshotPayload.snapshot,\n  shouldGenerateProposal,\n  idempotency: {\n    createDocument: `document:${prior.room.id}:${prior.submittedAt}`,\n    approveDocument: '',\n  },\n} }];"
+      },
+      "id": "15fb9a86-c5b6-40ff-9439-65370416bdf6",
+      "name": "Evaluate Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.shouldGenerateProposal}}",
+              "operation": "true"
+            }
+          ]
+        }
+      },
+      "id": "a2eca9a0-1e36-4cdb-af46-0bb18f4b31d5",
+      "name": "Should Generate Proposal?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1960,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.COARRAY_BASE_URL + '/api/automation/v1/rooms/' + $json.room.id + '/documents'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.COARRAY_AUTOMATION_TOKEN}}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{$json.idempotency.createDocument}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  recipeKey: $env.COARRAY_DOCUMENT_RECIPE_KEY || 'proposal_recap',\n  providerKind: $env.COARRAY_DOCUMENT_PROVIDER_KIND || 'mock',\n  outputKind: $env.COARRAY_DOCUMENT_OUTPUT_KIND || 'proposal',\n  instructions: 'Generate a first proposal recap from the current room context.',\n  selectedSignalTypes: ['summary', 'action_item', 'decision', 'risk', 'stage_suggestion'],\n} }}",
+        "options": {}
+      },
+      "id": "9d286e53-1a46-4e82-a320-8f95fd648a05",
+      "name": "Create Proposal Recap",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        2200,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const room = $('Evaluate Snapshot').first().json.room;\nconst submittedAt = $('Evaluate Snapshot').first().json.submittedAt;\nconst run = $json.data.run;\nreturn [{ json: {\n  room,\n  run,\n  shouldApprove: run?.status === 'completed',\n  idempotency: {\n    approveDocument: `approve:${run.id}:${submittedAt}`,\n  },\n} }];"
+      },
+      "id": "c6840f18-0ce4-476f-b73b-4e0a96499efd",
+      "name": "Normalize Document Run",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.shouldApprove}}",
+              "operation": "true"
+            }
+          ]
+        }
+      },
+      "id": "85ccd8f5-ef2c-438c-bd54-c94d30b8d4dc",
+      "name": "Document Completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        2680,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.COARRAY_BASE_URL + '/api/automation/v1/rooms/' + $json.room.id + '/documents/' + $json.run.id + '/approve'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.COARRAY_AUTOMATION_TOKEN}}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{$json.idempotency.approveDocument}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { note: 'Auto-approved by the Sarah polling template in n8n staging.' } }}",
+        "options": {}
+      },
+      "id": "a3d82d69-9fb9-40bc-b863-bad750d72b8b",
+      "name": "Approve Proposal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        2920,
+        140
+      ]
+    }
+  ],
+  "connections": {
+    "Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Room Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Room Request": {
+      "main": [
+        [
+          {
+            "node": "Create Room",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Room": {
+      "main": [
+        [
+          {
+            "node": "Prepare Portal Email Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Portal Email Payload": {
+      "main": [
+        [
+          {
+            "node": "Wait For Initial Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Initial Processing": {
+      "main": [
+        [
+          {
+            "node": "Fetch Room Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Room Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Should Generate Proposal?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Generate Proposal?": {
+      "main": [
+        [
+          {
+            "node": "Create Proposal Recap",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Create Proposal Recap": {
+      "main": [
+        [
+          {
+            "node": "Normalize Document Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Document Run": {
+      "main": [
+        [
+          {
+            "node": "Document Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Completed?": {
+      "main": [
+        [
+          {
+            "node": "Approve Proposal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "versionId": "b275637a-7408-4858-bf1d-7c4e97883562",
+  "id": "coarray-sarah-form-to-proposal",
+  "tags": []
+}

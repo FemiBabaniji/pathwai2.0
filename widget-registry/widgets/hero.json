@@ -1,0 +1,33 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "hero",
+  "name": "Hero",
+  "version": "1.0.0",
+  "family": "structural",
+  "purpose": "Centered relationship hero that sets the portal title, context line, and first stage framing.",
+  "customer_types": ["owner", "corporate", "investor"],
+  "valid_stages": ["intake", "discovery", "kickoff", "proposal", "close", "shortlist", "negotiation", "signed", "active_stay", "closeout"],
+  "required_pack_fields": ["client.name", "meta.tenant_id"],
+  "optional_pack_fields": ["overrides.custom_copy.hero_subtitle", "domain.property.address_line_1", "domain.account.company", "domain.investor.firm"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "background": {
+      "type": "enum",
+      "enum_values": ["warm", "cool", "neutral"],
+      "default": "warm",
+      "description": "Background tint for the hero band."
+    },
+    "size": {
+      "type": "enum",
+      "enum_values": ["full", "compact"],
+      "default": "full",
+      "description": "Controls spacing and title size."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Centered logo-handshake hero with warm cream gradient. Two logo squares sit above a serif title and a muted metadata line. Corporate shortlist/proposal/active-stay variants change the copy but keep the same visual shell inside the preview container."
+}

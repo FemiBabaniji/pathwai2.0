@@ -1,0 +1,328 @@
+{
+  "name": "CoArray Hospitality Tally To Portal",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "coarray/hospitality/tally-to-portal",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "b53e6a6b-60e6-4f1f-a2e8-0d5f82d8354c",
+      "name": "Tally Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        340
+      ],
+      "webhookId": "coarray-hospitality-tally-to-portal"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json.body ?? $json;\nconst fields = payload?.data?.fields ?? [];\n\nfunction toKey(value) {\n  return String(value || '')\n    .trim()\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '_')\n    .replace(/^_+|_+$/g, '');\n}\n\nfunction fieldValue(field) {\n  if (Array.isArray(field?.value) && Array.isArray(field?.options)) {\n    const optionMap = new Map(field.options.map((option) => [option.id, option.text]));\n    return field.value.map((entry) => optionMap.get(entry) || entry).filter(Boolean);\n  }\n  return field?.value ?? null;\n}\n\nconst flat = {};\nfor (const field of fields) {\n  const key = toKey(field?.label || field?.key);\n  if (!key) continue;\n  flat[key] = fieldValue(field);\n}\n\nreturn [{\n  json: {\n    payload,\n    flat,\n  },\n}];"
+      },
+      "id": "3d568e23-d436-4a3d-9d4c-13a2bb4fbb0f",
+      "name": "Parse Tally Submission",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json.payload;\nconst flat = $json.flat ?? {};\n\nfunction asString(value) {\n  return typeof value === 'string' && value.trim() ? value.trim() : null;\n}\n\nfunction firstNonEmpty(...values) {\n  for (const value of values) {\n    if (typeof value === 'string' && value.trim()) {\n      return value.trim();\n    }\n  }\n  return null;\n}\n\nfunction asArray(value) {\n  if (Array.isArray(value)) {\n    return value.map((entry) => asString(entry)).filter(Boolean);\n  }\n  if (typeof value === 'string' && value.trim()) {\n    return value.split(/[;,]/).map((entry) => entry.trim()).filter(Boolean);\n  }\n  return [];\n}\n\nfunction asNumber(value) {\n  if (typeof value === 'number' && Number.isFinite(value)) return value;\n  if (typeof value !== 'string' || !value.trim()) return null;\n  const normalized = value.replace(/[^\\d.-]/g, '');\n  if (!normalized) return null;\n  const parsed = Number(normalized);\n  return Number.isFinite(parsed) ? parsed : null;\n}\n\nconst templateOverride = asString(flat.template_override)?.toLowerCase();\nconst inquiryType = asString(flat.inquiry_type)?.toLowerCase();\nlet templateRef = 'corporate';\nif (templateOverride === 'owner' || inquiryType?.includes('owner')) templateRef = 'owner';\nif (templateOverride === 'investor' || inquiryType?.includes('investor')) templateRef = 'investor';\n\nlet ownerName = $vars.COARRAY_HOSPITALITY_CORPORATE_OWNER_NAME || 'David Chen';\nlet ownerEmail = $vars.COARRAY_HOSPITALITY_CORPORATE_OWNER_EMAIL || 'david@example.com';\nif (templateRef === 'owner') {\n  ownerName = $vars.COARRAY_HOSPITALITY_OWNER_OWNER_NAME || 'Owner Acquisitions';\n  ownerEmail = $vars.COARRAY_HOSPITALITY_OWNER_OWNER_EMAIL || 'owners@example.com';\n}\nif (templateRef === 'investor') {\n  ownerName = $vars.COARRAY_HOSPITALITY_INVESTOR_OWNER_NAME || 'Investor Relations';\n  ownerEmail = $vars.COARRAY_HOSPITALITY_INVESTOR_OWNER_EMAIL || 'investors@example.com';\n}\nif (asString(flat.owner_override)?.toLowerCase() === 'mike') {\n  ownerName = $vars.COARRAY_OWNER_OVERRIDE_MIKE_NAME || 'Mike';\n  ownerEmail = $vars.COARRAY_OWNER_OVERRIDE_MIKE_EMAIL || 'mike@example.com';\n}\n\nconst submissionId = payload?.data?.submissionId || payload?.data?.responseId || payload?.eventId || null;\nconst submittedAt = payload?.data?.createdAt || payload?.createdAt || null;\nconst company = asString(flat.company);\nconst ownerLeadName = asString(flat.owner_name);\nconst investorName = asString(flat.investor_name);\nconst contactName = firstNonEmpty(asString(flat.contact_name), ownerLeadName, investorName);\nconst contactEmail = firstNonEmpty(asString(flat.contact_email), asString(flat.owner_email));\nconst clientName = firstNonEmpty(company, ownerLeadName, investorName, 'New Hospitality Lead');\nconst website = asString(flat.website);\nconst markets = asArray(flat.markets);\nconst volume = asNumber(flat.volume);\nconst avgStayLength = asString(flat.avg_stay_length);\nconst budgetBand = asString(flat.budget_band);\nconst timeline = asString(flat.timeline);\nconst specialRequirements = asString(flat.special_requirements);\nconst leadSource = asString(flat.lead_source) || 'tally';\nconst campaign = asString(flat.campaign);\nconst source = `tally:${payload?.data?.formId || 'form'}:${submissionId || 'submission'}`;\n\nreturn [{\n  json: {\n    payload,\n    flat,\n    templateRef,\n    ownerName,\n    ownerEmail,\n    submissionId,\n    submittedAt,\n    idempotencyKey: source,\n    roomRequest: {\n      name: `${clientName} workspace`,\n      templateRef,\n      client: {\n        name: clientName,\n        externalRef: submissionId || contactEmail || clientName,\n        type: templateRef === 'owner' ? 'individual' : 'organization',\n        website,\n      },\n      owner: {\n        name: ownerName,\n        email: ownerEmail,\n      },\n      source,\n      seedData: {\n        company,\n        contact_name: contactName,\n        contact_email: contactEmail,\n        markets,\n        volume,\n        avg_stay_length: avgStayLength,\n        budget_band: budgetBand,\n        timeline,\n        special_requirements: specialRequirements,\n        owner_name: ownerLeadName,\n        owner_email: asString(flat.owner_email),\n        property_address: asString(flat.property_address),\n        unit_size: asString(flat.unit_size),\n        furnishings: asString(flat.furnishings),\n        target_yield: asNumber(flat.target_yield),\n        exclusivity: asString(flat.exclusivity),\n        investor_name: investorName,\n        deal_type: asString(flat.deal_type),\n        unit_count: asNumber(flat.unit_count),\n        target_close: asString(flat.target_close),\n        yield_threshold: asNumber(flat.yield_threshold),\n        lead_source: leadSource,\n        campaign,\n        tally_submission_id: submissionId,\n        tally_form_id: payload?.data?.formId || null,\n        tally_form_name: payload?.data?.formName || null,\n      },\n    },\n    workflowContext: {\n      source,\n      submissionId,\n      submittedAt,\n      formId: payload?.data?.formId || null,\n      formName: payload?.data?.formName || null,\n      templateRef,\n      ownerName,\n      ownerEmail,\n      clientName,\n      company,\n      contactName,\n      contactEmail,\n      website,\n      markets,\n      volume,\n      avgStayLength,\n      budgetBand,\n      timeline,\n      specialRequirements,\n      propertyAddress: asString(flat.property_address),\n      unitSize: asString(flat.unit_size),\n      furnishings: asString(flat.furnishings),\n      targetYield: asNumber(flat.target_yield),\n      exclusivity: asString(flat.exclusivity),\n      dealType: asString(flat.deal_type),\n      unitCount: asNumber(flat.unit_count),\n      targetClose: asString(flat.target_close),\n      yieldThreshold: asNumber(flat.yield_threshold),\n      leadSource,\n      campaign,\n    },\n  },\n}];"
+      },
+      "id": "a63b82f7-b7c5-43a7-b1ab-7edfbe276677",
+      "name": "Route Template And Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$vars.COARRAY_BASE_URL + '/api/automation/v1/rooms'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $vars.COARRAY_AUTOMATION_TOKEN}}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{$json.idempotencyKey}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.roomRequest}}",
+        "options": {}
+      },
+      "id": "7f4e6838-971b-42fc-bc1d-30172d2f5b7c",
+      "name": "Create Portal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        1040,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const routed = $('Route Template And Owner').first().json;\nconst created = $json.data ?? {};\nconst room = created?.room ?? {};\nconst workflowContext = routed.workflowContext ?? {};\nconst template = routed.templateRef || created?.template || null;\n\nreturn [{\n  json: {\n    roomId: room?.id || null,\n    roomSlug: room?.slug || null,\n    portalUrl: room?.portalUrl || null,\n    template,\n    warning: created?.warning || null,\n    room,\n    client: created?.client || null,\n    owner: routed?.roomRequest?.owner || null,\n    workflowContext,\n    canPushEnrichments: Boolean(room?.id),\n  },\n}];"
+      },
+      "id": "857a1dd2-84a3-4876-b5b3-eeef5898b96f",
+      "name": "Normalize Portal Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const context = $json.workflowContext ?? {};\nconst recipient = context.contactEmail || null;\nconst portalUrl = $json.portalUrl || null;\nconst template = $json.template || context.templateRef || 'corporate';\nconst ownerName = context.ownerName || 'Hospitality Team';\nconst ownerEmail = context.ownerEmail || null;\nconst clientName = context.clientName || context.company || 'your team';\nconst contactName = context.contactName || 'there';\n\nlet subject = `Your Hospitality workspace for ${clientName}`;\nlet intro = `Your Hospitality workspace is ready. Use the portal below to review the current request summary and next steps.`;\nif (template === 'owner') {\n  subject = `Your owner workspace for ${clientName}`;\n  intro = `Your owner revenue-fit workspace is ready. Use the portal below to review the property summary and next steps.`;\n}\nif (template === 'investor') {\n  subject = `Your investor workspace for ${clientName}`;\n  intro = `Your investor deal workspace is ready. Use the portal below to review the opportunity summary and next steps.`;\n}\n\nconst text = `Hi ${contactName},\\n\\n${intro}\\n\\nOpen your portal: ${portalUrl || '[portal unavailable]'}\\n\\n${ownerName}`;\nconst html = `<p>Hi ${contactName},</p><p>${intro}</p><p><a href=\"${portalUrl || '#'}\">Open your portal</a></p><p>${ownerName}</p>`;\nconst email = {\n  from: $vars.COARRAY_HOSPITALITY_FROM_EMAIL || '',\n  to: recipient ? [recipient] : [],\n  subject,\n  text,\n  html,\n};\nif (ownerEmail) {\n  email.reply_to = ownerEmail;\n}\n\nreturn [{\n  json: {\n    roomId: $json.roomId || null,\n    roomSlug: $json.roomSlug || null,\n    portalUrl,\n    template,\n    shouldSend: Boolean(recipient && portalUrl && $vars.COARRAY_RESEND_API_KEY && $vars.COARRAY_HOSPITALITY_FROM_EMAIL),\n    email,\n  },\n}];"
+      },
+      "id": "57bf5332-b0f5-4744-a7ba-a1f1b4a6fe12",
+      "name": "Prepare Follow-Up Email Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $json.shouldSend ? [{ json: $json }] : [];"
+      },
+      "id": "6169e868-47a6-4cbc-a640-6181d62bdf91",
+      "name": "Follow-Up Email Ready?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $vars.COARRAY_RESEND_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.email}}",
+        "options": {}
+      },
+      "id": "4a7c328e-865d-485f-a61f-72b412df2e62",
+      "name": "Send Follow-Up Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        2080,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $json.canPushEnrichments ? [{ json: $json }] : [];"
+      },
+      "id": "912eafe3-f5bf-4eef-8603-8cb091efc2f5",
+      "name": "Should Push Portal Enrichments?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const context = $json.workflowContext ?? {};\nconst roomId = $json.roomId;\nconst roomSlug = $json.roomSlug || 'room';\nconst submissionId = context.submissionId || roomSlug;\nconst template = $json.template || context.templateRef || 'corporate';\nconst companyLabel = context.company || context.clientName || 'This lead';\nconst markets = Array.isArray(context.markets) ? context.markets.filter(Boolean) : [];\nconst marketSummary = markets.length > 0 ? markets.join(', ') : 'the requested markets';\nconst website = context.website || null;\nconst contactName = context.contactName || null;\nconst contactEmail = context.contactEmail || null;\nconst timeline = context.timeline || context.targetClose || null;\nconst specialRequirements = context.specialRequirements || null;\n\nfunction buildCorporateUpdates() {\n  const volumeLabel = context.volume != null ? `${context.volume} placements` : 'their projected placement volume';\n  const avgStayLabel = context.avgStayLength || 'the requested stay window';\n  const budgetLabel = context.budgetBand || 'their stated budget';\n\n  return [\n    {\n      workflowKey: 'hospitality_inventory_match',\n      output: {\n        inventorySummary: `${companyLabel} is looking for ${volumeLabel} across ${marketSummary}, with ${avgStayLabel} and ${budgetLabel}.`,\n        recommendedNeighborhoods: markets,\n        recommendedMarkets: markets,\n        portfolio: {\n          matchCount: context.volume != null ? Math.max(3, Math.min(Number(context.volume), 12)) : Math.max(markets.length, 2),\n          firstAvailableDate: timeline,\n          avgStayLength: context.avgStayLength || null,\n          budgetBand: context.budgetBand || null,\n        },\n        requestContext: {\n          markets,\n          specialRequirements,\n        },\n      },\n    },\n    {\n      workflowKey: 'hospitality_company_profile',\n      output: {\n        companySummary: website\n          ? `${companyLabel} submitted through ${website} and is evaluating Hospitality support for ${marketSummary}.`\n          : `${companyLabel} is evaluating Hospitality support for ${marketSummary}.`,\n        website,\n        leadSource: context.leadSource || null,\n        campaign: context.campaign || null,\n        buyerContext: {\n          contactName,\n          contactEmail,\n          avgStayLength: context.avgStayLength || null,\n          budgetBand: context.budgetBand || null,\n        },\n      },\n    },\n    {\n      workflowKey: 'hospitality_stakeholder_brief',\n      output: {\n        stakeholderSummary: contactName\n          ? `${contactName} appears to be the primary point of contact for ${companyLabel}.`\n          : `A primary stakeholder should be confirmed for ${companyLabel}.`,\n        primaryStakeholder: {\n          name: contactName || companyLabel,\n          email: contactEmail,\n        },\n        recommendedFollowUp: specialRequirements\n          ? `Lead with the stated requirement: ${specialRequirements}.`\n          : 'Lead with inventory fit, timing, and next-step scheduling.',\n        decisionSignals: {\n          timeline,\n          volume: context.volume || null,\n          budgetBand: context.budgetBand || null,\n        },\n      },\n    },\n  ];\n}\n\nfunction buildOwnerUpdates() {\n  const propertyAddress = context.propertyAddress || 'the submitted property';\n  const unitSize = context.unitSize || 'the submitted unit';\n  const furnishings = context.furnishings || null;\n  const targetYield = context.targetYield || null;\n  const exclusivity = context.exclusivity || null;\n\n  return [\n    {\n      workflowKey: 'hospitality_inventory_match',\n      output: {\n        inventorySummary: `${companyLabel} is evaluating management for ${propertyAddress} with a ${unitSize}${furnishings ? `, ${String(furnishings).toLowerCase()}` : ''}${targetYield ? `, targeting ${targetYield}` : ''}.`,\n        recommendedNeighborhoods: propertyAddress ? [propertyAddress] : [],\n        portfolio: {\n          matchCount: 3,\n          propertyAddress,\n          unitSize,\n          furnishings,\n          targetYield,\n          exclusivity,\n        },\n        requestContext: {\n          propertyAddress,\n          exclusivity,\n        },\n      },\n    },\n    {\n      workflowKey: 'hospitality_company_profile',\n      output: {\n        companySummary: website\n          ? `${companyLabel} submitted through ${website} and is evaluating Hospitality for ${propertyAddress}.`\n          : `${companyLabel} is evaluating Hospitality for ${propertyAddress}.`,\n        website,\n        leadSource: context.leadSource || null,\n        campaign: context.campaign || null,\n        buyerContext: {\n          contactName,\n          contactEmail,\n          targetYield,\n          exclusivity,\n        },\n      },\n    },\n    {\n      workflowKey: 'hospitality_stakeholder_brief',\n      output: {\n        stakeholderSummary: contactName\n          ? `${contactName} appears to be the owner-side decision maker for ${propertyAddress}.`\n          : `Confirm the primary owner-side decision maker for ${propertyAddress}.`,\n        primaryStakeholder: {\n          name: contactName || companyLabel,\n          email: contactEmail,\n        },\n        recommendedFollowUp: exclusivity\n          ? `Follow up around ${String(exclusivity).toLowerCase()} and target management terms.`\n          : 'Follow up on yield expectations, onboarding timing, and management structure.',\n        decisionSignals: {\n          targetYield,\n          exclusivity,\n          unitSize,\n        },\n      },\n    },\n  ];\n}\n\nfunction buildInvestorUpdates() {\n  const dealType = context.dealType || 'opportunity';\n  const unitCount = context.unitCount || null;\n  const yieldThreshold = context.yieldThreshold || null;\n\n  return [\n    {\n      workflowKey: 'hospitality_inventory_match',\n      output: {\n        inventorySummary: `${companyLabel} is assessing a ${dealType}${unitCount ? ` covering ${unitCount} units` : ''}${markets.length > 0 ? ` in ${marketSummary}` : ''}${timeline ? ` with a target close of ${timeline}` : ''}.`,\n        recommendedNeighborhoods: markets,\n        recommendedMarkets: markets,\n        portfolio: {\n          matchCount: unitCount != null ? Math.max(3, Math.min(Number(unitCount), 25)) : Math.max(markets.length, 2),\n          targetClose: timeline,\n          unitCount,\n          yieldThreshold,\n          dealType,\n        },\n        requestContext: {\n          markets,\n          dealType,\n        },\n      },\n    },\n    {\n      workflowKey: 'hospitality_company_profile',\n      output: {\n        companySummary: website\n          ? `${companyLabel} submitted through ${website} and is evaluating Hospitality for a ${dealType}.`\n          : `${companyLabel} is evaluating Hospitality for a ${dealType}.`,\n        website,\n        leadSource: context.leadSource || null,\n        campaign: context.campaign || null,\n        buyerContext: {\n          contactName,\n          contactEmail,\n          targetClose: timeline,\n          yieldThreshold,\n        },\n      },\n    },\n    {\n      workflowKey: 'hospitality_stakeholder_brief',\n      output: {\n        stakeholderSummary: contactName\n          ? `${contactName} appears to be the investor-side contact for ${companyLabel}.`\n          : `Confirm the primary investor-side contact for ${companyLabel}.`,\n        primaryStakeholder: {\n          name: contactName || companyLabel,\n          email: contactEmail,\n        },\n        recommendedFollowUp: yieldThreshold\n          ? `Lead with underwriting assumptions and the ${yieldThreshold} yield threshold.`\n          : 'Lead with underwriting assumptions, diligence timing, and term-sheet fit.',\n        decisionSignals: {\n          targetClose: timeline,\n          unitCount,\n          yieldThreshold,\n          dealType,\n        },\n      },\n    },\n  ];\n}\n\nconst updates = template === 'owner'\n  ? buildOwnerUpdates()\n  : template === 'investor'\n    ? buildInvestorUpdates()\n    : buildCorporateUpdates();\n\nreturn updates.map((update) => ({\n  json: {\n    roomId,\n    workflowKey: update.workflowKey,\n    idempotencyKey: `tally-enrichment:${roomId}:${update.workflowKey}:${submissionId}`,\n    payload: {\n      workflowKey: update.workflowKey,\n      status: 'completed',\n      executionId: `n8n:${roomId}:${update.workflowKey}`,\n      output: update.output,\n    },\n  },\n}));"
+      },
+      "id": "da7c39f4-9dd9-4df8-b868-24e078a45743",
+      "name": "Build Portal Enrichment Updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$vars.COARRAY_BASE_URL + '/api/automation/v1/rooms/' + $json.roomId + '/intake-enrichments'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $vars.COARRAY_AUTOMATION_TOKEN}}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{$json.idempotencyKey}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{$json.payload}}",
+        "options": {}
+      },
+      "id": "87f4c7b8-5fb7-4f43-bc7d-3ebcf7cc15c4",
+      "name": "Push Intake Enrichment To Portal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        2080,
+        500
+      ]
+    }
+  ],
+  "connections": {
+    "Tally Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Tally Submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Tally Submission": {
+      "main": [
+        [
+          {
+            "node": "Route Template And Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Template And Owner": {
+      "main": [
+        [
+          {
+            "node": "Create Portal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Portal": {
+      "main": [
+        [
+          {
+            "node": "Normalize Portal Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Portal Result": {
+      "main": [
+        [
+          {
+            "node": "Prepare Follow-Up Email Payload",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Should Push Portal Enrichments?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Follow-Up Email Payload": {
+      "main": [
+        [
+          {
+            "node": "Follow-Up Email Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow-Up Email Ready?": {
+      "main": [
+        [
+          {
+            "node": "Send Follow-Up Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Push Portal Enrichments?": {
+      "main": [
+        [
+          {
+            "node": "Build Portal Enrichment Updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Portal Enrichment Updates": {
+      "main": [
+        [
+          {
+            "node": "Push Intake Enrichment To Portal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

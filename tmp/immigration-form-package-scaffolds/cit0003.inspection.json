@@ -1,0 +1,2360 @@
+{
+  "assetChecksum": "5152cf8e948f23fd1ee8c1b6fefce4ae9eac91758191c4ceb76c4d6dfe42df09",
+  "formTechnology": "xfa",
+  "acroFieldNames": [],
+  "hasBarcodeSignal": true,
+  "templatePacketFound": true,
+  "datasetsPacketFound": true,
+  "xfaPaths": [
+    {
+      "xfaPathTemplate": "CIT_0003.SaveButton1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.ValidateButton1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.PrintButton1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.num",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.totPage",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.FormNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.officeUseOnly.UCI",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.officeUseOnly.certificateNumber",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.officeUseOnly.ApplicationValidatedFlag",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.TextField",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.CRCNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.One.language",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Two.accommodation",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Two.accommodationType",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Two.otherAccommodation",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Three.nameChange",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Three.name",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Three.Adopted",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Four.UCI",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Four.TextField1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Four.TextField2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameChangeD.nameChange",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameChangeD.websitelink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameChangeD.familyName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameChangeD.givenName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameeTable.nameHistory.Row3[*].Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameeTable.nameHistory.Row3[*].Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameeTable.nameHistory.Row3[*].Cell3",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameeTable.nameHistory.Row3[*].addRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameeTable.nameHistory.Row3[*].removeRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.FourC.NameeTable.nameHistory.HiddenRow.hidden",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode3",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.Text1.websitelink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.DOBYear",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.DOBMonth",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.DOBDay",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.hiddenAge",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.HiddenDOB",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.birthCountry",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.countryStatus",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.countryStatus.no",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.countryStatus.yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row1.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row1.status",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row1.Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row1.Cell3",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row1.Cell4",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row2[*].Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row2[*].status",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row2[*].Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row2[*].Cell3",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row2[*].Cell4",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row2[*].addRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.otherCountryStatus.Row2[*].removeRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.gender",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.height.heightCM",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.height.heightFT",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.height.heightIN",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.eyeColour",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.maritalStatus",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.note.websitelink[0]",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Five.note.websitelink[1]",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode4",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.helpQ7.closeHelp",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.helpQ7.List.s1.websitelink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.helpQ7.List.s4.websitelink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.aptG",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.NumberG",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.StreetG",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.cityG",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.CountryG",
+      "xfaDatasetPath": "global",
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.provinceG",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.postalCodeG",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.DistrictG",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.sameAs",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.PoBox",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.apt",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.Number",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.homeAddress",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.city",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.province",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.postalCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.mailingAddress.District",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.CanadaUS",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.Type",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.NumberCountry",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.IntlNumber.IntlNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.Canada.AreaCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.Canada.FirstThree",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.Canada.LastFive",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.NumberExt",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Telephone.ActualNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.CanadaUS",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.Type",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.NumberCountry",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.IntlNumber.IntlNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.Canada.AreaCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.Canada.FirstThree",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.Canada.LastFive",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.NumberExt",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Phone.Alternative.ActualNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Email.email",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Six.q7.Email.confirmEmail",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode5",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.parentType",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.LastName.TextField1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.TextField2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.TextField3",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.DOB.DOBYear",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.DOB.DOBMonth",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.DOB.DOBDay",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Adopted",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.parentApply",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.TextField5",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Date2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.ParentOneLeaveCanada",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.ParentOneLeaveCanada.no",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.ParentOneLeaveCanada.yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row1.Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row1.Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row1.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row2[*].Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row2[*].Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row2[*].Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row2[*].addRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Table1.Row2[*].removeRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Army",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent1.Emplyment",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.P2.CheckBox1",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.P2.parentType",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.P2.surnam.TextField1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.P2.TextField2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.P2.TextField3",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.CountryOfBirth.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.CountryOfBirth.DOB.DOBYear",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.CountryOfBirth.DOB.DOBMonth",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.CountryOfBirth.DOB.DOBDay",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Adopted",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.parentApply",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.CDnCertNum.TextField5",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.CDnCertNum.Date2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.ParentInfo.ParentTwoLeaveCanada",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.ParentInfo.ParentTwoLeaveCanada.no",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.ParentInfo.ParentTwoLeaveCanada.yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row1.Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row1.Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row1.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row2[*].Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row2[*].Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row2[*].Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row2[*].addRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Table1.Row2[*].removeRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Army",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Seven.Parent2.Emplyment",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.ImmigrationDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.LeaveCanada",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.LeaveCanada.no",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.LeaveCanada.yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row1.Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row1.Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row1.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row1.Cell4",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row1.days_readOnly",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row2[*].Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row2[*].Cell2",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row2[*].Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row2[*].Cell4",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row2[*].days_readOnly",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row2[*].addRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.Row2[*].removeRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.Table2.FooterRow.Cell5",
+      "xfaDatasetPath": null,
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.tableB",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.passports",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.passports.no",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.passports.yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row1.Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row1.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row1.Cell3",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row1.Cell4",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row1.Cell5",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row2[*].Cell1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row2[*].Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row2[*].Cell3",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row2[*].Cell4",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row2[*].Cell5",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row2[*].addRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.Row2[*].removeRow",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TableA.footer.TextField2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.tableB",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.Min",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.Max",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TextField3",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.gapsF",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eight.EightC.TextField4",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode6",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode7",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode8",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Barcode9",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.helpQ16.closeHelp",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.websitelink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.probation.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.parole.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.imprisonment.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.serviingOutsideCanada.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.citizenshipAct.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.outsideCanada.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.removalOrder.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.investigation.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.prohibited.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.takenAway.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.convicted.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.convictedOutsideCanada.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.convictedTerrorism.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.convictedOutsideTerrorism.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.checks.armedForce.proofLanguage",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.noneApply",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Nine.additionInformation",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Ten.sfCertificateType.certificateType",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Ten.openHelp10",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Ten.help10.closeHelp",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Eleven.Attend",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve_1.helpQ18.closeHelp",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve_1.Conletter",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve_1.electorRegister",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve_1.electorSub.infoSourceLink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.representative",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.repInformation.payingRepresentative",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.repInformation.familyName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.repInformation.givenName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.repInformation.companyName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.Representativelink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.payingRepresentative",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.page1.Twelve.repForm.formLink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.PaentSignature.signature",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.PaentSignature.TextField1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.PaentSignature.Date1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.MinorSignature.signature",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.MinorSignature.TextField1",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.MinorSignature.Date1",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.NextSteps.List.Li[1].infoSourceLink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.PrivacyAct.infoSourceLink",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.SaveButton2",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.ValidateButton2",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.PrintButton2",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.TextField6",
+      "xfaDatasetPath": "global",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Signatures.Barcode10",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode2",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode3",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode4",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode5",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode6",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode7",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode8",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode9",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "CIT_0003.Barcodes.PaperFormsBarcode10",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    }
+  ],
+  "warnings": []
+}

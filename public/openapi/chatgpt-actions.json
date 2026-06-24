@@ -1,0 +1,566 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CoArray Engagement Actions API",
+    "version": "1.0.0",
+    "description": "ChatGPT Actions schema for the authenticated create workspace. All operations are scoped to the signed-in user's engagements."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/engagements": {
+      "get": {
+        "operationId": "listEngagements",
+        "summary": "List engagements",
+        "description": "Returns engagements visible to the authenticated user.",
+        "responses": {
+          "200": {
+            "description": "Engagement list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "engagements": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EngagementSummary"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}": {
+      "get": {
+        "operationId": "getEngagement",
+        "summary": "Get engagement",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Engagement details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "engagement": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/rooms": {
+      "get": {
+        "operationId": "listRooms",
+        "summary": "List rooms",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Room list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "rooms": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/ingestion": {
+      "get": {
+        "operationId": "listQueueItems",
+        "summary": "List ingestion queue items",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["pending", "approved", "rejected", "auto_ingested"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Queue list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createQueueItem",
+        "summary": "Add item to ingestion queue",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestionCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Queue item created"
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/ingestion/{itemId}": {
+      "patch": {
+        "operationId": "updateQueueItem",
+        "summary": "Approve, reject, or retarget queue item",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestionUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Queue item updated"
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/integrations": {
+      "get": {
+        "operationId": "listIntegrations",
+        "summary": "List integrations for an engagement",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Integration list"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createIntegration",
+        "summary": "Create integration for engagement",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegrationCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Integration created"
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/integrations/{integrationId}": {
+      "patch": {
+        "operationId": "updateIntegration",
+        "summary": "Update integration settings",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntegrationUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Integration updated"
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/integrations/{integrationId}/sync": {
+      "post": {
+        "operationId": "syncIntegration",
+        "summary": "Run integration sync",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sync started"
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/renders": {
+      "get": {
+        "operationId": "listRenders",
+        "summary": "List renders",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Render list"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createRender",
+        "summary": "Create render",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Render created"
+          }
+        }
+      }
+    },
+    "/api/engagements/{id}/renders/{renderId}": {
+      "patch": {
+        "operationId": "updateRender",
+        "summary": "Update or share render",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "renderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Render updated"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EngagementSummary": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "clientName": { "type": "string" },
+          "phase": { "type": "string" }
+        }
+      },
+      "IntegrationCreateRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["gmail", "outlook", "slack", "discord", "meeting"]
+          },
+          "isEnabled": { "type": "boolean" },
+          "autoIngest": { "type": "boolean" },
+          "clientDomains": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": ["type"]
+      },
+      "IntegrationUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "isEnabled": { "type": "boolean" },
+          "autoIngest": { "type": "boolean" },
+          "clientDomains": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "settings": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "IngestionCreateRequest": {
+        "type": "object",
+        "properties": {
+          "integrationId": { "type": "string" },
+          "sourceType": {
+            "type": "string",
+            "enum": ["email", "meeting", "slack", "discord"]
+          },
+          "sourceId": { "type": "string" },
+          "sourceData": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "suggestedRoom": { "type": "string" },
+          "suggestedBlock": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "summary": { "type": "string" }
+        },
+        "required": ["sourceType", "sourceId"]
+      },
+      "IngestionUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["approved", "rejected"]
+          },
+          "suggestedRoom": { "type": "string" },
+          "suggestedBlock": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "RenderCreateRequest": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "intent": {
+            "type": "string",
+            "enum": ["client_portal", "pitch_deck", "board_summary", "handover_doc", "demo_render"]
+          },
+          "roomSelections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "roomId": { "type": "string" },
+                "roomKey": { "type": "string" },
+                "included": { "type": "boolean" }
+              },
+              "required": ["roomId", "roomKey", "included"]
+            }
+          },
+          "renderConfig": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": ["name", "intent"]
+      },
+      "RenderUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "intent": { "type": "string" },
+          "roomSelections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "renderConfig": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "share": { "type": "boolean" },
+          "audienceType": {
+            "type": "string",
+            "enum": ["client", "external"]
+          }
+        }
+      }
+    }
+  }
+}

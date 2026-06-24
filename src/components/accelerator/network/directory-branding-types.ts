@@ -1,0 +1,30 @@
+import type { AcceleratorNetworkDirectoryProfile } from "@/lib/accelerator/network-directory/types";
+import type { AcceleratorAiHighlightTokens } from "@/lib/accelerator/ai-highlight";
+import type { PathwaiStyle } from "@/lib/design-system/pathwai/style";
+
+export type NetworkDirectoryBranding = {
+  aiHighlight: AcceleratorAiHighlightTokens;
+  aiSearchPlaceholder: string;
+  body: string;
+  contextBody: (profile: AcceleratorNetworkDirectoryProfile) => string;
+  contextEyebrow: string;
+  contextTitle: (profile: AcceleratorNetworkDirectoryProfile) => string;
+  defaultHeadline: string;
+  directoryIntro: string;
+  emptyStateBody: string;
+  emptyStateTitle: string;
+  eyebrow: string;
+  hostnameLabel: string;
+  isBfnUoft: boolean;
+  logoAlt: string | null;
+  logoSrc: string | null;
+  ribbonDetail: string | null;
+  ribbonLabel: string | null;
+  searchDetail: string;
+  searchPlaceholder: string;
+  searchSuggestions: readonly string[];
+  startupLabel: string;
+  theme: PathwaiStyle;
+  terminologyProfileKey: string;
+  title: string;
+};

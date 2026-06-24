@@ -1,0 +1,60 @@
+import type { AcceleratorTemplateSection } from "@/components/accelerator/sections/types";
+
+export const STARTUP_PORTFOLIO_SECTION_TEMPLATES: AcceleratorTemplateSection[] = [
+  {
+    id: "startup-hero",
+    kind: "hero",
+    eyebrow: "Founder network profile",
+    title: "Founder overview",
+    layout: "feature",
+    fieldKeys: ["startup_name", "one_liner", "cohort", "industries", "support_areas", "expertise_offered"],
+  },
+  {
+    id: "program-snapshot",
+    kind: "metrics_grid",
+    title: "Program snapshot",
+    eyebrow: "At a glance",
+    layout: "grid",
+    fieldKeys: ["cohort", "industries", "incorporated", "external_funding", "learning_preference", "working_style"],
+  },
+  {
+    id: "venture-story",
+    kind: "content_band",
+    title: "What we are building",
+    eyebrow: "Venture story",
+    layout: "two-column",
+    fieldKeys: ["one_liner", "overview", "vision", "business_model", "market", "challenges"],
+  },
+  {
+    id: "program-priorities",
+    kind: "insight_stack",
+    title: "Program priorities",
+    eyebrow: "Goals and milestones",
+    layout: "stack",
+    fieldKeys: ["goals", "milestones", "biggest_hurdle", "success_definition", "expectations"],
+  },
+  {
+    id: "network-fit",
+    kind: "tag_groups",
+    title: "How to plug into this founder",
+    eyebrow: "Support and collaboration",
+    layout: "grid",
+    fieldKeys: ["support_areas", "expertise_offered", "peer_topics", "qualities_sought", "current_tools"],
+  },
+  {
+    id: "founder-and-advisors",
+    kind: "team_grid",
+    title: "Founder and advisor context",
+    eyebrow: "People",
+    layout: "grid",
+    fieldKeys: ["founders", "team", "advisors"],
+  },
+  {
+    id: "resources",
+    kind: "resource_shelf",
+    title: "Links and resources",
+    eyebrow: "Keep the conversation moving",
+    layout: "stack",
+    fieldKeys: ["deck", "documents", "resources", "website", "socials", "demo_url"],
+  },
+];

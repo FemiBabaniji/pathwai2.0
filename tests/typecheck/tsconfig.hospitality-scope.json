@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "tsBuildInfoFile": "../../.next/cache/hospitality-scope-typecheck.tsbuildinfo"
+  },
+  "include": [
+    "../../src/lib/hospitality/scope/**/*.ts",
+    "../../src/lib/workspace/**/*.ts",
+    "./hospitality-scope-categories.typecheck.ts"
+  ],
+  "exclude": []
+}

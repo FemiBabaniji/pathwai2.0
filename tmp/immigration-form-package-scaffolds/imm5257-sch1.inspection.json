@@ -1,0 +1,1075 @@
+{
+  "assetChecksum": "12486ea3d55d7cfa7ab88a915389c506dd76204b453d04c26cec0bf9ded75f93",
+  "formTechnology": "xfa_and_acroform",
+  "acroFieldNames": [
+    "Schedule1[0]"
+  ],
+  "hasBarcodeSignal": false,
+  "templatePacketFound": true,
+  "datasetsPacketFound": true,
+  "xfaPaths": [
+    {
+      "xfaPathTemplate": "Schedule1.CurrentPage",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.PageCount",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.TextField",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.passive",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.active",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.lineColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.dimGrey",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.divider",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.selection",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.headerColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.headerTextLine1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.headerTextLine2",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.passiveColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.activeColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.lineColorColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.lineShadowColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.dividerColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.selectionColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.config.headerFontColor",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.ValidateButton[0]",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.ValidateButton[1]",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.Age",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.AdultFlag",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.FormVersion",
+      "xfaDatasetPath": "$.FormVersion",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.formName",
+      "xfaDatasetPath": "$.FormName",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.readerInfo",
+      "xfaDatasetPath": "$.ReaderInfo",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.applicationvalidationDate.year",
+      "xfaDatasetPath": "$.ApplicationValidationDate.Year",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.applicationvalidationDate.month",
+      "xfaDatasetPath": "$.ApplicationValidationDate.Month",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsHeader.applicationvalidationDate.day",
+      "xfaDatasetPath": "$.ApplicationValidationDate.Day",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subIndicate.q1",
+      "xfaDatasetPath": "$.PrincipalApplicant",
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subIndicate.q1.applicant",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subIndicate.q1.spouse",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subIndicate.ApplicationValidatedFlag",
+      "xfaDatasetPath": "$.FormValidated",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subNo1.Table1.Row1.familyName",
+      "xfaDatasetPath": "$.FamilyName",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subNo1.Table1.Row1.givenName",
+      "xfaDatasetPath": "$.GivenName",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subNo2.dateBox.DBYear",
+      "xfaDatasetPath": "$.ApplicantBirthDate.Year",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subNo2.dateBox.DBMonth",
+      "xfaDatasetPath": "$.ApplicantBirthDate.Month",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subNo2.dateBox.DBDay",
+      "xfaDatasetPath": "$.ApplicantBirthDate.Day",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.subNo2.UCI",
+      "xfaDatasetPath": "$.UCI",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.MilitaryServiceheader.NoYesGroup",
+      "xfaDatasetPath": "$.MilitaryServiceInfo.ServedInMilitary",
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.MilitaryServiceheader.NoYesGroup.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.MilitaryServiceheader.NoYesGroup.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.MilitaryServiceheader.militarymarker",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].from.Year",
+      "xfaDatasetPath": "$.From.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].from.Month",
+      "xfaDatasetPath": "$.From.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].to.Year",
+      "xfaDatasetPath": "$.To.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].to.Month",
+      "xfaDatasetPath": "$.To.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].stationed",
+      "xfaDatasetPath": "$.Location",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].prov",
+      "xfaDatasetPath": "$.Province",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].country",
+      "xfaDatasetPath": "$.CountryCode",
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Row1[*].Subform3.remove",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.Table1.Footer.Subform1.add",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illtreatment.NoYesGroup",
+      "xfaDatasetPath": "$.WarHumanityCrimesInfo.HaveWitnessedParticipated",
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illtreatment.NoYesGroup.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illtreatment.NoYesGroup.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illtreatment.illtreatmentmarker",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.from.Year",
+      "xfaDatasetPath": "$.From.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.from.Month",
+      "xfaDatasetPath": "$.From.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.to.Year",
+      "xfaDatasetPath": "$.To.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.to.Month",
+      "xfaDatasetPath": "$.To.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.location",
+      "xfaDatasetPath": "$.Location",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.prov",
+      "xfaDatasetPath": "$.Province",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.country",
+      "xfaDatasetPath": "$.CountryCode",
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].BodyTable.Row1.Subform3.remove",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.illTreatTable.bodypart[*].addDetails",
+      "xfaDatasetPath": "$.Details",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.IllTreatSection.footer.add",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.MilitaryServiceheader.NoYesGroup",
+      "xfaDatasetPath": "$.MembershipAssociationInfo.BeenMemberAssociated",
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.MilitaryServiceheader.NoYesGroup.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.MilitaryServiceheader.NoYesGroup.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.MilitaryServiceheader.affiliationmarker",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].from.Year",
+      "xfaDatasetPath": "$.From.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].from.Month",
+      "xfaDatasetPath": "$.From.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].to.Year",
+      "xfaDatasetPath": "$.To.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].to.Month",
+      "xfaDatasetPath": "$.To.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].organization",
+      "xfaDatasetPath": "$.NameOfOrganization",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].activities",
+      "xfaDatasetPath": "$.ActivitiesPositionHeld",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].prov",
+      "xfaDatasetPath": "$.Province",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].country",
+      "xfaDatasetPath": "$.CountryCode",
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Row1[*].Subform3.remove",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.organizationSection.Table1.Footer.Subform1.add",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.MilitaryServiceheader.NoYesGroup",
+      "xfaDatasetPath": "$.GovernmentPositionsInfo.HeldGovernmentPositions",
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.MilitaryServiceheader.NoYesGroup.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.MilitaryServiceheader.NoYesGroup.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.MilitaryServiceheader.governmentPositionsmarker",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].from.Year",
+      "xfaDatasetPath": "$.From.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].from.Month",
+      "xfaDatasetPath": "$.From.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].to.Year",
+      "xfaDatasetPath": "$.To.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].to.Month",
+      "xfaDatasetPath": "$.To.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].country",
+      "xfaDatasetPath": "$.CountryCode",
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].jurisdiction",
+      "xfaDatasetPath": "$.LevelOfJurisdiction",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].department",
+      "xfaDatasetPath": "$.DepartmentBranch",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].activities",
+      "xfaDatasetPath": "$.ActivitiesPositionHeld",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Row1[*].Subform3.remove",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.positionsSection.Table1.Footer.Subform1.add",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.MilitaryServiceheader.NoYesGroup",
+      "xfaDatasetPath": "$.PreviousTravelInfo.TraveledOtherCountry",
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.MilitaryServiceheader.NoYesGroup.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.MilitaryServiceheader.NoYesGroup.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.MilitaryServiceheader.previousTravelMarker",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].from.Year",
+      "xfaDatasetPath": "$.From.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].from.Month",
+      "xfaDatasetPath": "$.From.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].to.Year",
+      "xfaDatasetPath": "$.To.Year",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].to.Month",
+      "xfaDatasetPath": "$.To.Month",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].country",
+      "xfaDatasetPath": "$.CountryCode",
+      "fieldType": "select",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].location",
+      "xfaDatasetPath": "$.Location",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].purpose",
+      "xfaDatasetPath": "$.PurposeOfTravel",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Row1[*].Subform3.remove",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "repeat_group",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.previousTravelSection.Table1.Footer.Subform1.add",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.page1.ButtonsFooter.ValidateButton",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField2",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField3",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField4",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField5",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField6",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField7",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField8",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField9",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "Schedule1.SignatureField10",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    }
+  ],
+  "warnings": []
+}

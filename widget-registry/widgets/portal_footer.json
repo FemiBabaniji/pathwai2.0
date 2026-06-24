@@ -1,0 +1,26 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "portal_footer",
+  "name": "Portal footer",
+  "version": "1.0.0",
+  "family": "structural",
+  "purpose": "Bottom metadata strip showing the private workspace label and last-updated state.",
+  "customer_types": ["owner", "corporate", "investor"],
+  "valid_stages": ["intake", "discovery", "kickoff", "proposal", "close", "shortlist", "negotiation", "signed", "active_stay", "closeout"],
+  "required_pack_fields": ["client.name", "meta.updated_at"],
+  "optional_pack_fields": ["domain.property.address_line_1", "domain.account.company", "domain.investor.firm"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "show_url_expiry": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether to add the signed-link expiry hint on the right edge."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Thin footer strip with a muted cream background. Left side shows 'Private workspace' context; right side shows a short last-updated label. No large controls or actions live here."
+}

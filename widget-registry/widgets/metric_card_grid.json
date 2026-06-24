@@ -1,0 +1,27 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "metric_card_grid",
+  "name": "Metric card grid",
+  "version": "1.0.0",
+  "family": "analytical",
+  "purpose": "Compact grid of top-line metrics used for proposal highlights or active-stay operations status.",
+  "customer_types": ["owner", "corporate", "investor"],
+  "valid_stages": ["discovery", "kickoff", "proposal", "close", "signed", "active_stay", "closeout"],
+  "required_pack_fields": [],
+  "optional_pack_fields": ["domain.active_stay.metrics", "domain.summary.metrics", "domain.portfolio.metrics"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "columns": {
+      "type": "enum",
+      "enum_values": ["3", "4"],
+      "default": "4",
+      "description": "Preferred grid column count."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Grid of muted surface cards. Each card has a small uppercase label, a prominent serif value, and a muted supporting detail line. Used heavily in the active-stay view for checked-in, billing, open issues, and satisfaction."
+}

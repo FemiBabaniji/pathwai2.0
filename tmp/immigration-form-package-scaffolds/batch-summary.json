@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-05-08T23:05:32.837Z",
+  "totalEntries": 1,
+  "scaffoldedCount": 0,
+  "failedCount": 1,
+  "skippedCount": 0,
+  "results": [
+    {
+      "bankFormCode": "IMM 5406",
+      "mode": "scaffold_pdf",
+      "status": "failed",
+      "liveIrccFormCode": "IMM 5406",
+      "liveIrccTitle": "Additional Family Information Form – Permanent Residence",
+      "pageUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5406.html",
+      "pdfUrl": null,
+      "assetPath": null,
+      "scaffoldPath": null,
+      "inspectionPath": null,
+      "message": "fetch failed"
+    }
+  ]
+}

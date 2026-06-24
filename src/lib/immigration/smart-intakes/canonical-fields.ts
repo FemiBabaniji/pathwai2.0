@@ -1,0 +1,478 @@
+import type { SmartIntakeCanonicalFieldDefinition } from "./types";
+
+export const SMART_INTAKE_FIELD_CATALOG_VERSION = "2026-05-07.v1";
+
+const FIELD_DEFINITIONS: readonly SmartIntakeCanonicalFieldDefinition[] = [
+  {
+    path: "client.full_name",
+    label: "What is your full legal name as it appears on your passport?",
+    type: "text",
+    helpText: "Used across IRCC forms. Match the passport exactly.",
+    required: true,
+    sortOrder: 10,
+    formatterHint: "splitFullName",
+  },
+  {
+    path: "client.dob",
+    label: "What is your date of birth?",
+    type: "date",
+    helpText: "Use the same date format that appears on your passport or ID.",
+    required: true,
+    sortOrder: 20,
+    formatterHint: "formatIsoDate",
+  },
+  {
+    path: "client.uci",
+    label: "What is your IRCC UCI, if you have one?",
+    type: "text",
+    helpText: "Leave blank if this is your first application.",
+    sortOrder: 30,
+  },
+  {
+    path: "client.passport_number",
+    label: "What is your current passport number?",
+    type: "text",
+    required: true,
+    sortOrder: 40,
+  },
+  {
+    path: "client.passport_expiry",
+    label: "What is your passport expiry date?",
+    type: "date",
+    sortOrder: 50,
+    formatterHint: "formatIsoDate",
+  },
+  {
+    path: "client.country_of_birth",
+    label: "What is your country of birth?",
+    type: "text",
+    sortOrder: 60,
+  },
+  {
+    path: "client.country_of_citizenship",
+    label: "What is your country of citizenship?",
+    type: "text",
+    sortOrder: 70,
+  },
+  {
+    path: "client.address",
+    label: "What is your current home address?",
+    type: "textarea",
+    sortOrder: 80,
+    formatterHint: "formatAddressForIRCC",
+  },
+  {
+    path: "client.email",
+    label: "What email address should we use for this application?",
+    type: "text",
+    sortOrder: 90,
+  },
+  {
+    path: "client.phone",
+    label: "What phone number should we use for this application?",
+    type: "text",
+    sortOrder: 100,
+  },
+  {
+    path: "client.marital_status",
+    label: "What is your marital status?",
+    type: "single_select",
+    sortOrder: 110,
+    options: [
+      { id: "single", label: "Single" },
+      { id: "married", label: "Married" },
+      { id: "common_law", label: "Common-law" },
+      { id: "separated", label: "Separated" },
+      { id: "divorced", label: "Divorced" },
+      { id: "widowed", label: "Widowed" },
+    ],
+  },
+  {
+    path: "client.children_count",
+    label: "How many dependent children do you have?",
+    type: "text",
+    sortOrder: 120,
+  },
+  {
+    path: "client.intended_occupation",
+    label: "What occupation do you intend to work in?",
+    type: "text",
+    sortOrder: 130,
+  },
+  {
+    path: "client.intended_destination",
+    label: "Where in Canada do you intend to live?",
+    type: "text",
+    sortOrder: 140,
+  },
+  {
+    path: "client.address_history_10y",
+    label: "List every address you have lived at in the past 10 years.",
+    type: "textarea",
+    helpText: "Include full addresses with no gaps between date ranges.",
+    sortOrder: 150,
+  },
+  {
+    path: "client.employment_history_10y",
+    label: "List every job, study period, or unemployment period from the past 10 years.",
+    type: "textarea",
+    sortOrder: 160,
+  },
+  {
+    path: "client.education_history",
+    label: "Describe your education history and highest credential.",
+    type: "textarea",
+    sortOrder: 170,
+  },
+  {
+    path: "client.org_memberships",
+    label: "List any professional, social, political, religious, or cultural organizations you have belonged to.",
+    type: "textarea",
+    sortOrder: 180,
+  },
+  {
+    path: "client.gov_positions",
+    label: "Have you held any government, military, police, or intelligence roles?",
+    type: "textarea",
+    sortOrder: 190,
+  },
+  {
+    path: "client.military_service",
+    label: "Describe any military or paramilitary service.",
+    type: "textarea",
+    sortOrder: 200,
+  },
+  {
+    path: "client.criminal_history",
+    label: "Have you ever been charged with or convicted of an offence?",
+    type: "textarea",
+    sortOrder: 210,
+  },
+  {
+    path: "client.refusals_history",
+    label: "Have you ever been refused a visa, permit, or entry to any country?",
+    type: "textarea",
+    sortOrder: 220,
+  },
+  {
+    path: "client.travel_history_10y",
+    label: "List all international travel in the past 10 years.",
+    type: "textarea",
+    sortOrder: 230,
+  },
+  {
+    path: "client.father_name",
+    label: "What is your father's full legal name?",
+    type: "text",
+    sortOrder: 240,
+  },
+  {
+    path: "client.father_dob",
+    label: "What is your father's date of birth?",
+    type: "date",
+    sortOrder: 250,
+  },
+  {
+    path: "client.mother_name",
+    label: "What is your mother's full legal name?",
+    type: "text",
+    sortOrder: 260,
+  },
+  {
+    path: "client.mother_dob",
+    label: "What is your mother's date of birth?",
+    type: "date",
+    sortOrder: 270,
+  },
+  {
+    path: "client.noc_code",
+    label: "What NOC code are you claiming for your work experience?",
+    type: "text",
+    sortOrder: 280,
+  },
+  {
+    path: "client.years_skilled_work",
+    label: "How many years of skilled work experience are you claiming in this NOC?",
+    type: "text",
+    sortOrder: 290,
+  },
+  {
+    path: "client.language_test",
+    label: "Which language test did you take and what were your scores?",
+    type: "textarea",
+    sortOrder: 300,
+  },
+  {
+    path: "client.language_score_listening",
+    label: "What was your listening score?",
+    type: "text",
+    sortOrder: 310,
+  },
+  {
+    path: "client.language_score_speaking",
+    label: "What was your speaking score?",
+    type: "text",
+    sortOrder: 320,
+  },
+  {
+    path: "client.language_score_reading",
+    label: "What was your reading score?",
+    type: "text",
+    sortOrder: 330,
+  },
+  {
+    path: "client.language_score_writing",
+    label: "What was your writing score?",
+    type: "text",
+    sortOrder: 340,
+  },
+  {
+    path: "client.eca_provider",
+    label: "Which ECA provider issued your educational assessment?",
+    type: "text",
+    sortOrder: 350,
+  },
+  {
+    path: "client.eca_credential",
+    label: "What credential was assessed in your ECA?",
+    type: "text",
+    sortOrder: 360,
+  },
+  {
+    path: "spouse.full_name",
+    label: "What is your spouse's full legal name?",
+    type: "text",
+    sortOrder: 370,
+    formatterHint: "splitFullName",
+  },
+  {
+    path: "spouse.dob",
+    label: "What is your spouse's date of birth?",
+    type: "date",
+    sortOrder: 380,
+  },
+  {
+    path: "spouse.country_of_birth",
+    label: "What is your spouse's country of birth?",
+    type: "text",
+    sortOrder: 390,
+  },
+  {
+    path: "spouse.country_of_citizenship",
+    label: "What is your spouse's country of citizenship?",
+    type: "text",
+    sortOrder: 400,
+  },
+  {
+    path: "spouse.passport_number",
+    label: "What is your spouse's passport number?",
+    type: "text",
+    sortOrder: 410,
+  },
+  {
+    path: "spouse.address",
+    label: "What is your spouse's current address?",
+    type: "textarea",
+    sortOrder: 420,
+  },
+  {
+    path: "spouse.occupation",
+    label: "What is your spouse's occupation?",
+    type: "text",
+    sortOrder: 430,
+  },
+  {
+    path: "spouse.education",
+    label: "Describe your spouse's education history.",
+    type: "textarea",
+    sortOrder: 440,
+  },
+  {
+    path: "spouse.travel_history_10y",
+    label: "List all international travel your spouse or common-law partner took in the past 10 years.",
+    type: "textarea",
+    sortOrder: 445,
+  },
+  {
+    path: "spouse.accompanying",
+    label: "Will your spouse accompany you to Canada?",
+    type: "single_select",
+    sortOrder: 450,
+    options: [
+      { id: "yes", label: "Yes" },
+      { id: "no", label: "No" },
+    ],
+  },
+  {
+    path: "spouse.parents_list",
+    label: "List your spouse's parents.",
+    type: "textarea",
+    sortOrder: 460,
+  },
+  {
+    path: "children.list",
+    label: "List all dependent children with names, dates of birth, and whether they are accompanying you.",
+    type: "textarea",
+    sortOrder: 470,
+  },
+  {
+    path: "children.accompanying",
+    label: "Will your dependent children accompany you to Canada?",
+    type: "single_select",
+    sortOrder: 480,
+    options: [
+      { id: "yes", label: "Yes" },
+      { id: "no", label: "No" },
+    ],
+  },
+  {
+    path: "parents.list",
+    label: "List your parents with their names, dates of birth, and current locations.",
+    type: "textarea",
+    sortOrder: 490,
+  },
+  {
+    path: "siblings.list",
+    label: "List your siblings with their names, dates of birth, and current locations.",
+    type: "textarea",
+    sortOrder: 500,
+  },
+  {
+    path: "child.full_name",
+    label: "What is the child's full legal name?",
+    type: "text",
+    sortOrder: 510,
+  },
+  {
+    path: "child.dob",
+    label: "What is the child's date of birth?",
+    type: "date",
+    sortOrder: 520,
+  },
+  {
+    path: "child.country_of_birth",
+    label: "What is the child's country of birth?",
+    type: "text",
+    sortOrder: 530,
+  },
+  {
+    path: "child.relationship",
+    label: "What is this child's relationship to the principal applicant?",
+    type: "text",
+    sortOrder: 540,
+  },
+  {
+    path: "child.accompanying",
+    label: "Will this child accompany you to Canada?",
+    type: "single_select",
+    sortOrder: 550,
+    options: [
+      { id: "yes", label: "Yes" },
+      { id: "no", label: "No" },
+    ],
+  },
+  {
+    path: "child.passport_number",
+    label: "What is the child's passport number?",
+    type: "text",
+    sortOrder: 560,
+  },
+  {
+    path: "child.school_name",
+    label: "What school does the child attend?",
+    type: "text",
+    sortOrder: 570,
+  },
+  {
+    path: "child.address",
+    label: "What is the child's current address?",
+    type: "textarea",
+    sortOrder: 580,
+  },
+  {
+    path: "client.bank_name",
+    label: "Which bank holds the proof-of-funds account?",
+    type: "text",
+    sortOrder: 590,
+  },
+  {
+    path: "client.account_balance_cad",
+    label: "What is the current available balance in CAD?",
+    type: "text",
+    sortOrder: 600,
+  },
+  {
+    path: "client.statement_date",
+    label: "What is the statement date for the proof-of-funds document?",
+    type: "date",
+    sortOrder: 610,
+  },
+  {
+    path: "client.family_size",
+    label: "How many family members are included for proof-of-funds purposes?",
+    type: "text",
+    sortOrder: 620,
+  },
+  {
+    path: "client.fund_threshold",
+    label: "What settlement-funds threshold applies to your family size?",
+    type: "text",
+    sortOrder: 630,
+  },
+  {
+    path: "client.employer_name",
+    label: "What is the employer name on the reference letter?",
+    type: "text",
+    sortOrder: 640,
+  },
+  {
+    path: "client.job_title",
+    label: "What job title should appear on the reference letter?",
+    type: "text",
+    sortOrder: 650,
+  },
+  {
+    path: "client.start_date",
+    label: "What is the employment start date?",
+    type: "date",
+    sortOrder: 660,
+  },
+  {
+    path: "client.end_date",
+    label: "What is the employment end date?",
+    type: "date",
+    sortOrder: 670,
+  },
+  {
+    path: "client.duties_summary",
+    label: "Summarize the duties that should appear on the reference letter.",
+    type: "textarea",
+    sortOrder: 680,
+  },
+  {
+    path: "client.salary",
+    label: "What salary should appear on the reference letter?",
+    type: "text",
+    sortOrder: 690,
+  },
+  {
+    path: "client.hours_per_week",
+    label: "How many hours per week should appear on the reference letter?",
+    type: "text",
+    sortOrder: 700,
+  },
+] as const;
+
+export const SMART_INTAKE_CANONICAL_FIELDS = FIELD_DEFINITIONS;
+
+const FIELD_BY_PATH = new Map<string, SmartIntakeCanonicalFieldDefinition>(
+  FIELD_DEFINITIONS.map((field) => [field.path, field]),
+);
+
+export function getSmartIntakeCanonicalField(path: string) {
+  return FIELD_BY_PATH.get(path) ?? null;
+}
+
+export function listSmartIntakeCanonicalFields() {
+  return [...FIELD_DEFINITIONS];
+}

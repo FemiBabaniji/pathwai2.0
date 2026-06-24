@@ -1,0 +1,22 @@
+{
+  "zone_id": "ZONE_ID",
+  "name": "coarray-edge-trust-header",
+  "kind": "zone",
+  "phase": "http_request_late_transform",
+  "rules": [
+    {
+      "description": "Inject the shared trust header that the CoArray origin verifies",
+      "enabled": true,
+      "action": "rewrite",
+      "expression": "(http.host in {\"APP_HOSTNAME\" \"PORTAL_HOSTNAME\" \"TENANT_WILDCARD_HOSTNAME\"}) and (starts_with(http.request.uri.path, \"/portal/\") or starts_with(http.request.uri.path, \"/portal/owner/\") or starts_with(http.request.uri.path, \"/t/portal/\") or starts_with(http.request.uri.path, \"/auth/login\") or starts_with(http.request.uri.path, \"/intake/owner\") or starts_with(http.request.uri.path, \"/api/portal/\") or starts_with(http.request.uri.path, \"/api/intake/owner\") or starts_with(http.request.uri.path, \"/api/intake/tally\") or starts_with(http.request.uri.path, \"/api/webhooks/\"))",
+      "action_parameters": {
+        "headers": {
+          "x-coarray-edge-auth": {
+            "operation": "set",
+            "value": "EDGE_TRUST_HEADER_VALUE"
+          }
+        }
+      }
+    }
+  ]
+}

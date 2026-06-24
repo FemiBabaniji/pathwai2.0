@@ -1,0 +1,55 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "revenue_projection",
+  "name": "Revenue projection table",
+  "version": "1.0.0",
+  "family": "analytical",
+  "purpose": "Self-managed vs HB-managed revenue math with fee breakdown and net uplift total. The persuasive financial moment for owner portals.",
+  "customer_types": ["owner"],
+  "valid_stages": ["discovery", "kickoff", "proposal", "close"],
+  "required_pack_fields": [
+    "domain.analysis.self_managed.monthly_revenue",
+    "domain.analysis.self_managed.occupancy",
+    "domain.analysis.self_managed.annual_revenue",
+    "domain.analysis.hb_projected.monthly_revenue",
+    "domain.analysis.hb_projected.occupancy",
+    "domain.analysis.hb_projected.annual_revenue",
+    "domain.analysis.fee.percentage",
+    "domain.analysis.fee.monthly_amount",
+    "domain.analysis.fee.annual_amount",
+    "domain.analysis.net_uplift.annual"
+  ],
+  "optional_pack_fields": [
+    "domain.analysis.confidence",
+    "domain.analysis.generated_at",
+    "domain.analysis.hb_projected.comp_count",
+    "domain.analysis.hb_projected.basis"
+  ],
+  "required_signals": [],
+  "conditional_render": {
+    "neq": [{ "var": "domain.analysis.confidence" }, "too_low_to_show"]
+  },
+  "config_options": {
+    "show_fee_row": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to show the HB management fee line item. Some tenants prefer to embed it in the net figure."
+    },
+    "show_confidence_badge": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to show the confidence indicator in the top-right (high/medium/low)."
+    },
+    "variant": {
+      "type": "enum",
+      "enum_values": ["full", "compact"],
+      "default": "full",
+      "description": "'full' shows all rows with context. 'compact' collapses to three rows — self-managed, HB, net uplift — for mobile or dense layouts."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Card with 0.5px border and radius-lg. Title 'Revenue projection' in display serif at 18px. Five-column table: label, monthly, occupancy, annual, delta. Row 1 'Self-managed today' with owner-reported basis as sublabel. Row 2 'HB-managed (projected)' with comp_count-based basis. Row 3 'HB management fee' with warm-tinted row background, negative values shown as '−$X,XXX'. Footer row in display serif 14px with 'Your net uplift · year one' on left and bold +$X,XXX total on right at 18px. Confidence badge top-right when enabled. Footnote below total shows 'Based on N comparable units · trailing 12 months · HB portfolio data.'"
+}

@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "CoArray IRCC Autofill",
+  "description": "Pair a CoArray immigration case and review/fill supported immigration forms and local test pages.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "http://lvh.me/*",
+    "http://*.lvh.me/*",
+    "https://*.canada.ca/*",
+    "https://*.cic.gc.ca/*",
+    "https://onlineservices-servicesenligne.cic.gc.ca/*",
+    "https://ircc.canada.ca/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "http://lvh.me/*",
+        "http://*.lvh.me/*",
+        "https://*.canada.ca/*",
+        "https://*.cic.gc.ca/*",
+        "https://onlineservices-servicesenligne.cic.gc.ca/*",
+        "https://ircc.canada.ca/*"
+      ],
+      "js": [
+        "content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

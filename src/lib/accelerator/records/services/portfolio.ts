@@ -1,0 +1,17 @@
+export {
+  applyAcceleratorFieldAccessGate,
+  buildAcceleratorRecordCanonicalAiContext,
+  buildAcceleratorRecordCanonicalAiSummary,
+  buildAcceleratorRecordCanonicalSummary,
+  ensureAcceleratorRecordIdentityLink,
+  loadAcceleratorRecordSnapshotByFounderId,
+  loadAcceleratorRecordSnapshotByVentureId,
+  loadAcceleratorRecordSnapshotForPortal,
+  loadAcceleratorRecordSnapshotsForTenant,
+  patchAcceleratorRecordFounderAggregate,
+  patchAcceleratorRecordVentureAggregate,
+  refreshAcceleratorRecordPortalProjection,
+  revokeAcceleratorFieldAccessGate,
+  searchAcceleratorRecordSnapshots,
+  syncAcceleratorRecordFromPortalSnapshot,
+} from "./shared";

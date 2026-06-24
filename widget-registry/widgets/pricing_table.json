@@ -1,0 +1,31 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "pricing_table",
+  "name": "Pricing table",
+  "version": "1.0.0",
+  "family": "analytical",
+  "purpose": "Unit-by-unit corporate pricing table with nights, rate, billing cadence, and all-in total.",
+  "customer_types": ["corporate"],
+  "valid_stages": ["negotiation", "signed"],
+  "required_pack_fields": ["domain.proposal.pricing_rows", "domain.proposal.pricing_total"],
+  "optional_pack_fields": ["domain.proposal.pricing_status", "domain.proposal.pricing_terms"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "show_addresses": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether each pricing row shows the address line under the unit title."
+    },
+    "show_terms": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the all-in terms sentence renders beneath the total."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Bordered pricing card with a serif section heading, a five-column table, hairline row separators, and a serif total footer. Mirrors the proposal-stage corporate sample: Unit / Nights / Rate / Billing / Total."
+}

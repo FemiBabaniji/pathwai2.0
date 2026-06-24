@@ -1,0 +1,36 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "testimonials",
+  "name": "Testimonials",
+  "version": "0.1.0",
+  "family": "narrative",
+  "purpose": "Rotating or static set of short testimonial quotes from past HB clients. Reserved slot — not implemented in v1. Ships when testimonial content is curated and legal clearance is in place.",
+  "customer_types": ["owner", "corporate"],
+  "valid_stages": ["discovery", "kickoff", "proposal", "shortlist", "negotiation"],
+  "required_pack_fields": [],
+  "optional_pack_fields": [],
+  "required_signals": [],
+  "conditional_render": {
+    "eq": [1, 0]
+  },
+  "config_options": {
+    "max_items": {
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 6,
+      "description": "Number of testimonials to show."
+    },
+    "layout": {
+      "type": "enum",
+      "enum_values": ["carousel", "static_grid", "single_highlight"],
+      "default": "static_grid",
+      "description": "How testimonials are arranged. Static grid preferred for print/PDF friendliness."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "reserved",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "RESERVED. Not implemented in v1. Conditional_render is hardcoded to false so any template accidentally referencing this widget silently no-ops instead of erroring. When shipped, will render 1-3 cards each with a 14-16 word quote, attribution (name, city, unit type), and a subtle accent. Keep typography consistent with case_study_card for brand coherence."
+}

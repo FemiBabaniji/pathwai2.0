@@ -1,0 +1,31 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "walkthrough_booking",
+  "name": "Walkthrough booking",
+  "version": "1.0.0",
+  "family": "actionable",
+  "purpose": "Date-slot booking widget for corporate walkthroughs before the proposal is finalized or signed.",
+  "customer_types": ["corporate"],
+  "valid_stages": ["shortlist", "negotiation"],
+  "required_pack_fields": ["domain.shortlist.walkthrough"],
+  "optional_pack_fields": ["meta.tenant_id"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "title": {
+      "type": "string",
+      "default": "Book a walkthrough",
+      "description": "Widget heading."
+    },
+    "description": {
+      "type": "string",
+      "default": "30 min with the HB booking ops team to finalize assignments.",
+      "description": "Support line under the title."
+    }
+  },
+  "can_pair_horizontally": true,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Compact booking card with three date choices and a primary confirm CTA at the bottom. Designed to pair horizontally with the shortlist unit preview card in the corporate sample."
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "next_steps_tracker",
+  "name": "Next steps tracker",
+  "version": "1.0.0",
+  "family": "structural",
+  "purpose": "Progress list that marks completed, current, and pending steps across the client journey.",
+  "customer_types": ["owner", "corporate", "investor"],
+  "valid_stages": ["intake", "discovery", "kickoff", "proposal", "close", "shortlist", "negotiation", "signed", "active_stay", "closeout"],
+  "required_pack_fields": ["next_steps"],
+  "optional_pack_fields": [],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "variant": {
+      "type": "enum",
+      "enum_values": ["card", "inline"],
+      "default": "inline",
+      "description": "Inline is used inside overview cards; card is used standalone."
+    },
+    "show_progress_bar": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to render the compact meter and count."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Vertical list of steps with complete/current/upcoming states. Completed steps show filled dark circles and struck-through labels; current steps use a warm pill on the right; pending steps are muted. Supports the compact proposal/shortlist progress style in the corporate samples."
+}

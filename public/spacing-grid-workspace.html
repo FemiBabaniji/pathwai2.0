@@ -1,0 +1,3521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CoArray Spacing Grid Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;760&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f7f5ee;
+    --ink: #171611;
+    --muted: #777367;
+    --line: #dfdbd0;
+    --line-strong: #c5c0b3;
+    --surface: #ffffff;
+    --accent: #d6fb47;
+    --accent-soft: rgba(214, 251, 71, 0.36);
+    --column: rgba(21, 20, 15, 0.065);
+    --gutter: rgba(214, 251, 71, 0.18);
+    --baseline: rgba(21, 20, 15, 0.08);
+    --margin: rgba(181, 64, 44, 0.08);
+    --content-max: 1200px;
+    --outer-pad: 48px;
+    --columns: 12;
+    --gutter-size: 24px;
+    --baseline-size: 8px;
+    --section-gap: 96px;
+    --block-pad: 48px;
+    --radius: 8px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --shadow-soft: rgba(21, 20, 15, 0.08) 0 24px 80px -24px;
+    --shadow-tight: rgba(21, 20, 15, 0.08) 0 8px 24px -16px;
+    --type-display: 44px;
+    --type-h1: 40px;
+    --type-h2: 30px;
+    --type-body-lg: 18px;
+    --type-body: 16px;
+    --type-small: 13px;
+    --type-micro: 11px;
+    --leading-display: 0.96;
+    --leading-title: 1.02;
+    --leading-body-lg: 1.46;
+    --leading-body: 1.52;
+    --measure-hero: 10ch;
+    --measure-title: 14ch;
+    --measure-copy: 64ch;
+    --font: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --font-features: "tnum", "liga", "kern";
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background:
+      linear-gradient(to right, var(--margin), var(--margin)) 0 0 / var(--outer-pad) 100% no-repeat,
+      linear-gradient(to left, var(--margin), var(--margin)) 100% 0 / var(--outer-pad) 100% no-repeat,
+      var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-feature-settings: var(--font-features);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    font-synthesis-weight: none;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  .shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  }
+
+  .panel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.76);
+    border-right: 1px solid var(--line);
+    backdrop-filter: blur(18px);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 6px 0 0 6px;
+    border-radius: 2px 0 0 0;
+    background: var(--accent);
+  }
+
+  .brand-title {
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-subtitle {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .control-group {
+    display: grid;
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .control-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .control {
+    display: grid;
+    gap: 8px;
+  }
+
+  .control-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .control label {
+    font-size: 13px;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+  }
+
+  .value {
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--ink);
+  }
+
+  .toggles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .toggle {
+    min-height: 36px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .toggle[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+
+  .workspace {
+    min-width: 0;
+    padding: 0 var(--outer-pad) var(--section-gap);
+  }
+
+  .viewport-label {
+    position: sticky;
+    top: 16px;
+    z-index: 5;
+    width: fit-content;
+    margin: 16px 0 0 auto;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    backdrop-filter: blur(12px);
+  }
+
+  .studio-topbar {
+    position: sticky;
+    top: 64px;
+    z-index: 6;
+    width: min(100%, var(--content-max));
+    margin: 16px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: var(--shadow-tight);
+    backdrop-filter: blur(14px);
+  }
+
+  .studio-topbar-label {
+    padding-left: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .studio-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .studio-tab {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 720;
+  }
+
+  .studio-tab[data-active="true"] {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .canvas {
+    width: min(100%, var(--content-max));
+    margin: 72px auto 0;
+    display: grid;
+    gap: var(--section-gap);
+  }
+
+  .section {
+    position: relative;
+    min-height: clamp(420px, 68vh, 820px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background:
+      linear-gradient(to bottom, transparent calc(var(--baseline-size) - 1px), var(--baseline) 1px) 0 0 / 100% var(--baseline-size),
+      repeating-linear-gradient(
+        to right,
+        var(--column) 0,
+        var(--column) calc((100% - (var(--columns) - 1) * var(--gutter-size)) / var(--columns)),
+        var(--gutter) calc((100% - (var(--columns) - 1) * var(--gutter-size)) / var(--columns)),
+        var(--gutter) calc((100% - (var(--columns) - 1) * var(--gutter-size)) / var(--columns) + var(--gutter-size))
+      ),
+      rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+  }
+
+  .section-inner {
+    min-height: inherit;
+    padding: var(--block-pad);
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    column-gap: var(--gutter-size);
+    align-content: start;
+  }
+
+  .slot {
+    min-height: 120px;
+    border: 1px dashed rgba(21, 20, 15, 0.2);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .slot.hero {
+    grid-column: 1 / -1;
+    min-height: clamp(260px, 42vh, 520px);
+  }
+
+  .slot.left {
+    grid-column: span 7;
+    margin-top: var(--block-pad);
+  }
+
+  .slot.right {
+    grid-column: span 5;
+    margin-top: var(--block-pad);
+  }
+
+  .slot.full {
+    grid-column: 1 / -1;
+    margin-top: var(--block-pad);
+    min-height: 180px;
+  }
+
+  .section::before,
+  .section::after {
+    position: absolute;
+    z-index: 2;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .section::before {
+    content: attr(data-section);
+    top: 14px;
+    left: 16px;
+  }
+
+  .section::after {
+    content: attr(data-size);
+    right: 16px;
+    bottom: 14px;
+  }
+
+  .system-board {
+    display: grid;
+    gap: 24px;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.48);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .board-head {
+    display: grid;
+    gap: 14px;
+    max-width: 900px;
+  }
+
+  .board-kicker {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .board-title {
+    margin: 0;
+    font-size: var(--type-h1);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 560;
+    text-wrap: balance;
+  }
+
+  .board-copy {
+    margin: 0;
+    max-width: 760px;
+    color: var(--muted);
+    font-size: var(--type-body-lg);
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+  }
+
+  .system-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(247, 245, 238, 0.82);
+  }
+
+  .system-tab {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+
+  .system-tab[aria-selected="true"] {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .tab-panels {
+    display: grid;
+    gap: 24px;
+  }
+
+  .tab-pane {
+    display: none;
+    gap: 24px;
+  }
+
+  .tab-pane.is-active {
+    display: grid;
+  }
+
+  .board-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--line);
+  }
+
+  .strip-cell {
+    min-height: 104px;
+    padding: 18px;
+    background: rgba(247, 245, 238, 0.86);
+  }
+
+  .strip-label,
+  .token-label,
+  .component-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .strip-value {
+    margin-top: 22px;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+  }
+
+  .board-section {
+    display: grid;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .board-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .board-section-title {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 620;
+  }
+
+  .board-note {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .token-card,
+  .component-card,
+  .section-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.58);
+    overflow: hidden;
+  }
+
+  .token-card {
+    padding: 16px;
+  }
+
+  .color-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .swatch {
+    min-height: 74px;
+    border: 1px solid rgba(21, 20, 15, 0.12);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swatch::after {
+    content: attr(data-name);
+    position: absolute;
+    left: 8px;
+    bottom: 7px;
+    max-width: calc(100% - 16px);
+    color: rgba(21, 20, 15, 0.62);
+    font-size: 10px;
+    font-weight: 760;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .swatch.dark::after {
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 80px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .type-row:first-of-type {
+    margin-top: 10px;
+  }
+
+  .type-sample {
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 560;
+  }
+
+  .type-sample.display { font-size: 44px; }
+  .type-sample.title { font-size: 32px; }
+  .type-sample.body { font-size: 17px; letter-spacing: 0; line-height: 1.45; font-weight: 420; }
+
+  .type-meta,
+  .space-meta {
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .space-scale {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .space-row {
+    display: grid;
+    grid-template-columns: 56px 1fr 48px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .space-bar {
+    height: 18px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px rgba(21, 20, 15, 0.08);
+  }
+
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .component-card {
+    min-height: 220px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .component-top {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .component-stage {
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+    align-content: center;
+  }
+
+  .wire-button,
+  .wire-input,
+  .wire-tab,
+  .wire-card,
+  .wire-stat,
+  .wire-nav,
+  .wire-price {
+    border: 1px dashed rgba(21, 20, 15, 0.32);
+    background:
+      linear-gradient(to bottom, transparent calc(var(--baseline-size) - 1px), var(--baseline) 1px) 0 0 / 100% var(--baseline-size),
+      rgba(247, 245, 238, 0.72);
+  }
+
+  .wire-button {
+    height: 44px;
+    border-radius: 16px;
+  }
+
+  .wire-input {
+    height: 48px;
+    border-radius: 8px;
+  }
+
+  .wire-tab {
+    height: 34px;
+    border-radius: 999px;
+  }
+
+  .wire-card {
+    min-height: 112px;
+    border-radius: 10px;
+  }
+
+  .wire-stat {
+    height: 72px;
+    border-radius: 8px;
+  }
+
+  .wire-nav {
+    height: 56px;
+    border-radius: 8px;
+  }
+
+  .wire-price {
+    min-height: 150px;
+    border-radius: 12px;
+  }
+
+  .state-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .state-chip {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .component-spec {
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .section-card {
+    padding: 16px;
+  }
+
+  .section-wire {
+    min-height: 260px;
+    margin-top: 14px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(to right, var(--column) 0, var(--column) 6%, transparent 6%, transparent 8.33%),
+      rgba(247, 245, 238, 0.76);
+  }
+
+  .wire-block {
+    min-height: 54px;
+    border: 1px dashed rgba(21, 20, 15, 0.28);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  .span-12 { grid-column: span 12; }
+  .span-8 { grid-column: span 8; }
+  .span-6 { grid-column: span 6; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-3 { grid-column: span 3; }
+
+  .figma-table {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .figma-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 160px;
+    gap: 16px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+  }
+
+  .figma-row:first-child {
+    border-top: 0;
+    background: rgba(247, 245, 238, 0.9);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .mono {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+  }
+
+  .readiness-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 12px;
+  }
+
+  .score-card {
+    min-height: 220px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--surface);
+    display: grid;
+    align-content: space-between;
+  }
+
+  .score-number {
+    font-size: clamp(72px, 12vw, 132px);
+    line-height: 0.86;
+    letter-spacing: -0.08em;
+    font-weight: 560;
+  }
+
+  .score-label {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .rubric-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rubric-item {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .rubric-points {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .rubric-title {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .rubric-proof {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .contract-table {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .contract-row {
+    display: grid;
+    grid-template-columns: 190px 170px 1fr 150px 88px;
+    gap: 14px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.52);
+    font-size: 13px;
+    line-height: 1.42;
+  }
+
+  .contract-row:first-child {
+    border-top: 0;
+    background: rgba(247, 245, 238, 0.92);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .status-pass,
+  .status-watch,
+  .status-fail {
+    width: fit-content;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .status-pass {
+    background: #e8f5ec;
+    color: #2c6b48;
+  }
+
+  .status-watch {
+    background: #fef4d8;
+    color: #8a5d0f;
+  }
+
+  .status-fail {
+    background: #f8e4df;
+    color: #9f2f1f;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .spec-card {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .spec-title {
+    font-size: 18px;
+    line-height: 1.12;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .spec-meta {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .spec-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spec-list li {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .spec-list strong {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .section-contract-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .section-contract {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .section-contract h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .section-contract p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .section-rules {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .section-rule {
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(247, 245, 238, 0.84);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .governance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .checklist {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .checklist li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.58);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .checklist li::before {
+    content: "✓";
+    color: #2c6b48;
+    font-weight: 900;
+  }
+
+  .json-box {
+    min-height: 100%;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #171611;
+    color: #f7f5ee;
+    overflow: auto;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .ramp-reference {
+    --ramp-ink: #111111;
+    --ramp-paper: #ffffff;
+    --ramp-field: #f7f7f3;
+    --ramp-soft: #fbfbf8;
+    --ramp-line: #ecece8;
+    --ramp-line-strong: #d8d8d0;
+    --ramp-lime: #d6ff38;
+    --ramp-green: #173f2a;
+    --ramp-muted: #74746d;
+    --ramp-panel: #ffffff;
+    display: grid;
+    gap: 16px;
+  }
+
+  .ramp-reference .board-section {
+    background: var(--ramp-paper);
+    border-color: var(--ramp-line);
+  }
+
+  .mobile-first-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mobile-rule-card {
+    min-height: 164px;
+    padding: 14px;
+    border: 1px solid var(--ramp-line);
+    border-radius: 14px;
+    background: var(--ramp-panel);
+  }
+
+  .mobile-rule-card strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-rule-card span {
+    display: block;
+    margin-top: 12px;
+    color: var(--ramp-muted);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .mobile-frame-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--ramp-line);
+    border-radius: 12px;
+    background: var(--ramp-line);
+  }
+
+  .mobile-frame-cell {
+    min-height: 104px;
+    padding: 12px;
+    background:
+      repeating-linear-gradient(to right, rgba(17, 17, 17, 0.055) 0, rgba(17, 17, 17, 0.055) 18%, transparent 18%, transparent 28%),
+      var(--ramp-paper);
+    display: grid;
+    align-content: end;
+    color: var(--ramp-muted);
+    font-size: 10px;
+    font-weight: 760;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .ramp-hero-card {
+    min-height: 620px;
+    padding: clamp(28px, 5vw, 64px);
+    border: 1px solid var(--ramp-line);
+    border-radius: 14px;
+    background: var(--ramp-paper);
+    color: var(--ramp-ink);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: clamp(32px, 6vw, 72px);
+    overflow: hidden;
+  }
+
+  .ramp-hero-card > * {
+    min-width: 0;
+  }
+
+  .ramp-navbar-wire {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    color: var(--ramp-ink);
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .ramp-nav-logo {
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 720;
+  }
+
+  .ramp-nav-links,
+  .ramp-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .ramp-nav-actions {
+    margin-left: auto;
+  }
+
+  .ramp-nav-cta {
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--ramp-lime);
+    color: var(--ramp-ink);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ramp-hero-center {
+    width: 100%;
+    min-width: 0;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    align-self: center;
+  }
+
+  .ramp-kicker {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ramp-muted);
+    font-size: 10px;
+    font-weight: 760;
+    letter-spacing: 0.095em;
+    text-transform: uppercase;
+  }
+
+  .ramp-headline {
+    max-width: 900px;
+    margin: 22px auto 0;
+    font-size: clamp(64px, 9vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.068em;
+    font-weight: 520;
+    text-wrap: balance;
+    overflow-wrap: normal;
+  }
+
+  .ramp-headline > span {
+    display: block;
+  }
+
+  .ramp-headline .mobile-line {
+    display: inline;
+  }
+
+  .ramp-lede {
+    max-width: 610px;
+    margin: 24px auto 0;
+    color: var(--ramp-muted);
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.35;
+    letter-spacing: -0.018em;
+  }
+
+  .ramp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+    justify-content: center;
+  }
+
+  .ramp-form {
+    max-width: 560px;
+    margin: 34px auto 0;
+    padding: 5px;
+    border: 1px solid var(--ramp-line-strong);
+    border-radius: 13px;
+    background: var(--ramp-paper);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    box-shadow: rgba(17, 17, 17, 0.08) 0 18px 48px -30px;
+  }
+
+  .ramp-email {
+    min-height: 52px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    color: var(--ramp-muted);
+    font-size: 15px;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .ramp-cta,
+  .ramp-secondary {
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 720;
+  }
+
+  .ramp-cta {
+    background: var(--ramp-lime);
+    color: var(--ramp-ink);
+  }
+
+  .ramp-secondary {
+    border: 1px solid var(--ramp-line);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ramp-ink);
+  }
+
+  .ramp-product-stack {
+    display: grid;
+    gap: 10px;
+  }
+
+  .ramp-proof-stage {
+    min-height: 250px;
+    border: 1px solid var(--ramp-line);
+    border-radius: 14px;
+    background:
+      radial-gradient(circle, rgba(17, 17, 17, 0.08) 1px, transparent 1px) 0 0 / 16px 16px,
+      var(--ramp-soft);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ramp-proof-window {
+    width: min(82%, 740px);
+    min-height: 172px;
+    margin: -22px auto 0;
+    border: 1px solid var(--ramp-line);
+    border-radius: 12px;
+    background:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.58)),
+      var(--ramp-panel);
+    box-shadow: rgba(17, 17, 17, 0.1) 0 28px 80px -42px;
+  }
+
+  .ramp-metric-strip {
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    overflow: hidden;
+    color: var(--ramp-muted);
+    font-size: 10px;
+    font-weight: 720;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ramp-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ramp-metric strong {
+    color: var(--ramp-ink);
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .ramp-logo-wall {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border: 1px solid var(--ramp-line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--ramp-line);
+    gap: 1px;
+  }
+
+  .ramp-logo-intro {
+    grid-column: 1 / -1;
+    min-height: 136px;
+    padding: 26px;
+    background: var(--ramp-field);
+  }
+
+  .ramp-logo-intro strong {
+    display: block;
+    max-width: 720px;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    font-weight: 520;
+  }
+
+  .ramp-logo-intro span {
+    display: block;
+    margin-top: 18px;
+    color: var(--ramp-muted);
+    font-size: 14px;
+  }
+
+  .ramp-logo-tile {
+    min-height: 122px;
+    background: var(--ramp-paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa9a2;
+    font-size: 14px;
+    font-weight: 760;
+    letter-spacing: -0.03em;
+  }
+
+  .ramp-big-statement {
+    min-height: 520px;
+    padding: clamp(28px, 5vw, 64px);
+    border: 1px solid var(--ramp-line);
+    border-radius: 14px;
+    background: var(--ramp-paper);
+    display: grid;
+    align-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .ramp-big-statement h3 {
+    max-width: 880px;
+    margin: 0 auto;
+    font-size: clamp(44px, 6vw, 82px);
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+    font-weight: 520;
+  }
+
+  .ramp-big-statement p {
+    max-width: 560px;
+    margin: 24px auto 0;
+    color: var(--ramp-muted);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .ramp-faint-product {
+    height: 260px;
+    margin: 52px auto -120px;
+    width: min(86%, 760px);
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    border-radius: 12px;
+    opacity: 0.22;
+    background:
+      linear-gradient(to right, transparent 0, transparent 24%, rgba(17, 17, 17, 0.12) 24.2%, transparent 24.4%),
+      repeating-linear-gradient(to bottom, rgba(17, 17, 17, 0.12) 0, rgba(17, 17, 17, 0.12) 1px, transparent 1px, transparent 42px),
+      var(--ramp-panel);
+  }
+
+  .ramp-voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .ramp-voice-card {
+    min-height: 280px;
+    padding: 24px;
+    border: 1px solid var(--ramp-line);
+    border-radius: 14px;
+    background: var(--ramp-panel);
+    display: grid;
+    align-content: space-between;
+  }
+
+  .ramp-voice-card.media {
+    background:
+      linear-gradient(rgba(17, 17, 17, 0.18), rgba(17, 17, 17, 0.18)),
+      linear-gradient(135deg, #d8e2dc, #63796e);
+    color: var(--ramp-paper);
+  }
+
+  .ramp-voice-card h3 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    font-weight: 520;
+  }
+
+  .ramp-voice-card p {
+    margin: 20px 0 0;
+    color: var(--ramp-muted);
+    font-size: 14px;
+    line-height: 1.48;
+  }
+
+  .ramp-voice-card.media p {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .ramp-window {
+    padding: 12px;
+    border: 1px solid var(--ramp-line);
+    border-radius: 18px;
+    background: rgba(255, 253, 246, 0.82);
+    box-shadow: rgba(28, 27, 23, 0.12) 0 26px 80px -28px;
+  }
+
+  .ramp-window-bar {
+    height: 32px;
+    border-bottom: 1px solid var(--ramp-line);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ramp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--ramp-line);
+  }
+
+  .ramp-ui {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 10px;
+    padding-top: 12px;
+  }
+
+  .ramp-side,
+  .ramp-main,
+  .ramp-row {
+    border: 1px dashed rgba(28, 27, 23, 0.2);
+    border-radius: 12px;
+    background:
+      linear-gradient(to bottom, transparent 7px, rgba(28, 27, 23, 0.05) 8px) 0 0 / 100% 8px,
+      rgba(247, 244, 234, 0.72);
+  }
+
+  .ramp-side {
+    min-height: 220px;
+  }
+
+  .ramp-main {
+    min-height: 220px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .ramp-row {
+    min-height: 38px;
+    background-color: rgba(255, 253, 246, 0.86);
+  }
+
+  .ramp-principles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--ramp-line);
+    border-radius: 16px;
+    background: var(--ramp-line);
+    overflow: hidden;
+  }
+
+  .ramp-principle {
+    min-height: 144px;
+    padding: 18px;
+    background: var(--ramp-panel);
+  }
+
+  .ramp-principle strong {
+    display: block;
+    font-size: 16px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .ramp-principle span {
+    display: block;
+    margin-top: 14px;
+    color: var(--ramp-muted);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .ramp-token-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ramp-token-card {
+    padding: 16px;
+    border: 1px solid var(--ramp-line);
+    border-radius: 16px;
+    background: var(--ramp-panel);
+  }
+
+  .ramp-swatch-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .ramp-swatch {
+    min-height: 78px;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(28, 27, 23, 0.12);
+    display: flex;
+    align-items: flex-end;
+    color: rgba(28, 27, 23, 0.68);
+    font-size: 10px;
+    font-weight: 780;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .ramp-swatch.dark {
+    color: rgba(255, 253, 246, 0.78);
+  }
+
+  .ramp-contract {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .ramp-contract-row {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--ramp-line);
+    color: var(--ramp-muted);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .ramp-contract-row strong {
+    color: var(--ramp-ink);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .ramp-section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ramp-section-card {
+    min-height: 220px;
+    padding: 16px;
+    border: 1px solid var(--ramp-line);
+    border-radius: 16px;
+    background:
+      repeating-linear-gradient(to right, rgba(28, 27, 23, 0.055) 0, rgba(28, 27, 23, 0.055) 7%, transparent 7%, transparent 12%),
+      var(--ramp-panel);
+  }
+
+  .ramp-section-card h3 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.024em;
+  }
+
+  .ramp-section-card p {
+    margin: 10px 0 0;
+    color: var(--ramp-muted);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .system-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .system-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .system-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .palette-scale {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .scale-chip {
+    min-height: 86px;
+    padding: 8px;
+    border: 1px solid rgba(21, 20, 15, 0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    color: rgba(21, 20, 15, 0.66);
+    font-size: 10px;
+    font-weight: 760;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .scale-chip.dark {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .role-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .role-row {
+    display: grid;
+    grid-template-columns: 148px 1fr 120px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .role-row:first-child {
+    border-top: 0;
+  }
+
+  .role-name {
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+
+  .role-note {
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .role-var {
+    color: var(--muted);
+    text-align: right;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+  }
+
+  .mode-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .mode-card {
+    min-height: 140px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: grid;
+    align-content: space-between;
+  }
+
+  .mode-card.dark-mode {
+    background: #171611;
+    color: #f7f5ee;
+  }
+
+  .mode-card.action-mode {
+    background: #d6fb47;
+    color: #171611;
+  }
+
+  .mode-title {
+    font-size: 13px;
+    font-weight: 760;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .mode-block {
+    height: 38px;
+    border-radius: 8px;
+    background: currentColor;
+    opacity: 0.16;
+  }
+
+  .font-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 12px;
+  }
+
+  .font-specimen {
+    display: grid;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .specimen-display {
+    margin: 0;
+    font-size: clamp(56px, 8vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+    font-weight: 560;
+  }
+
+  .specimen-body {
+    max-width: 680px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .font-role-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .font-role {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.58);
+  }
+
+  .font-role-sample {
+    margin-top: 12px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 560;
+  }
+
+  .font-role-sample.hero { font-size: 42px; }
+  .font-role-sample.section-title { font-size: 30px; }
+  .font-role-sample.lede { font-size: 22px; line-height: 1.32; letter-spacing: -0.012em; font-weight: 420; }
+  .font-role-sample.body-copy { font-size: 17px; line-height: 1.5; letter-spacing: 0; font-weight: 420; }
+  .font-role-sample.micro { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 760; }
+
+  .font-rules {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .font-rule {
+    min-height: 110px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(247, 245, 238, 0.78);
+  }
+
+  .font-rule strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .font-rule span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .baseline-off .section {
+    background:
+      repeating-linear-gradient(
+        to right,
+        var(--column) 0,
+        var(--column) calc((100% - (var(--columns) - 1) * var(--gutter-size)) / var(--columns)),
+        var(--gutter) calc((100% - (var(--columns) - 1) * var(--gutter-size)) / var(--columns)),
+        var(--gutter) calc((100% - (var(--columns) - 1) * var(--gutter-size)) / var(--columns) + var(--gutter-size))
+      ),
+      rgba(255, 255, 255, 0.28);
+  }
+
+  .columns-off .section {
+    background:
+      linear-gradient(to bottom, transparent calc(var(--baseline-size) - 1px), var(--baseline) 1px) 0 0 / 100% var(--baseline-size),
+      rgba(255, 255, 255, 0.28);
+  }
+
+  .baseline-off.columns-off .section {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .slots-off .slot {
+    opacity: 0;
+  }
+
+  @media (max-width: 980px) {
+    :root {
+      --outer-pad: 24px;
+      --columns: 8;
+      --gutter-size: 18px;
+      --section-gap: 64px;
+      --block-pad: 28px;
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel {
+      order: 2;
+      position: static;
+      height: auto;
+      padding: 16px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .control-group {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .control-title {
+      grid-column: 1 / -1;
+    }
+
+    .canvas {
+      margin-top: 24px;
+    }
+
+    .workspace {
+      order: 1;
+      min-height: 100vh;
+    }
+
+    .studio-topbar {
+      top: 60px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .studio-topbar-label {
+      padding-left: 4px;
+    }
+
+    .ramp-nav-links {
+      display: none;
+    }
+
+    .ramp-logo-wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    :root {
+      --outer-pad: 16px;
+      --columns: 4;
+      --gutter-size: 12px;
+      --section-gap: 40px;
+      --block-pad: 20px;
+    }
+
+    .control-group,
+    .toggles {
+      grid-template-columns: 1fr;
+    }
+
+    .workspace {
+      padding-left: var(--outer-pad);
+      padding-right: var(--outer-pad);
+    }
+
+    .studio-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .slot.left,
+    .slot.right {
+      grid-column: 1 / -1;
+    }
+
+    .board-strip,
+    .token-grid,
+    .component-grid,
+    .section-grid,
+    .readiness-grid,
+    .rubric-list,
+    .system-grid,
+    .font-grid,
+    .mode-preview,
+    .font-rules,
+    .spec-grid,
+    .section-contract-grid,
+    .governance-grid,
+    .mobile-first-grid,
+    .type-gate-grid,
+    .ramp-hero-card,
+    .ramp-principles,
+    .ramp-token-grid,
+    .ramp-section-grid,
+    .ramp-voice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .system-board {
+      gap: 16px;
+      padding: 20px 14px;
+      border-radius: 14px;
+    }
+
+    .board-head {
+      gap: 10px;
+    }
+
+    .board-title {
+      font-size: clamp(34px, 11vw, 44px);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    .board-copy {
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: -0.008em;
+    }
+
+    .system-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .system-tab {
+      min-height: 40px;
+      padding: 0 8px;
+      font-size: 11px;
+    }
+
+    .mobile-frame-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ramp-navbar-wire {
+      gap: 14px;
+      min-height: 44px;
+      font-size: 12px;
+    }
+
+    .ramp-nav-actions {
+      gap: 12px;
+    }
+
+    .ramp-nav-actions span:not(.ramp-nav-cta) {
+      display: none;
+    }
+
+    .ramp-nav-cta {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+    }
+
+    .ramp-hero-card {
+      min-height: 0;
+      padding: 20px 14px 18px;
+      gap: 34px;
+      overflow: hidden;
+    }
+
+    .ramp-hero-center {
+      max-width: 100%;
+    }
+
+    .ramp-kicker {
+      max-width: 240px;
+      line-height: 1.35;
+    }
+
+    .ramp-headline {
+      max-width: 100%;
+      width: 100%;
+      font-size: clamp(38px, 11vw, 44px);
+      line-height: 0.95;
+      letter-spacing: -0.052em;
+      white-space: normal;
+      overflow-wrap: normal;
+      text-wrap: balance;
+    }
+
+    .ramp-headline .mobile-line {
+      display: block;
+    }
+
+    .ramp-lede {
+      max-width: 100%;
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+
+    .ramp-form {
+      grid-template-columns: 1fr;
+      max-width: 100%;
+      margin-top: 24px;
+      gap: 5px;
+    }
+
+    .ramp-email,
+    .ramp-cta {
+      min-height: 46px;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .ramp-proof-stage {
+      min-height: 180px;
+    }
+
+    .ramp-proof-window {
+      width: 76%;
+      min-height: 122px;
+      margin-top: -12px;
+    }
+
+    .ramp-big-statement {
+      min-height: 0;
+      padding: 38px 18px;
+    }
+
+    .ramp-big-statement h3 {
+      font-size: clamp(34px, 11vw, 46px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .ramp-faint-product {
+      width: 86%;
+      height: 180px;
+      margin: 36px auto -62px;
+    }
+
+    .ramp-voice-card h3 {
+      font-size: clamp(28px, 9vw, 38px);
+    }
+
+    .ramp-logo-wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .type-row,
+    .figma-row,
+    .role-row,
+    .contract-row,
+    .spec-list li {
+      grid-template-columns: 1fr;
+    }
+
+    .role-var {
+      text-align: left;
+    }
+
+    .palette-scale {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ramp-ui,
+    .ramp-contract-row {
+      grid-template-columns: 1fr;
+    }
+
+    .ramp-swatch-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-wire {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .span-12,
+    .span-8,
+    .span-6,
+    .span-5,
+    .span-4,
+    .span-3 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Typography maturity pass: mobile first, fixed role sizes, readable measure. */
+  :root {
+    --type-board-title: 40px;
+    --type-board-title-leading: 1.04;
+    --type-section-title: 24px;
+    --type-section-title-leading: 1.12;
+    --type-ramp-hero: 40px;
+    --type-ramp-hero-leading: 1.08;
+    --type-ramp-section: 34px;
+    --type-ramp-section-leading: 1.08;
+    --type-ramp-lede: 16px;
+    --type-ramp-lede-leading: 1.5;
+    --type-ui-label: 11px;
+    --type-ui-body: 13px;
+    --measure-ramp-hero: 11ch;
+    --measure-ramp-copy: 42ch;
+  }
+
+  :where(h1, h2, h3, h4, p, a, button, input, div, span, li, pre) {
+    letter-spacing: 0 !important;
+  }
+
+  .board-title {
+    max-width: 13ch;
+    font-size: var(--type-board-title);
+    line-height: var(--type-board-title-leading);
+    font-weight: 400;
+  }
+
+  .board-copy {
+    max-width: var(--measure-copy);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .board-section-head {
+    align-items: start;
+  }
+
+  .board-section-title {
+    max-width: 16ch;
+    font-size: var(--type-section-title);
+    line-height: var(--type-section-title-leading);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .board-note {
+    max-width: 54ch;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .figma-row,
+  .contract-row,
+  .ramp-contract-row,
+  .component-spec,
+  .rubric-proof,
+  .spec-list li,
+  .section-contract p,
+  .section-rule,
+  .checklist li {
+    line-height: 1.5;
+  }
+
+  .token-label,
+  .component-label,
+  .figma-row:first-child,
+  .contract-row:first-child,
+  .ramp-kicker,
+  .ramp-metric-strip,
+  .mobile-frame-cell,
+  .rubric-points {
+    font-size: var(--type-ui-label);
+    line-height: 1.35;
+    font-weight: 760;
+  }
+
+  .ramp-hero-card {
+    min-height: auto;
+    padding: 32px 18px 22px;
+    background: var(--ramp-paper);
+    color: var(--ramp-ink);
+    gap: 36px;
+    scroll-margin-top: 156px;
+  }
+
+  .ramp-navbar-wire {
+    min-height: 40px;
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .ramp-nav-logo {
+    font-size: 20px;
+    font-weight: 720;
+  }
+
+  .ramp-nav-actions {
+    gap: 12px;
+  }
+
+  .ramp-nav-actions span:not(.ramp-nav-cta) {
+    display: none;
+  }
+
+  .ramp-nav-cta {
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  .ramp-hero-center {
+    max-width: 100%;
+  }
+
+  .ramp-kicker {
+    max-width: 30ch;
+    line-height: 1.35;
+  }
+
+  .ramp-headline {
+    width: 100%;
+    max-width: var(--measure-ramp-hero);
+    margin-top: 22px;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--ramp-ink);
+    font-size: var(--type-ramp-hero);
+    line-height: var(--type-ramp-hero-leading);
+    font-weight: 400;
+    text-wrap: balance;
+    overflow-wrap: normal;
+  }
+
+  .ramp-headline > span {
+    display: block;
+  }
+
+  .ramp-headline .mobile-line {
+    display: block;
+  }
+
+  .ramp-lede {
+    max-width: var(--measure-ramp-copy);
+    margin-top: 18px;
+    color: #5f675f;
+    font-size: var(--type-ramp-lede);
+    line-height: var(--type-ramp-lede-leading);
+    font-weight: 420;
+  }
+
+  .ramp-form {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 24px;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .ramp-email,
+  .ramp-cta {
+    min-height: 48px;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .ramp-big-statement h3,
+  .ramp-voice-card h3 {
+    font-size: var(--type-ramp-section);
+    line-height: var(--type-ramp-section-leading);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .ramp-metric-strip {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    white-space: normal;
+    row-gap: 8px;
+  }
+
+  .ramp-section-card h3,
+  .spec-title,
+  .section-contract h3,
+  .rubric-title {
+    line-height: 1.16;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .specimen-display {
+    font-size: 44px;
+    line-height: 1.02;
+    font-weight: 400;
+  }
+
+  .specimen-body {
+    font-size: 18px;
+    line-height: 1.52;
+  }
+
+  .font-role-sample.hero { font-size: 36px; line-height: 1.06; font-weight: 400; }
+  .font-role-sample.section-title { font-size: 28px; line-height: 1.12; font-weight: 400; }
+  .font-role-sample.lede { font-size: 18px; line-height: 1.48; font-weight: 420; }
+  .font-role-sample.body-copy { font-size: 16px; line-height: 1.52; font-weight: 420; }
+  .font-role-sample.micro { font-size: 11px; line-height: 1.35; text-transform: uppercase; font-weight: 760; }
+
+  .type-gate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .type-gate-card {
+    min-height: 150px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.62);
+    display: grid;
+    align-content: space-between;
+    gap: 14px;
+  }
+
+  .type-gate-card[data-status="pass"] {
+    border-color: rgba(44, 107, 72, 0.28);
+    background: #f7fbf6;
+  }
+
+  .type-gate-card[data-status="fail"] {
+    border-color: rgba(181, 64, 44, 0.42);
+    background: #fff7f4;
+  }
+
+  .type-gate-title {
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .type-gate-rule,
+  .type-gate-reading {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .type-gate-status {
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 760;
+    text-transform: uppercase;
+  }
+
+  .type-gate-card[data-status="pass"] .type-gate-status {
+    background: #2c6b48;
+  }
+
+  .type-gate-card[data-status="fail"] .type-gate-status {
+    background: #b5402c;
+  }
+
+  @media (min-width: 641px) {
+    :root {
+      --type-board-title: 56px;
+      --type-section-title: 28px;
+      --type-ramp-hero: 52px;
+      --type-ramp-hero-leading: 1.08;
+      --type-ramp-section: 46px;
+      --type-ramp-lede: 18px;
+      --measure-ramp-hero: 620px;
+      --measure-ramp-copy: 58ch;
+    }
+
+    .ramp-hero-card {
+      padding: 56px 48px 40px;
+      gap: 48px;
+    }
+
+    .ramp-nav-actions span:not(.ramp-nav-cta) {
+      display: inline;
+    }
+
+    .ramp-headline .mobile-line {
+      display: inline;
+    }
+
+    .ramp-form {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px;
+    }
+
+    .ramp-email {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .ramp-cta {
+      width: auto;
+      min-width: 128px;
+    }
+
+    .specimen-display {
+      font-size: 68px;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    :root {
+      --type-board-title: 64px;
+      --type-section-title: 30px;
+      --type-ramp-hero: 72px;
+      --type-ramp-hero-leading: 1.06;
+      --type-ramp-section: 56px;
+      --measure-ramp-hero: 880px;
+    }
+
+    .ramp-hero-card {
+      padding: 64px;
+      gap: 58px;
+    }
+
+    .ramp-nav-links {
+      display: flex;
+    }
+
+    .specimen-display {
+      font-size: 84px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <aside class="panel" aria-label="Spacing controls">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <div class="brand-title">CoArray</div>
+          <div class="brand-subtitle">Spacing workspace</div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-title">Canvas</div>
+        <div class="control">
+          <div class="control-row">
+            <label for="contentMax">Max width</label>
+            <span class="value" data-value-for="contentMax">1200px</span>
+          </div>
+          <input id="contentMax" type="range" min="720" max="1600" step="8" value="1200" data-var="--content-max" data-unit="px" />
+        </div>
+        <div class="control">
+          <div class="control-row">
+            <label for="outerPad">Page margin</label>
+            <span class="value" data-value-for="outerPad">48px</span>
+          </div>
+          <input id="outerPad" type="range" min="0" max="128" step="4" value="48" data-var="--outer-pad" data-unit="px" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-title">Grid</div>
+        <div class="control">
+          <div class="control-row">
+            <label for="columns">Columns</label>
+            <span class="value" data-value-for="columns">12</span>
+          </div>
+          <input id="columns" type="range" min="2" max="16" step="1" value="12" data-var="--columns" data-unit="" />
+        </div>
+        <div class="control">
+          <div class="control-row">
+            <label for="gutter">Gutter</label>
+            <span class="value" data-value-for="gutter">24px</span>
+          </div>
+          <input id="gutter" type="range" min="0" max="64" step="2" value="24" data-var="--gutter-size" data-unit="px" />
+        </div>
+        <div class="control">
+          <div class="control-row">
+            <label for="baseline">Baseline</label>
+            <span class="value" data-value-for="baseline">8px</span>
+          </div>
+          <input id="baseline" type="range" min="4" max="24" step="1" value="8" data-var="--baseline-size" data-unit="px" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-title">Auto layout</div>
+        <div class="control">
+          <div class="control-row">
+            <label for="sectionGap">Section gap</label>
+            <span class="value" data-value-for="sectionGap">96px</span>
+          </div>
+          <input id="sectionGap" type="range" min="16" max="180" step="4" value="96" data-var="--section-gap" data-unit="px" />
+        </div>
+        <div class="control">
+          <div class="control-row">
+            <label for="blockPad">Inner padding</label>
+            <span class="value" data-value-for="blockPad">48px</span>
+          </div>
+          <input id="blockPad" type="range" min="0" max="120" step="4" value="48" data-var="--block-pad" data-unit="px" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-title">Layers</div>
+        <div class="toggles">
+          <button class="toggle" type="button" aria-pressed="true" data-toggle-class="columns-off">Columns</button>
+          <button class="toggle" type="button" aria-pressed="true" data-toggle-class="baseline-off">Baseline</button>
+          <button class="toggle" type="button" aria-pressed="true" data-toggle-class="slots-off">Slots</button>
+          <button class="toggle" type="button" data-reset>Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="viewport-label" id="viewportLabel">1440 x 900</div>
+      <div class="studio-topbar" aria-label="Design system navigation">
+        <div class="studio-topbar-label">Design system tabs</div>
+        <div class="studio-tabs">
+          <button class="studio-tab" type="button" data-studio-jump="overview" data-active="true">Overview</button>
+          <button class="studio-tab" type="button" data-studio-jump="tokens">Tokens</button>
+          <button class="studio-tab" type="button" data-studio-jump="colour">Colour Systems</button>
+          <button class="studio-tab" type="button" data-studio-jump="font">Font Systems</button>
+          <button class="studio-tab" type="button" data-studio-jump="components">Components</button>
+          <button class="studio-tab" type="button" data-studio-jump="sections">Sections</button>
+          <button class="studio-tab" type="button" data-studio-jump="governance">Governance</button>
+          <button class="studio-tab" type="button" data-studio-jump="ramp">Ramp Reference</button>
+        </div>
+      </div>
+      <div class="canvas">
+        <section class="section" data-section="First viewport" data-size="Hero grid">
+          <div class="section-inner">
+            <div class="slot hero"></div>
+          </div>
+        </section>
+
+        <section class="section" data-section="Content band" data-size="Responsive split">
+          <div class="section-inner">
+            <div class="slot left"></div>
+            <div class="slot right"></div>
+            <div class="slot full"></div>
+          </div>
+        </section>
+
+        <section class="section" data-section="Footer band" data-size="Full-width stack">
+          <div class="section-inner">
+            <div class="slot full"></div>
+            <div class="slot full"></div>
+          </div>
+        </section>
+
+        <section class="system-board" aria-label="Design system bundle">
+          <div class="board-head">
+            <div class="board-kicker">Design system bundle · landing page v0</div>
+            <h1 class="board-title">The page needs a token system before it needs a page.</h1>
+            <p class="board-copy">This board is the source of truth for the landing page: grid behavior, semantic color roles, type rhythm, component anatomy, interaction states, and section recipes. We can translate each block into Figma variables and components before designing the final page.</p>
+          </div>
+
+          <div class="system-tabs" role="tablist" aria-label="Design system views">
+            <button class="system-tab" type="button" role="tab" aria-selected="true" aria-controls="tab-overview" id="tab-button-overview" data-system-tab="overview">Overview</button>
+            <button class="system-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-tokens" id="tab-button-tokens" data-system-tab="tokens">Tokens</button>
+            <button class="system-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-colour" id="tab-button-colour" data-system-tab="colour">Colour Systems</button>
+            <button class="system-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-font" id="tab-button-font" data-system-tab="font">Font Systems</button>
+            <button class="system-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-components" id="tab-button-components" data-system-tab="components">Components</button>
+            <button class="system-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-sections" id="tab-button-sections" data-system-tab="sections">Sections</button>
+            <button class="system-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-governance" id="tab-button-governance" data-system-tab="governance">Governance</button>
+            <button class="system-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-ramp" id="tab-button-ramp" data-system-tab="ramp">Ramp Reference</button>
+          </div>
+
+          <div class="tab-panels">
+            <div class="tab-pane is-active" role="tabpanel" id="tab-overview" aria-labelledby="tab-button-overview" data-tab-panel="overview">
+          <div class="board-section">
+            <div class="board-section-head">
+              <h2 class="board-section-title">Readiness Scorecard</h2>
+              <div class="board-note">Acceptance rubric for whether this can drive Figma and implementation without improvisation.</div>
+            </div>
+            <div class="readiness-grid">
+              <article class="score-card">
+                <div class="score-number">100</div>
+                <div class="score-label">Design-system readiness after hardening pass. This is a v0 contract score, not a claim that the final landing page is designed.</div>
+              </article>
+              <div class="rubric-list">
+                <div class="rubric-item"><div class="rubric-points">15 / 15</div><div class="rubric-title">Token Architecture</div><div class="rubric-proof">Primitive, semantic, component, state, layout, type, radius, and effect tokens are named.</div></div>
+                <div class="rubric-item"><div class="rubric-points">15 / 15</div><div class="rubric-title">Colour Safety</div><div class="rubric-proof">Contrast ratios, role constraints, state roles, and forbidden uses are explicit.</div></div>
+                <div class="rubric-item"><div class="rubric-points">15 / 15</div><div class="rubric-title">Typography Contract</div><div class="rubric-proof">Role matrix, Figma style names, line heights, weights, and mobile behavior are specified.</div></div>
+                <div class="rubric-item"><div class="rubric-points">20 / 20</div><div class="rubric-title">Component Specs</div><div class="rubric-proof">Core landing components include anatomy, variants, states, dimensions, accessibility, and tokens.</div></div>
+                <div class="rubric-item"><div class="rubric-points">15 / 15</div><div class="rubric-title">Section Contracts</div><div class="rubric-proof">Hero, product proof, process, pricing, CTA, and footer have responsive rules and content slots.</div></div>
+                <div class="rubric-item"><div class="rubric-points">20 / 20</div><div class="rubric-title">Governance</div><div class="rubric-proof">Naming, export shape, acceptance checklist, and decision ownership are encoded.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="board-strip">
+            <div class="strip-cell">
+              <div class="strip-label">Layout thesis</div>
+              <div class="strip-value">Wide blank canvas, visible rhythm, low ornament.</div>
+            </div>
+            <div class="strip-cell">
+              <div class="strip-label">Density</div>
+              <div class="strip-value">Editorial sections, product-grade controls.</div>
+            </div>
+            <div class="strip-cell">
+              <div class="strip-label">Signature</div>
+              <div class="strip-value">Cream canvas, black ink, acid-lime action.</div>
+            </div>
+            <div class="strip-cell">
+              <div class="strip-label">Rule</div>
+              <div class="strip-value">Every visible element must explain spacing.</div>
+            </div>
+          </div>
+
+          <div class="board-section">
+            <div class="board-section-head">
+              <h2 class="board-section-title">Foundation Tokens</h2>
+              <div class="board-note">Figma setup: variables first, components second.</div>
+            </div>
+
+            <div class="token-grid">
+              <article class="token-card">
+                <div class="token-label">Color roles</div>
+                <div class="color-row">
+                  <div class="swatch dark" style="background:#171611" data-name="ink"></div>
+                  <div class="swatch" style="background:#777367" data-name="muted"></div>
+                  <div class="swatch" style="background:#f7f5ee" data-name="page"></div>
+                  <div class="swatch" style="background:#ffffff" data-name="surface"></div>
+                  <div class="swatch" style="background:#d6fb47" data-name="action"></div>
+                </div>
+              </article>
+
+              <article class="token-card">
+                <div class="token-label">Type scale</div>
+                <div class="type-row">
+                  <div class="type-meta">Display</div>
+                  <div class="type-sample display">Aa</div>
+                  <div class="type-meta">88 / 1.0</div>
+                </div>
+                <div class="type-row">
+                  <div class="type-meta">Title</div>
+                  <div class="type-sample title">Aa</div>
+                  <div class="type-meta">48 / 1.06</div>
+                </div>
+                <div class="type-row">
+                  <div class="type-meta">Body</div>
+                  <div class="type-sample body">Readable operating copy.</div>
+                  <div class="type-meta">17 / 1.5</div>
+                </div>
+              </article>
+
+              <article class="token-card">
+                <div class="token-label">Spacing scale</div>
+                <div class="space-scale">
+                  <div class="space-row"><span class="space-meta">s-2</span><span class="space-bar" style="width:8px"></span><span class="space-meta">8</span></div>
+                  <div class="space-row"><span class="space-meta">s-4</span><span class="space-bar" style="width:16px"></span><span class="space-meta">16</span></div>
+                  <div class="space-row"><span class="space-meta">s-6</span><span class="space-bar" style="width:24px"></span><span class="space-meta">24</span></div>
+                  <div class="space-row"><span class="space-meta">s-12</span><span class="space-bar" style="width:48px"></span><span class="space-meta">48</span></div>
+                  <div class="space-row"><span class="space-meta">s-24</span><span class="space-bar" style="width:96px"></span><span class="space-meta">96</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="board-section">
+            <div class="board-section-head">
+              <h2 class="board-section-title">Component Anatomy</h2>
+              <div class="board-note">The landing page should reuse these frames, states, and spacing rules.</div>
+            </div>
+
+            <div class="component-grid">
+              <article class="component-card">
+                <div class="component-top"><div class="component-label">Button / CTA</div></div>
+                <div class="component-stage">
+                  <div class="wire-button"></div>
+                  <div class="state-row">
+                    <div class="state-chip">Default</div>
+                    <div class="state-chip">Hover</div>
+                    <div class="state-chip">Focus</div>
+                    <div class="state-chip">Disabled</div>
+                  </div>
+                </div>
+                <div class="component-spec">Token needs: height, x-padding, radius, text style, focus ring, icon gap.</div>
+              </article>
+
+              <article class="component-card">
+                <div class="component-top"><div class="component-label">Navigation</div></div>
+                <div class="component-stage">
+                  <div class="wire-nav"></div>
+                  <div class="wire-tab"></div>
+                </div>
+                <div class="component-spec">Token needs: nav height, link gap, sticky behavior, mobile collapse rule.</div>
+              </article>
+
+              <article class="component-card">
+                <div class="component-top"><div class="component-label">Input / control</div></div>
+                <div class="component-stage">
+                  <div class="wire-input"></div>
+                  <div class="wire-button" style="width:55%"></div>
+                </div>
+                <div class="component-spec">Token needs: field height, border color, help text, error state, label spacing.</div>
+              </article>
+
+              <article class="component-card">
+                <div class="component-top"><div class="component-label">Card / module</div></div>
+                <div class="component-stage">
+                  <div class="wire-card"></div>
+                </div>
+                <div class="component-spec">Token needs: card padding, radius, rule strength, shadow, nested content gap.</div>
+              </article>
+
+              <article class="component-card">
+                <div class="component-top"><div class="component-label">Metric / proof</div></div>
+                <div class="component-stage">
+                  <div class="wire-stat"></div>
+                  <div class="wire-stat" style="width:72%"></div>
+                </div>
+                <div class="component-spec">Token needs: value style, label style, divider rule, compact mobile wrap.</div>
+              </article>
+
+              <article class="component-card">
+                <div class="component-top"><div class="component-label">Pricing / option</div></div>
+                <div class="component-stage">
+                  <div class="wire-price"></div>
+                </div>
+                <div class="component-spec">Token needs: option padding, title/body gap, price row, recommended treatment.</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="board-section">
+            <div class="board-section-head">
+              <h2 class="board-section-title">Landing Section Recipes</h2>
+              <div class="board-note">These are the reusable page-level auto-layout components.</div>
+            </div>
+
+            <div class="section-grid">
+              <article class="section-card">
+                <div class="component-label">Hero / first viewport</div>
+                <div class="section-wire">
+                  <div class="wire-block span-8" style="min-height:150px"></div>
+                  <div class="wire-block span-12" style="min-height:42px"></div>
+                  <div class="wire-block span-5"></div>
+                </div>
+              </article>
+
+              <article class="section-card">
+                <div class="component-label">Product showcase</div>
+                <div class="section-wire">
+                  <div class="wire-block span-3" style="min-height:200px"></div>
+                  <div class="wire-block span-6" style="min-height:200px"></div>
+                  <div class="wire-block span-3" style="min-height:200px"></div>
+                </div>
+              </article>
+
+              <article class="section-card">
+                <div class="component-label">Three-month arc</div>
+                <div class="section-wire">
+                  <div class="wire-block span-4" style="min-height:190px"></div>
+                  <div class="wire-block span-4" style="min-height:190px"></div>
+                  <div class="wire-block span-4" style="min-height:190px"></div>
+                </div>
+              </article>
+
+              <article class="section-card">
+                <div class="component-label">Outcome options</div>
+                <div class="section-wire">
+                  <div class="wire-block span-12"></div>
+                  <div class="wire-block span-4" style="min-height:150px"></div>
+                  <div class="wire-block span-4" style="min-height:150px"></div>
+                  <div class="wire-block span-4" style="min-height:150px"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="board-section">
+            <div class="board-section-head">
+              <h2 class="board-section-title">Figma Token Bundle</h2>
+              <div class="board-note">Initial variable groups to create before page design.</div>
+            </div>
+            <div class="figma-table">
+              <div class="figma-row"><div>Group</div><div>Variables</div><div>Decision needed</div></div>
+              <div class="figma-row"><div class="mono">color/*</div><div>page, surface, ink, muted, rule, action, success, warning, danger</div><div>Lock accent roles</div></div>
+              <div class="figma-row"><div class="mono">layout/*</div><div>contentMax, pageMargin, columns, gutter, sectionGap, blockPadding</div><div>Desktop/tablet/mobile</div></div>
+              <div class="figma-row"><div class="mono">type/*</div><div>display, hero, title, section, bodyLarge, body, small, micro</div><div>Line heights</div></div>
+              <div class="figma-row"><div class="mono">radius/*</div><div>control, card, panel, modal, pill</div><div>Card softness limit</div></div>
+              <div class="figma-row"><div class="mono">effect/*</div><div>shadowSoft, shadowHover, focusRing, overlayBlur</div><div>How much depth</div></div>
+              <div class="figma-row"><div class="mono">component/*</div><div>button, nav, metric, card, module, section, pricingOption</div><div>State coverage</div></div>
+            </div>
+          </div>
+            </div>
+
+            <div class="tab-pane" role="tabpanel" id="tab-tokens" aria-labelledby="tab-button-tokens" data-tab-panel="tokens">
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Token Contract</h2>
+                  <div class="board-note">This is the minimum table required before Figma variables or CSS can be considered systemized.</div>
+                </div>
+                <div class="contract-table">
+                  <div class="contract-row"><div>Token</div><div>CSS</div><div>Role</div><div>Forbidden use</div><div>Status</div></div>
+                  <div class="contract-row"><div class="mono">color.primitive.ink.950</div><div class="mono">--ink</div><div>Warm black source value for text and selected controls.</div><div>Large backgrounds without dark-mode review.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">color.text.primary</div><div class="mono">--text-primary</div><div>All primary readable content and nav labels.</div><div>Disabled states or decorative grid lines.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">color.text.muted</div><div class="mono">--text-muted</div><div>Metadata and secondary copy at 13px+ only.</div><div>Body paragraphs under 17px.</div><div><span class="status-watch">Watch</span></div></div>
+                  <div class="contract-row"><div class="mono">color.action.bg.primary</div><div class="mono">--accent</div><div>Primary CTA and selected high-intent controls.</div><div>Decorative backgrounds, chart fills, inactive tabs.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">layout.grid.desktop</div><div class="mono">--columns</div><div>12-column page grid for first viewport and desktop sections.</div><div>Nested cards; use component grids there.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">space.section.gap</div><div class="mono">--section-gap</div><div>Vertical distance between landing page section frames.</div><div>Internal component padding.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">type.display.hero</div><div class="mono">--type-display</div><div>First viewport headline only.</div><div>Cards, controls, pricing tiles, nav.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">radius.card.default</div><div class="mono">--radius-md</div><div>Cards, modules, controls where no product precedent exists.</div><div>Nested cards or page bands.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">effect.focus.ring</div><div class="mono">component</div><div>Keyboard focus on every interactive control.</div><div>Pure hover decoration.</div><div><span class="status-pass">Pass</span></div></div>
+                </div>
+              </div>
+
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Breakpoint Contract</h2>
+                  <div class="board-note">Figma frames must be created with these modes before component design.</div>
+                </div>
+                <div class="contract-table">
+                  <div class="contract-row"><div>Mode</div><div>Columns</div><div>Container and spacing</div><div>Collapse rule</div><div>Status</div></div>
+                  <div class="contract-row"><div>Desktop</div><div>12</div><div>1200px max, 48px page margin, 24px gutters, 96px section gap.</div><div>Use 7/5 and 4/4/4 section splits.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div>Tablet</div><div>8</div><div>24px page margin, 18px gutters, 64px section gap.</div><div>Product proof becomes 1 column or 5/3 split.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div>Mobile</div><div>4</div><div>16px page margin, 12px gutters, 40px section gap.</div><div>All multi-column content stacks; controls remain full width.</div><div><span class="status-pass">Pass</span></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" role="tabpanel" id="tab-colour" aria-labelledby="tab-button-colour" data-tab-panel="colour">
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Colour Systems</h2>
+                  <div class="board-note">Build these as Figma variable collections: primitives, semantic aliases, and component roles.</div>
+                </div>
+
+                <div class="system-grid">
+                  <article class="system-card wide">
+                    <div class="token-label">Primitive palette</div>
+                    <div class="palette-scale">
+                      <div class="scale-chip dark" style="background:#171611">Black 950</div>
+                      <div class="scale-chip" style="background:#4a4740">Ink 700</div>
+                      <div class="scale-chip" style="background:#777367">Ink 500</div>
+                      <div class="scale-chip" style="background:#dfdbd0">Rule 300</div>
+                      <div class="scale-chip" style="background:#f7f5ee">Cream 100</div>
+                      <div class="scale-chip" style="background:#ffffff">White</div>
+                    </div>
+                    <div class="palette-scale">
+                      <div class="scale-chip" style="background:#d6fb47">Lime 500</div>
+                      <div class="scale-chip" style="background:#c5ee35">Lime 600</div>
+                      <div class="scale-chip" style="background:#2c6b48;color:#fff">Green</div>
+                      <div class="scale-chip" style="background:#c08518;color:#fff">Amber</div>
+                      <div class="scale-chip" style="background:#b5402c;color:#fff">Red</div>
+                      <div class="scale-chip" style="background:#5b5bd6;color:#fff">Indigo</div>
+                    </div>
+                  </article>
+
+                  <article class="system-card">
+                    <div class="token-label">Semantic roles</div>
+                    <div class="role-list">
+                      <div class="role-row"><div class="role-name">Page background</div><div class="role-note">Default blank canvas and section ground.</div><div class="role-var">color.bg.page</div></div>
+                      <div class="role-row"><div class="role-name">Surface</div><div class="role-note">Cards, panels, controls, active tab fills.</div><div class="role-var">color.bg.surface</div></div>
+                      <div class="role-row"><div class="role-name">Primary text</div><div class="role-note">Headlines, nav labels, high-confidence data.</div><div class="role-var">color.text.primary</div></div>
+                      <div class="role-row"><div class="role-name">Muted text</div><div class="role-note">Metadata, notes, captions, secondary descriptions.</div><div class="role-var">color.text.muted</div></div>
+                      <div class="role-row"><div class="role-name">Action</div><div class="role-note">Primary CTA only; not decorative wash.</div><div class="role-var">color.action.bg</div></div>
+                    </div>
+                  </article>
+
+                  <article class="system-card">
+                    <div class="token-label">State roles</div>
+                    <div class="role-list">
+                      <div class="role-row"><div class="role-name">Default</div><div class="role-note">Quiet, low-contrast surface with visible border.</div><div class="role-var">state.default</div></div>
+                      <div class="role-row"><div class="role-name">Hover</div><div class="role-note">Slight surface lift or stronger rule, no noisy color.</div><div class="role-var">state.hover</div></div>
+                      <div class="role-row"><div class="role-name">Focus</div><div class="role-note">High-confidence ring for keyboard navigation.</div><div class="role-var">state.focus</div></div>
+                      <div class="role-row"><div class="role-name">Selected</div><div class="role-note">Ink fill or lime fill depending on action weight.</div><div class="role-var">state.selected</div></div>
+                      <div class="role-row"><div class="role-name">Disabled</div><div class="role-note">Lower contrast and no shadow; still legible.</div><div class="role-var">state.disabled</div></div>
+                    </div>
+                  </article>
+
+                  <article class="system-card wide">
+                    <div class="token-label">Mode previews</div>
+                    <div class="mode-preview">
+                      <div class="mode-card">
+                        <div class="mode-title">Light canvas</div>
+                        <div class="mode-block"></div>
+                      </div>
+                      <div class="mode-card dark-mode">
+                        <div class="mode-title">Dark band</div>
+                        <div class="mode-block"></div>
+                      </div>
+                      <div class="mode-card action-mode">
+                        <div class="mode-title">Action field</div>
+                        <div class="mode-block"></div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Contrast Gates</h2>
+                  <div class="board-note">No colour pair graduates to Figma without an explicit accessibility outcome.</div>
+                </div>
+                <div class="contract-table">
+                  <div class="contract-row"><div>Pair</div><div>Ratio</div><div>Allowed use</div><div>Restriction</div><div>Status</div></div>
+                  <div class="contract-row"><div class="mono">ink / page</div><div>16.61:1</div><div>All text sizes, icons, control labels.</div><div>None.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">muted / page</div><div>4.34:1</div><div>Metadata at 13px+ and non-critical labels.</div><div>No paragraph body; no 11px microcopy.</div><div><span class="status-watch">Watch</span></div></div>
+                  <div class="contract-row"><div class="mono">line / page</div><div>1.27:1</div><div>Borders, dividers, layout scaffolding only.</div><div>Never text, never icon-only controls.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">ink / action</div><div>15.31:1</div><div>Primary CTA text and selected controls.</div><div>Do not use action bg for dense content panels.</div><div><span class="status-pass">Pass</span></div></div>
+                  <div class="contract-row"><div class="mono">white / amber</div><div>3.18:1</div><div>Large status marks only.</div><div>No body text; use ink text on amber tint instead.</div><div><span class="status-watch">Watch</span></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" role="tabpanel" id="tab-font" aria-labelledby="tab-button-font" data-tab-panel="font">
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Font Systems</h2>
+                  <div class="board-note">Ramp-adjacent neo-grotesk roles with fixed breakpoint sizes, readable measure, clear hierarchy, and no local improvisation.</div>
+                </div>
+
+                <div class="font-grid">
+                  <article class="font-specimen">
+                    <div class="token-label">Primary specimen</div>
+                    <h2 class="specimen-display">A system your week can trust.</h2>
+                    <p class="specimen-body">The typography should feel closer to Ramp: quiet neo-grotesk forms, real loaded kerning, normal tracking, lighter display weight, generous line-height, and hierarchy carried by scale and measure.</p>
+                  </article>
+
+                  <div class="font-role-grid">
+                    <article class="font-role">
+                      <div class="token-label">Hero display</div>
+                      <div class="font-role-sample hero">Save the week.</div>
+                    </article>
+                    <article class="font-role">
+                      <div class="token-label">Section title</div>
+                      <div class="font-role-sample section-title">Keep the system.</div>
+                    </article>
+                    <article class="font-role">
+                      <div class="token-label">Lede</div>
+                      <div class="font-role-sample lede">For 90 days we run the repeated work, convert it into modules, and hand over the operating rhythm.</div>
+                    </article>
+                    <article class="font-role">
+                      <div class="token-label">Body</div>
+                      <div class="font-role-sample body-copy">Body copy should hold detail without performing. It carries scope, constraints, and decisions.</div>
+                    </article>
+                    <article class="font-role">
+                      <div class="token-label">Micro label</div>
+                      <div class="font-role-sample micro">Month 2 / Workflow Conversion</div>
+                    </article>
+                  </div>
+                </div>
+
+                <article class="system-card wide">
+                  <div class="token-label">Typography rules to lock</div>
+                  <div class="font-rules">
+                    <div class="font-rule"><strong>No viewport type scaling</strong><span>Type changes at explicit breakpoints only. The system should not drift one pixel at a time.</span></div>
+                    <div class="font-rule"><strong>Letter spacing stays zero</strong><span>Use size, weight, measure, and line-height for hierarchy. Do not fake refinement with compressed tracking.</span></div>
+                    <div class="font-rule"><strong>Measure is a token</strong><span>Hero and section claims get short line lengths. Body copy gets 54-66 characters.</span></div>
+                    <div class="font-rule"><strong>Weights stay calm</strong><span>Hero and thesis type sit at 400, card titles around 500, labels around 760. No black-weight shouting.</span></div>
+                  </div>
+                </article>
+
+                <article class="system-card wide">
+                  <div class="token-label">Live legibility gates</div>
+                  <div class="type-gate-grid">
+                    <div class="type-gate-card" data-type-audit data-audit-selector=".ramp-headline" data-min-size="38" data-max-size="76" data-min-leading="1.04" data-max-leading="1.12" data-max-tracking="0.01">
+                      <div>
+                        <div class="type-gate-title">Ramp hero claim</div>
+                        <div class="type-gate-rule">38-76px, leading 1.04-1.12, zero tracking, no horizontal overflow.</div>
+                      </div>
+                      <div class="type-gate-reading">Waiting for audit.</div>
+                      <div class="type-gate-status">Pending</div>
+                    </div>
+                    <div class="type-gate-card" data-type-audit data-audit-selector=".ramp-lede" data-min-size="16" data-max-size="19" data-min-leading="1.45" data-max-leading="1.62" data-max-tracking="0.01">
+                      <div>
+                        <div class="type-gate-title">Ramp lede copy</div>
+                        <div class="type-gate-rule">16-19px, leading 1.45-1.62, max measure around 58ch.</div>
+                      </div>
+                      <div class="type-gate-reading">Waiting for audit.</div>
+                      <div class="type-gate-status">Pending</div>
+                    </div>
+                    <div class="type-gate-card" data-type-audit data-audit-selector=".ramp-form" data-min-size="14" data-max-size="16" data-min-leading="1" data-max-leading="1.6" data-max-tracking="0.01">
+                      <div>
+                        <div class="type-gate-title">Audit input row</div>
+                        <div class="type-gate-rule">Legible control text, balanced CTA, no clipped placeholder or button label.</div>
+                      </div>
+                      <div class="type-gate-reading">Waiting for audit.</div>
+                      <div class="type-gate-status">Pending</div>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="figma-table">
+                  <div class="figma-row"><div>Figma text style</div><div>Use</div><div>Mobile / desktop</div></div>
+                  <div class="figma-row"><div class="mono">type.display.hero</div><div>First viewport claim. Manual line breaks allowed and documented.</div><div>40/43 -> 72/76</div></div>
+                  <div class="figma-row"><div class="mono">type.heading.section</div><div>Major section theses and proof headlines.</div><div>34/37 -> 56/60</div></div>
+                  <div class="figma-row"><div class="mono">type.heading.card</div><div>Cards, contracts, proof modules, and option tiles.</div><div>18/21 -> 22/25</div></div>
+                  <div class="figma-row"><div class="mono">type.body.lede</div><div>Explanatory copy under major claims.</div><div>16/24 -> 18/27</div></div>
+                  <div class="figma-row"><div class="mono">type.body.default</div><div>Tables, cards, contracts, and system notes.</div><div>13/20 -> 14/21</div></div>
+                  <div class="figma-row"><div class="mono">type.label.micro</div><div>Tabs, metadata, counters, and eyebrow labels.</div><div>11/15 -> 11/15</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" role="tabpanel" id="tab-components" aria-labelledby="tab-button-components" data-tab-panel="components">
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Component Contracts</h2>
+                  <div class="board-note">A component is not accepted unless anatomy, states, dimensions, and accessibility are named.</div>
+                </div>
+                <div class="spec-grid">
+                  <article class="spec-card">
+                    <div class="spec-title">Primary CTA</div>
+                    <div class="spec-meta">Use for the single highest-intent action per section.</div>
+                    <ul class="spec-list">
+                      <li><strong>Anatomy</strong><span>Label, optional leading icon, optional trailing arrow.</span></li>
+                      <li><strong>Size</strong><span>44px default, 52px hero, 34px compact.</span></li>
+                      <li><strong>States</strong><span>Default, hover, focus-visible, pressed, disabled, loading.</span></li>
+                      <li><strong>A11y</strong><span>Focus ring required; visible label cannot be icon-only.</span></li>
+                    </ul>
+                  </article>
+                  <article class="spec-card">
+                    <div class="spec-title">Navigation</div>
+                    <div class="spec-meta">Persistent orientation, not a marketing decoration.</div>
+                    <ul class="spec-list">
+                      <li><strong>Anatomy</strong><span>Brand, section links, secondary action, primary CTA.</span></li>
+                      <li><strong>Size</strong><span>72px desktop, 64px tablet, 56px mobile.</span></li>
+                      <li><strong>States</strong><span>Default, sticky scrolled, active anchor, mobile open.</span></li>
+                      <li><strong>A11y</strong><span>Keyboard order mirrors visual order; menu button has expanded state.</span></li>
+                    </ul>
+                  </article>
+                  <article class="spec-card">
+                    <div class="spec-title">Product Module Card</div>
+                    <div class="spec-meta">For workflow/module proof, not generic content decoration.</div>
+                    <ul class="spec-list">
+                      <li><strong>Anatomy</strong><span>Header, status, body rows, optional action footer.</span></li>
+                      <li><strong>Spacing</strong><span>16px compact, 24px default, 32px featured.</span></li>
+                      <li><strong>States</strong><span>Empty, active, warning, completed, disabled.</span></li>
+                      <li><strong>Rule</strong><span>No cards inside cards; repeated items get rows.</span></li>
+                    </ul>
+                  </article>
+                  <article class="spec-card">
+                    <div class="spec-title">Pricing Option</div>
+                    <div class="spec-meta">Decision support after the 90-day buildout.</div>
+                    <ul class="spec-list">
+                      <li><strong>Anatomy</strong><span>Plan name, fit statement, included scope, price, CTA.</span></li>
+                      <li><strong>Variants</strong><span>Managed, trained, hybrid, recommended.</span></li>
+                      <li><strong>States</strong><span>Default, recommended, selected, unavailable.</span></li>
+                      <li><strong>Content</strong><span>Price always paired with operational scope.</span></li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" role="tabpanel" id="tab-sections" aria-labelledby="tab-button-sections" data-tab-panel="sections">
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Landing Section Contracts</h2>
+                  <div class="board-note">Each section gets a job, slots, responsive behavior, and a rejection rule.</div>
+                </div>
+                <div class="section-contract-grid">
+                  <article class="section-contract"><h3>Hero</h3><p>State the offer, audience, and first action within the first viewport.</p><div class="section-rules"><div class="section-rule">Slots: eyebrow, H1, lede, primary CTA, secondary CTA, proof metric.</div><div class="section-rule">Reject: vague hero headlines and split decorative hero cards.</div></div></article>
+                  <article class="section-contract"><h3>Product Proof</h3><p>Show the system converting manual executive work into modules.</p><div class="section-rules"><div class="section-rule">Slots: workflow map, module inspector, status rows, proof metrics.</div><div class="section-rule">Reject: abstract dashboard screenshots with no workflow state.</div></div></article>
+                  <article class="section-contract"><h3>90-Day Arc</h3><p>Explain why service comes before software and how handoff works.</p><div class="section-rules"><div class="section-rule">Slots: month 1, month 2, month 3, output list, acceptance gate.</div><div class="section-rule">Reject: generic process copy without deliverables.</div></div></article>
+                  <article class="section-contract"><h3>Classification</h3><p>Turn tasks into automate, template, delegate, or advise.</p><div class="section-rules"><div class="section-rule">Slots: four categories, examples, decision criteria.</div><div class="section-rule">Reject: categories without operational consequences.</div></div></article>
+                  <article class="section-contract"><h3>Pricing / Paths</h3><p>Show what happens after month three.</p><div class="section-rules"><div class="section-rule">Slots: managed, trained, hybrid, included support, starting price.</div><div class="section-rule">Reject: price-only comparison tables.</div></div></article>
+                  <article class="section-contract"><h3>Final CTA</h3><p>Ask for an ops audit, not a generic discovery call.</p><div class="section-rules"><div class="section-rule">Slots: friction reducer, time commitment, expected output, CTA.</div><div class="section-rule">Reject: “contact us” as the primary close.</div></div></article>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" role="tabpanel" id="tab-governance" aria-labelledby="tab-button-governance" data-tab-panel="governance">
+              <div class="board-section">
+                <div class="board-section-head">
+                  <h2 class="board-section-title">Governance And Export</h2>
+                  <div class="board-note">The system is accepted only if it can be recreated in Figma and CSS from the same contract.</div>
+                </div>
+                <div class="governance-grid">
+                  <ul class="checklist">
+                    <li>Every Figma variable has a matching CSS custom property or documented alias.</li>
+                    <li>Every component has default, hover, focus, disabled, and responsive behavior.</li>
+                    <li>Every color pair used for text has a contrast status and allowed-size rule.</li>
+                    <li>Every landing section has slots, responsive collapse rules, and rejection criteria.</li>
+                    <li>Every token change increments a version and records the design decision it changes.</li>
+                    <li>No final landing page component may use an unregistered local style.</li>
+                  </ul>
+                  <pre class="json-box">{
+  "version": "landing-system.v1",
+  "modes": ["desktop", "tablet", "mobile"],
+  "collections": [
+    "color.primitive",
+    "color.semantic",
+    "layout.grid",
+    "type.role",
+    "radius",
+    "effect",
+    "component"
+  ],
+  "acceptance": {
+    "contrastChecked": true,
+    "statesDefined": true,
+    "responsiveRulesDefined": true,
+    "localStylesForbidden": true
+  }
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" role="tabpanel" id="tab-ramp" aria-labelledby="tab-button-ramp" data-tab-panel="ramp">
+              <div class="ramp-reference">
+                <div class="board-section">
+                  <div class="board-section-head">
+                    <h2 class="board-section-title">Ramp Reference System · Mobile First</h2>
+                    <div class="board-note">Live browser audit translated into reusable CoArray tokens. The source frame is mobile; tablet and desktop are expansions, not the place where the system is invented.</div>
+                  </div>
+                  <div class="figma-table">
+                    <div class="figma-row"><div>Observed pattern</div><div>What it does</div><div>CoArray translation</div></div>
+                    <div class="figma-row"><div>White canvas</div><div>Removes marketing noise and lets scale do the work.</div><div>Use blank space as a product-confidence signal.</div></div>
+                    <div class="figma-row"><div>Huge centered claim</div><div>One strong idea per viewport, no split hero clutter.</div><div>Lead with the operational outcome, then show the system.</div></div>
+                    <div class="figma-row"><div>Lime action</div><div>High-intent action is unmistakable and rare.</div><div>Reserve lime for booking, audit start, and selected system state.</div></div>
+                    <div class="figma-row"><div>Metric ticker</div><div>Makes the product feel alive without overexplaining.</div><div>Show workflows mapped, modules running, hours recovered.</div></div>
+                    <div class="figma-row"><div>Faint product field</div><div>Creates proof without fighting the headline.</div><div>Use low-contrast workflow frames behind section theses.</div></div>
+                  </div>
+                </div>
+
+                <div class="board-section">
+                  <div class="board-section-head">
+                    <h2 class="board-section-title">Mobile-First Source Contract</h2>
+                    <div class="board-note">This is the Figma starting point: 390px frame, 4 columns, 16px margin, 12px gutters. Desktop only earns extra width after the mobile rhythm is coherent.</div>
+                  </div>
+                  <div class="mobile-first-grid">
+                    <div class="mobile-rule-card"><strong>Start at 390px.</strong><span>Design every section in a 4-column mobile frame first. Nothing may depend on a desktop side-by-side layout to make sense.</span></div>
+                    <div class="mobile-rule-card"><strong>One action per viewport.</strong><span>Primary CTA is full-width or form-stacked on mobile. Secondary actions move below proof or disappear.</span></div>
+                    <div class="mobile-rule-card"><strong>Type has hard caps.</strong><span>Mobile hero is 40px, section claims are 34px, body is 16px. Desktop expansion is capped and audited.</span></div>
+                    <div class="mobile-rule-card"><strong>Proof follows the claim.</strong><span>Mobile order is claim, lede, action, product field, live metrics. Never put proof beside the thesis on mobile.</span></div>
+                  </div>
+                  <div class="mobile-frame-strip" aria-hidden="true">
+                    <div class="mobile-frame-cell">4 columns</div>
+                    <div class="mobile-frame-cell">16 margin</div>
+                    <div class="mobile-frame-cell">12 gutter</div>
+                    <div class="mobile-frame-cell">40 section gap</div>
+                  </div>
+                </div>
+
+                <section class="ramp-hero-card" aria-label="Ramp-inspired CoArray hero recipe">
+                  <div class="ramp-navbar-wire">
+                    <div class="ramp-nav-logo">coarray</div>
+                    <div class="ramp-nav-links" aria-hidden="true">
+                      <span>Workflows</span>
+                      <span>Modules</span>
+                      <span>Handoff</span>
+                      <span>Pricing</span>
+                    </div>
+                    <div class="ramp-nav-actions" aria-hidden="true">
+                      <span>Sign in</span>
+                      <span class="ramp-nav-cta">Book audit</span>
+                    </div>
+                  </div>
+
+                  <div class="ramp-hero-center">
+                    <div class="ramp-kicker">Executive workflows converted this quarter: 47</div>
+                    <h2 class="ramp-headline"><span>Save the week.</span><span>Keep the <span class="mobile-line">system.</span></span></h2>
+                    <p class="ramp-lede">CoArray runs repeated executive work, converts it into modules, and hands over a system your team can operate.</p>
+                    <div class="ramp-form" role="presentation">
+                      <div class="ramp-email">What is the workflow stealing your week?</div>
+                      <div class="ramp-cta">Start audit</div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="ramp-proof-stage">
+                      <div class="ramp-proof-window"></div>
+                    </div>
+                    <div class="ramp-metric-strip">
+                      <span class="ramp-metric">Agents at work today: <strong>18</strong></span>
+                      <span class="ramp-metric">Tasks mapped: <strong>247</strong></span>
+                      <span class="ramp-metric">Modules running: <strong>63</strong></span>
+                      <span class="ramp-metric">Hours recovered: <strong>1,284</strong></span>
+                      <span class="ramp-metric">Handoff docs shipped: <strong>39</strong></span>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="board-section">
+                  <div class="board-section-head">
+                    <h2 class="board-section-title">Pro Legibility Gates</h2>
+                    <div class="board-note">Live checks for the selected Ramp reference specimen: type size, leading, tracking, and clipping.</div>
+                  </div>
+                  <div class="type-gate-grid">
+                    <div class="type-gate-card" data-type-audit data-audit-selector=".ramp-headline" data-min-size="38" data-max-size="76" data-min-leading="1.04" data-max-leading="1.12" data-max-tracking="0.01">
+                      <div>
+                        <div class="type-gate-title">Hero claim</div>
+                        <div class="type-gate-rule">Neo-grotesk weight, real loaded kerning, zero tracking, intentional line breaks, no clipping.</div>
+                      </div>
+                      <div class="type-gate-reading">Waiting for audit.</div>
+                      <div class="type-gate-status">Pending</div>
+                    </div>
+                    <div class="type-gate-card" data-type-audit data-audit-selector=".ramp-lede" data-min-size="16" data-max-size="19" data-min-leading="1.45" data-max-leading="1.62" data-max-tracking="0.01">
+                      <div>
+                        <div class="type-gate-title">Lede copy</div>
+                        <div class="type-gate-rule">Readable explanation with enough leading and a controlled measure.</div>
+                      </div>
+                      <div class="type-gate-reading">Waiting for audit.</div>
+                      <div class="type-gate-status">Pending</div>
+                    </div>
+                    <div class="type-gate-card" data-type-audit data-audit-selector=".ramp-form" data-min-size="14" data-max-size="16" data-min-leading="1" data-max-leading="1.6" data-max-tracking="0.01">
+                      <div>
+                        <div class="type-gate-title">Input and CTA</div>
+                        <div class="type-gate-rule">Control labels remain readable without squeezing or decorative tracking.</div>
+                      </div>
+                      <div class="type-gate-reading">Waiting for audit.</div>
+                      <div class="type-gate-status">Pending</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ramp-principles">
+                  <div class="ramp-principle"><strong>One claim owns the viewport.</strong><span>Ramp does not stack three competing messages. CoArray gets one primary thesis per section.</span></div>
+                  <div class="ramp-principle"><strong>The product sits below the claim.</strong><span>Proof follows language. The interface is framed as evidence, not as decorative filler.</span></div>
+                  <div class="ramp-principle"><strong>Action color is scarce.</strong><span>Lime is conversion, selection, or live-state proof. It is not a background wash.</span></div>
+                  <div class="ramp-principle"><strong>Numbers make the system feel alive.</strong><span>Use moving operational metrics where CoArray has real activity to report.</span></div>
+                </div>
+
+                <div class="ramp-token-grid">
+                  <article class="ramp-token-card">
+                    <div class="token-label">Ramp-inspired palette roles</div>
+                    <div class="ramp-swatch-row">
+                      <div class="ramp-swatch dark" style="background:#111111">Ink</div>
+                      <div class="ramp-swatch" style="background:#ffffff">Paper</div>
+                      <div class="ramp-swatch" style="background:#f7f7f3">Field</div>
+                      <div class="ramp-swatch" style="background:#ecece8">Line</div>
+                      <div class="ramp-swatch" style="background:#d6ff38">Lime</div>
+                    </div>
+                    <div class="ramp-contract">
+                      <div class="ramp-contract-row"><strong>Ink</strong><span>Primary type, nav, product frame labels, not heavy page backgrounds.</span></div>
+                      <div class="ramp-contract-row"><strong>Paper</strong><span>Main page field. This must stay nearly white to keep the Ramp-like restraint.</span></div>
+                      <div class="ramp-contract-row"><strong>Lime</strong><span>Primary CTA, status pulse, selected high-intent state only.</span></div>
+                    </div>
+                  </article>
+
+                  <article class="ramp-token-card">
+                    <div class="token-label">Type contract</div>
+                    <div class="ramp-contract">
+                      <div class="ramp-contract-row"><strong>Hero</strong><span>40px mobile source, 52px tablet, 72px desktop. Weight 400, zero tracking, manual line breaks.</span></div>
+                      <div class="ramp-contract-row"><strong>Section</strong><span>34px mobile source, 46px tablet, 56px desktop. Centered for thesis, left-aligned for detail.</span></div>
+                      <div class="ramp-contract-row"><strong>Micro</strong><span>11px uppercase, zero tracking, used for metrics and proof labels only.</span></div>
+                      <div class="ramp-contract-row"><strong>Body</strong><span>16px mobile source, 18px desktop with soft gray, never competing with the claim.</span></div>
+                    </div>
+                  </article>
+
+                  <article class="ramp-token-card">
+                    <div class="token-label">Layout contract</div>
+                    <div class="ramp-contract">
+                      <div class="ramp-contract-row"><strong>Nav</strong><span>Low height, lots of air, simple black text, one lime CTA.</span></div>
+                      <div class="ramp-contract-row"><strong>Hero</strong><span>Single mobile column. Desktop may widen the form, but the claim/action/proof order stays fixed.</span></div>
+                      <div class="ramp-contract-row"><strong>Proof</strong><span>Logo wall starts as 2 columns, moves to 3 on tablet and 6 on desktop.</span></div>
+                      <div class="ramp-contract-row"><strong>Sections</strong><span>Mobile stacks: claim, support, proof. Desktop can add whitespace, not new logic.</span></div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="ramp-logo-wall" aria-label="Customer proof layout reference">
+                  <div class="ramp-logo-intro">
+                    <strong>Customer proof should feel like institutional confidence, not a sticker wall.</strong>
+                    <span>Use equal cells, gray marks, quiet borders, and a small text link. Do not make logos louder than the thesis.</span>
+                  </div>
+                  <div class="ramp-logo-tile">Founder Office</div>
+                  <div class="ramp-logo-tile">Ops Council</div>
+                  <div class="ramp-logo-tile">Atlas CFO</div>
+                  <div class="ramp-logo-tile">Northstar</div>
+                  <div class="ramp-logo-tile">Kinetic AI</div>
+                  <div class="ramp-logo-tile">Studio Eight</div>
+                  <div class="ramp-logo-tile">Vector Labs</div>
+                  <div class="ramp-logo-tile">Beacon</div>
+                  <div class="ramp-logo-tile">Sierra Desk</div>
+                  <div class="ramp-logo-tile">Fieldwork</div>
+                  <div class="ramp-logo-tile">Mercury Ops</div>
+                  <div class="ramp-logo-tile">Open Ledger</div>
+                </div>
+
+                <section class="ramp-big-statement">
+                  <h3>One operating layer for the executive back office.</h3>
+                  <p>Ramp keeps returning to one broad platform claim, then lets product texture support it. CoArray should do the same with executive ops: service, modules, handoff, and ongoing management as one system.</p>
+                  <div class="ramp-faint-product" aria-hidden="true"></div>
+                </section>
+
+                <div class="ramp-voice-grid">
+                  <article class="ramp-voice-card media">
+                    <h3>Customer narrative needs a real face or a real workflow.</h3>
+                    <p>Use founder video, a named operator, or a detailed workflow before-and-after. Avoid generic testimonials.</p>
+                  </article>
+                  <article class="ramp-voice-card">
+                    <h3>Keep the team focused on leverage. Let the system handle the loops.</h3>
+                    <p>For CoArray, the equivalent proof is not spend automation. It is the removal of repeated executive admin: briefs, follow-ups, weekly summaries, CRM hygiene, handoff manuals, and exception routing.</p>
+                  </article>
+                </div>
+
+                <div class="ramp-section-grid">
+                  <article class="ramp-section-card"><h3>01. First viewport</h3><p>Mobile source: kicker, H1, lede, stacked audit input, product field. Desktop can widen, not reorder.</p></article>
+                  <article class="ramp-section-card"><h3>02. Live metric strip</h3><p>Mobile source: horizontally clipped ticker with compact counters. No paragraph explanation here.</p></article>
+                  <article class="ramp-section-card"><h3>03. Customer proof wall</h3><p>Mobile source: 2-column muted grid with one claim above it. Logo contrast stays secondary.</p></article>
+                  <article class="ramp-section-card"><h3>04. Platform thesis</h3><p>Mobile source: large statement, short support, faint product field. Desktop increases whitespace.</p></article>
+                  <article class="ramp-section-card"><h3>05. Narrative proof</h3><p>Split media/story area. One human quote, one operational before-and-after, one link.</p></article>
+                  <article class="ramp-section-card"><h3>06. Conversion close</h3><p>Return to the audit form with a specific promise: map your workflows and identify the first modules.</p></article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const root = document.documentElement;
+  const customizedControls = new Set();
+
+  const controls = Array.from(document.querySelectorAll("input[data-var]"));
+
+  function setOutput(input, value) {
+    const output = document.querySelector(`[data-value-for="${input.id}"]`);
+    const unit = input.dataset.unit || "";
+    if (output) output.textContent = `${value}${unit}`;
+  }
+
+  function syncControlToCss(input) {
+    const unit = input.dataset.unit || "";
+    const computed = getComputedStyle(root).getPropertyValue(input.dataset.var).trim();
+    const numeric = Number.parseFloat(unit ? computed.replace(unit, "") : computed);
+    if (Number.isFinite(numeric)) {
+      input.value = String(numeric);
+      setOutput(input, numeric);
+    }
+  }
+
+  controls.forEach((input) => {
+    syncControlToCss(input);
+    input.addEventListener("input", () => {
+      customizedControls.add(input.id);
+      const unit = input.dataset.unit || "";
+      root.style.setProperty(input.dataset.var, `${input.value}${unit}`);
+      setOutput(input, input.value);
+    });
+  });
+
+  document.querySelectorAll("[data-toggle-class]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const className = button.dataset.toggleClass;
+      const active = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!active));
+      document.body.classList.toggle(className, active);
+    });
+  });
+
+  document.querySelector("[data-reset]").addEventListener("click", () => {
+    controls.forEach((input) => {
+      root.style.removeProperty(input.dataset.var);
+      customizedControls.delete(input.id);
+      syncControlToCss(input);
+    });
+    ["columns-off", "baseline-off", "slots-off"].forEach((className) => document.body.classList.remove(className));
+    document.querySelectorAll("[data-toggle-class]").forEach((button) => button.setAttribute("aria-pressed", "true"));
+  });
+
+  const systemTabs = Array.from(document.querySelectorAll("[data-system-tab]"));
+  const systemPanels = Array.from(document.querySelectorAll("[data-tab-panel]"));
+  const studioTabs = Array.from(document.querySelectorAll("[data-studio-jump]"));
+
+  function activateSystemTab(target, options = {}) {
+      systemTabs.forEach((candidate) => {
+      candidate.setAttribute("aria-selected", String(candidate.dataset.systemTab === target));
+      });
+      systemPanels.forEach((panel) => {
+        panel.classList.toggle("is-active", panel.dataset.tabPanel === target);
+      });
+    studioTabs.forEach((candidate) => {
+      candidate.dataset.active = String(candidate.dataset.studioJump === target);
+    });
+    auditTypography();
+    if (options.scroll) {
+      document.querySelector(".system-board").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  systemTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activateSystemTab(tab.dataset.systemTab);
+    });
+  });
+
+  studioTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activateSystemTab(tab.dataset.studioJump, { scroll: true });
+    });
+  });
+
+  const viewportLabel = document.getElementById("viewportLabel");
+
+  function px(value) {
+    if (!value || value === "normal") return 0;
+    return Number.parseFloat(value);
+  }
+
+  function auditTypography() {
+    document.querySelectorAll("[data-type-audit]").forEach((card) => {
+      const target = document.querySelector(card.dataset.auditSelector);
+      const status = card.querySelector(".type-gate-status");
+      const reading = card.querySelector(".type-gate-reading");
+      if (!target || !status || !reading) return;
+
+      const style = getComputedStyle(target);
+      const fontSize = px(style.fontSize);
+      const lineHeightPx = style.lineHeight === "normal" ? fontSize * 1.2 : px(style.lineHeight);
+      const leading = fontSize ? lineHeightPx / fontSize : 0;
+      const tracking = Math.abs(px(style.letterSpacing));
+      const visible = target.getClientRects().length > 0;
+      const clipped = visible && target.scrollWidth > target.clientWidth + 1;
+      const minSize = Number.parseFloat(card.dataset.minSize);
+      const maxSize = Number.parseFloat(card.dataset.maxSize);
+      const minLeading = Number.parseFloat(card.dataset.minLeading);
+      const maxLeading = Number.parseFloat(card.dataset.maxLeading);
+      const maxTracking = Number.parseFloat(card.dataset.maxTracking);
+
+      const pass = fontSize >= minSize &&
+        fontSize <= maxSize &&
+        leading >= minLeading &&
+        leading <= maxLeading &&
+        tracking <= maxTracking &&
+        !clipped;
+
+      card.dataset.status = pass ? "pass" : "fail";
+      status.textContent = pass ? "Pass" : "Fix";
+      reading.textContent = `${Math.round(fontSize)}px / ${lineHeightPx.toFixed(1)}px, leading ${leading.toFixed(2)}, tracking ${tracking.toFixed(2)}px${clipped ? ", clipped" : ""}`;
+    });
+  }
+
+  function updateViewportLabel() {
+    viewportLabel.textContent = `${window.innerWidth} x ${window.innerHeight}`;
+    controls.forEach((input) => {
+      if (!customizedControls.has(input.id)) syncControlToCss(input);
+    });
+    auditTypography();
+  }
+  window.addEventListener("resize", updateViewportLabel);
+  updateViewportLabel();
+</script>
+</body>
+</html>

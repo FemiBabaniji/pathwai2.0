@@ -1,0 +1,26 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "issues_list",
+  "name": "Issues list",
+  "version": "1.0.0",
+  "family": "operational",
+  "purpose": "Current operational issues list for active stays, including owner, timing, and current service status.",
+  "customer_types": ["corporate"],
+  "valid_stages": ["signed", "active_stay", "closeout"],
+  "required_pack_fields": ["domain.active_stay.issues"],
+  "optional_pack_fields": ["domain.active_stay.issues_median", "domain.active_stay.issues_cta_label"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "show_resolution_sla": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to show the median resolution figure in the header."
+    }
+  },
+  "can_pair_horizontally": true,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Operational support card with one or more issue rows. Each issue row shows the title, a warm status pill, and a muted detail line combining reporter, reported time, and ETA. Pairs with billing status in the active-stay stage."
+}

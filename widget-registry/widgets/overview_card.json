@@ -1,0 +1,31 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "overview_card",
+  "name": "Overview card",
+  "version": "1.0.0",
+  "family": "structural",
+  "purpose": "Two-column overview surface with key facts on the left and progress/next steps on the right.",
+  "customer_types": ["owner", "corporate", "investor"],
+  "valid_stages": ["discovery", "kickoff", "proposal", "close", "shortlist", "negotiation", "signed", "active_stay", "closeout"],
+  "required_pack_fields": ["client.type", "next_steps"],
+  "optional_pack_fields": ["domain.property", "domain.shortlist.overview", "domain.opportunity"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "left_title": {
+      "type": "string",
+      "default": "",
+      "description": "Optional override for the left column heading."
+    },
+    "right_title": {
+      "type": "string",
+      "default": "Next steps",
+      "description": "Optional override for the right column heading."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Single bordered card with an internal split. Left column uses a warm-tinted background and shows 3-4 contextual facts; right column renders a compact progress list with a small progress meter. In corporate shortlist it becomes 'Stay overview' + 'Next steps'."
+}

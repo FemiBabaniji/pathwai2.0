@@ -1,0 +1,2857 @@
+{
+  "assetChecksum": "cfab34a66d1ac2975698e7873cae5409474b9c5602528883bad008e647ff8da4",
+  "formTechnology": "xfa_and_acroform",
+  "acroFieldNames": [
+    "form1[0]"
+  ],
+  "hasBarcodeSignal": true,
+  "templatePacketFound": true,
+  "datasetsPacketFound": true,
+  "xfaPaths": [
+    {
+      "xfaPathTemplate": "form1.CurrentPage",
+      "xfaDatasetPath": "none",
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.PageCount",
+      "xfaDatasetPath": "none",
+      "fieldType": "number",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.TextField[0]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.TextField[1]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.appHeader.TextField[0]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.appHeader.TextField[1]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.TextField",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.Header.Button1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.Header.CRCNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.ButtonsHeader.ValidateButton",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.ButtonsHeader.ClearButton",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.ButtonsHeader.Age",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.ButtonsHeader.AdultFlag",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.ButtonsHeader.FormVersion",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.ButtonsHeader.PrevAge",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.ApplicationValidatedFlag",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.ServiceIn.UCIClientID",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.ServiceIn.ServiceIn",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.OfficeUse.ApplicationValidatedFlag",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.ApplyingFor.RestoreStat",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.ApplyingFor.Extend",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.ApplyingFor.HiddenStat",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.ApplyingFor.TRP",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.Name.FamilyName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.Name.GivenName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.AliasName.AliasFamilyName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.AliasName.AliasGivenName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.AliasName.AliasNameIndicator.AliasNameIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.q3-4-5.sex.Sex",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.q3-4-5.dob.DOBDay",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.q3-4-5.dob.DOBMonth",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.q3-4-5.dob.DOBYear",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.q3-4-5.pob.PlaceBirthCity",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.q3-4-5.pob.PlaceBirthCountry",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.Citizenship.Citizenship",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CurrentCOR.Row2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CurrentCOR.Row2.Status",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CurrentCOR.Row2.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CurrentCOR.Row2.FromDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CurrentCOR.Row2.ToDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CORDates.FromYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CORDates.FromMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CORDates.FromDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CORDates.ToDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CORDates.ToYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.CurrentCOR.CORDates.ToMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCRIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCRIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCRIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row2.Status",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row2.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row2.FromDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row2.ToDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row3.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row3.Status",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row3.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row3.FromDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PreviousCOR.Row3.ToDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR1.FromYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR1.FromMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR1.FromDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR1.ToYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR1.ToMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR1.ToDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR2.FromYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR2.FromMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR2.FromDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR2.ToYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR2.ToMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.PersonalDetails.PrevCOR.PCOR_tbl.PCRDatesR2.ToDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.Current.MaritalStatus",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.Current.b.DateOfMarriage",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.Current.b.MarriageDate.FromYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.Current.b.MarriageDate.FromMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.Current.b.MarriageDate.FromDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.Current.c.FamilyName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.Current.c.GivenName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.d.SpouseStatus",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.d.SpouseStatus.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page1.MaritalStatus.d.SpouseStatus.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PrevMarriedIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PrevMarriedIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PrevMarriedIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.DateLastValidated.DateCalc",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.DateLastValidated.Year",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.DateLastValidated.Month",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.DateLastValidated.Day",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PMFamilyName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PMGivenName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.TypeOfRelationship",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.From.FromDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.To.ToDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PreviouslyMarriedDates.FromYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PreviouslyMarriedDates.FromMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PreviouslyMarriedDates.FromDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PreviouslyMarriedDates.ToYr",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PreviouslyMarriedDates.ToMM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.PreviouslyMarriedDates.ToDD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.dob.DOBDay",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.dob.DOBMonth",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.MaritalStatus.PrevMarriage.dob.DOBYear",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Languages.nativeLang",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Languages.communicateLang",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Languages.LangTestIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Languages.LangTestIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Languages.LangTestIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Languages.FreqLang",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.PassportNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.CountryofIssue",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.IssueDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.ExpiryDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.Issue.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.Issue.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.Issue.DD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.Expiry.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.Expiry.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.Expiry.DD",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.TaiwanPIN",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.TaiwanPIN.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.TaiwanPIN.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.IsraelPassportIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.IsraelPassportIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.Passport.IsraelPassportIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.natID.q1.natIDIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.natID.q1.natIDIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.natID.q1.natIDIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.natID.natIDdocs.DocNum.DocNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.natID.natIDdocs.CountryofIssue.CountryofIssue",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.natID.natIDdocs.IssueDate.IssueDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.natID.natIDdocs.ExpiryDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.USCard.q1.usCardIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.USCard.q1.usCardIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.USCard.q1.usCardIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.USCard.usCarddocs.DocNum.DocNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.USCard.usCarddocs.ExpiryDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine1.POBox",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine1.AptUnit",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine1.StreetNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine1.Streetname",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine2.City",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine2.Prov",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine2.PostalCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Mailing.AddrLine2.District",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.SameAsAddr.SameAsMailingInd",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.SameAsAddr.SameAsMailingInd.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.SameAsAddr.SameAsMailingInd.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine1.AptUnit",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine1.StreetNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine1.Streetname",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine2.City",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine2.Prov",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine2.PostalCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.Resi.AddrLine2.District",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.CanOtherInd.CanadaUS",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.CanOtherInd.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.ActualNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.Type",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.NumberExt",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.NumberCountry",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.NANumber.AreaCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.NANumber.FirstThree",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.NANumber.LastFive",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.Phone.IntlNumber.IntlNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.CanOtherInd.CanadaUS",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.CanOtherInd.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.ActualNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.Type",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.NumberExt",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.NumberCountry",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.NANumber.AreaCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.NANumber.FirstThree",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.NANumber.LastFive",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q3-4.AltPhone.IntlNumber.IntlNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.CanOtherInd.CanadaUS",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.CanOtherInd.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.NumberExt",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.NumberCountry",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.ActualNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.NANumber.AreaCode",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.NANumber.FirstThree",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.NANumber.LastFive",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Fax.IntlNumber.IntlNumber",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page2.ContactInformation.q5-6.Email.Email",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.ComingIntoCda.OrigEntry.DateLastEntry",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.ComingIntoCda.OrigEntry.Place",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.ComingIntoCda.PurposeOfVisit.PurposeOfVisit",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.ComingIntoCda.PurposeOfVisit.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.ComingIntoCda.RecentEntry.DateLastEntry",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.ComingIntoCda.RecentEntry.Place",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.ComingIntoCda.PrevDocNum.docNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.SchoolName",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.StudyMajor.Program",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.StudyMajor.Level",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.Prov",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.CityTown",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.Address",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.DLI",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.StudentNo",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.StudyTerm.FromDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.StudyTerm.ToDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.EduCosts.Tuition",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.EduCosts.Room",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.EduCosts.OtherCosts",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.Funds.FundsAvail",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.Funds.ExpPaidBy",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.DetailsOfStudy.SchoolDetails.Funds.Other",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.WorkPermit.a.WorkPermit",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.WorkPermit.a.WorkPermit.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.WorkPermit.a.WorkPermit.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.WorkPermit.PermitType",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.CAQ.CertNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.CAQ.CertExpiry",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.PAL.PALDocNum",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.PAL.DocExpiry",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EducationIndicator",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EducationIndicator.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EducationIndicator.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine1.From.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine1.From.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine1.FieldOfStudy",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine1.School",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine2.To.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine2.To.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine2.City",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Education.EduLine2.Prov",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line1.From.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line1.From.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line1.Occupation",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line1.Employer",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line2.To.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line2.To.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line2.City",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": true,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec1.Line2.ProvState",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line1.From.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line1.From.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line1.Occupation",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line1.Employer",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line2.To.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line2.To.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line2.City",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page3.Employment.EmpRec2.Line2.ProvState",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line1.From.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line1.From.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line1.Occupation",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line1.Employer",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line2.To.YYYY",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line2.To.MM",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line2.City",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line2.Country",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.EmpRec3.Line2.ProvState",
+      "xfaDatasetPath": null,
+      "fieldType": "select",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.BackgroundHeader.ClearBkgButton",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.qANY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.qANY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.qANY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.qBNY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.qBNY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.qBNY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.MedicalDetails",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.HealthQ.backgroundInfoCalc",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qANY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qANY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qANY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qBNY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qBNY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qBNY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qCNY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qCNY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.qCNY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.PrevApplied.refusedDetails",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Criminal.qANY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Criminal.qANY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Criminal.qANY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Criminal.refusedDetails",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Military.qANY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Military.qANY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Military.qANY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Military.militaryServiceDetails",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Occupation.Choice",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Occupation.Choice.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Occupation.Choice.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.GovPosition.qGovtNY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.GovPosition.qGovtNY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.GovPosition.qGovtNY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Illtreatment.qWitnessNY",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Illtreatment.qWitnessNY.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.BackgroundInfo.Illtreatment.qWitnessNY.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.Consent1.Signature.TextField2",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.Consent1.Signature.C1CertificateIssueDate",
+      "xfaDatasetPath": null,
+      "fieldType": "date",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.Consent1.Signature.FutureComm",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.Consent1.Signature.FutureComm.No",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.Consent1.Signature.FutureComm.Yes",
+      "xfaDatasetPath": null,
+      "fieldType": "checkbox",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.ButtonsFooter.ValidateButtonBottom",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page4.ButtonsFooter.ReaderInfo",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Barcodes.PaperFormsBarcode1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Barcodes.PaperFormsBarcode2",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Barcodes.PaperFormsBarcode3",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Barcodes.PaperFormsBarcode4",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Barcodes.PaperFormsBarcode5",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Barcodes.PaperFormsBarcode6",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.TextField1[0]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.TextField1[1]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.TextField1[2]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.TextField1[3]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.TextField1[4]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.TextField1[5]",
+      "xfaDatasetPath": null,
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.Button5",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.Page5.Button4",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    },
+    {
+      "xfaPathTemplate": "form1.SignatureField1",
+      "xfaDatasetPath": "none",
+      "fieldType": "text",
+      "repeatMode": "single",
+      "isRequired": false,
+      "irccValidationJson": {},
+      "verificationStatus": "unverified"
+    }
+  ],
+  "warnings": []
+}

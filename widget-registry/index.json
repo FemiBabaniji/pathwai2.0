@@ -1,0 +1,135 @@
+{
+  "$schema": "./registry-index-schema.json",
+  "registry_version": "1.0.0",
+  "updated_at": "2026-04-20",
+  "description": "Root index of the HB widget registry. Templates resolve widget IDs through this file. Every widget entry points to a real definition file and pins a specific version. The index only lists widget files that currently exist in the repository.",
+  "widgets": {
+    "portal_header": {
+      "file": "widgets/portal_header.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "structural"
+    },
+    "tab_navigation": {
+      "file": "widgets/tab_navigation.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "structural"
+    },
+    "hero": {
+      "file": "widgets/hero.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "structural"
+    },
+    "overview_card": {
+      "file": "widgets/overview_card.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "structural"
+    },
+    "next_steps_tracker": {
+      "file": "widgets/next_steps_tracker.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "structural"
+    },
+    "resources_list": {
+      "file": "widgets/resources_list.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "structural"
+    },
+    "portal_footer": {
+      "file": "widgets/portal_footer.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "structural"
+    },
+    "revenue_projection": {
+      "file": "widgets/revenue_projection.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "analytical"
+    },
+    "pricing_table": {
+      "file": "widgets/pricing_table.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "analytical"
+    },
+    "metric_card_grid": {
+      "file": "widgets/metric_card_grid.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "analytical"
+    },
+    "nda_gate": {
+      "file": "widgets/nda_gate.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "actionable"
+    },
+    "walkthrough_booking": {
+      "file": "widgets/walkthrough_booking.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "actionable"
+    },
+    "agreement_preview": {
+      "file": "widgets/agreement_preview.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "actionable"
+    },
+    "team_roster": {
+      "file": "widgets/team_roster.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "operational"
+    },
+    "stakeholder_card": {
+      "file": "widgets/stakeholder_card.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "operational"
+    },
+    "issues_list": {
+      "file": "widgets/issues_list.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "operational"
+    },
+    "billing_status": {
+      "file": "widgets/billing_status.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "operational"
+    },
+    "extension_cta": {
+      "file": "widgets/extension_cta.json",
+      "version": "1.0.0",
+      "status": "active",
+      "family": "operational"
+    },
+    "testimonials": {
+      "file": "widgets/testimonials.json",
+      "version": "0.1.0",
+      "status": "reserved",
+      "family": "narrative"
+    }
+  },
+  "family_counts": {
+    "structural": 7,
+    "analytical": 3,
+    "narrative": 1,
+    "actionable": 3,
+    "operational": 5
+  },
+  "status_counts": {
+    "active": 18,
+    "reserved": 1,
+    "deprecated": 0,
+    "experimental": 0
+  }
+}

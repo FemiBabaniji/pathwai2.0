@@ -1,0 +1,31 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "portal_header",
+  "name": "Portal header",
+  "version": "1.0.0",
+  "family": "structural",
+  "purpose": "Top bar that anchors the tenant/client relationship, shared workspace title, and operator avatars.",
+  "customer_types": ["owner", "corporate", "investor"],
+  "valid_stages": ["intake", "discovery", "kickoff", "proposal", "close", "shortlist", "negotiation", "signed", "active_stay", "closeout"],
+  "required_pack_fields": ["client.name", "client.type", "meta.tenant_id"],
+  "optional_pack_fields": ["meta.owner_of_record", "domain.account.logo_initials", "domain.investor.logo_initials"],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "show_avatars": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the right-edge operator/client avatar stack is shown."
+    },
+    "show_relationship_label": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the center relationship title is shown."
+    }
+  },
+  "can_pair_horizontally": false,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Thin full-width header with hairline bottom border. Left side shows the tenant logo square followed by the client/logo square. Center shows the relationship title in muted 13px sans. Right side stacks operator avatars in 24px circles with white ring overlaps. Matches the HB corporate sample shell."
+}

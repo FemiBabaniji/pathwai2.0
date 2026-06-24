@@ -1,0 +1,390 @@
+{
+  "name": "CoArray Sarah Engine Events",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "coarray/sarah/engine-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "1468426a-a2c3-4f80-a8be-59f43445c86d",
+      "name": "Engine Events Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        280,
+        420
+      ],
+      "webhookId": "coarray-sarah-engine-events"
+    },
+    {
+      "parameters": {
+        "jsCode": "const headers = $json.headers ?? {};\nconst body = $json.body ?? $json;\nconst event = body;\nconst eventType = String(event.eventType ?? headers['x-coarray-event-type'] ?? '');\nconst eventId = String(event.eventId ?? headers['x-coarray-event-id'] ?? '');\nconst roomId = String(event.roomId ?? '');\nconst roomSlug = String(event.roomSlug ?? '');\nconst roomSequence = Number(event.roomSequence ?? 0);\nconst data = event.data ?? {};\nconst signalType = String(data?.signal?.signalType ?? '');\nconst runId = String(data?.runId ?? '');\nreturn [{ json: {\n  event,\n  headers,\n  eventType,\n  eventId,\n  roomId,\n  roomSlug,\n  roomSequence,\n  data,\n  signalType,\n  runId,\n  isStageSuggestion: eventType === 'room.signal.extracted' && signalType === 'stage_suggestion',\n  isDocumentCompleted: eventType === 'room.document.completed',\n  isDocumentApproved: eventType === 'room.document.approved',\n  isStageChanged: eventType === 'room.stage.changed',\n  isProcessingFailed: eventType === 'room.processing.failed',\n  idempotency: {\n    createDocument: `document:${roomId}:${eventId}`,\n    approveDocument: `approve:${runId}:${eventId}`,\n  },\n} }];"
+      },
+      "id": "0b521f23-bb3e-4ac8-a908-237ff884542e",
+      "name": "Normalize Engine Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.isStageSuggestion}}",
+              "operation": "true"
+            }
+          ]
+        }
+      },
+      "id": "5baf3f3a-f29a-4d22-8337-4e78a65ab94b",
+      "name": "Stage Suggestion Trigger?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        820,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.COARRAY_BASE_URL + '/api/automation/v1/rooms/' + $json.roomId + '/documents'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.COARRAY_AUTOMATION_TOKEN}}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{$json.idempotency.createDocument}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  recipeKey: $env.COARRAY_DOCUMENT_RECIPE_KEY || 'proposal_recap',\n  providerKind: $env.COARRAY_DOCUMENT_PROVIDER_KIND || 'mock',\n  outputKind: $env.COARRAY_DOCUMENT_OUTPUT_KIND || 'proposal',\n  instructions: 'Generate a proposal recap from the stage suggestion event context.',\n  selectedSignalTypes: ['summary', 'action_item', 'decision', 'risk', 'stage_suggestion'],\n} }}",
+        "options": {}
+      },
+      "id": "ba39b6e4-cfcb-4227-bad0-cea0fe791d70",
+      "name": "Create Proposal Recap",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        1080,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.isDocumentCompleted}}",
+              "operation": "true"
+            }
+          ]
+        }
+      },
+      "id": "6c0c52b2-f850-499b-a78d-4a765f42a908",
+      "name": "Document Completed Trigger?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.COARRAY_BASE_URL + '/api/automation/v1/rooms/' + $json.roomId + '/documents/' + $json.runId + '/approve'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.COARRAY_AUTOMATION_TOKEN}}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{$json.idempotency.approveDocument}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { note: 'Auto-approved from engine webhook workflow.' } }}",
+        "options": {}
+      },
+      "id": "fe92de5f-808f-43a6-b41d-a32bdb6fd8af",
+      "name": "Approve Proposal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        1340,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.isDocumentApproved}}",
+              "operation": "true"
+            }
+          ]
+        }
+      },
+      "id": "ef10435e-2af6-4b97-a7bc-36c884c269eb",
+      "name": "Document Approved Trigger?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1340,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.COARRAY_BASE_URL + '/api/automation/v1/rooms/' + $json.roomId}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{'Bearer ' + $env.COARRAY_AUTOMATION_TOKEN}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "34bfc167-3bc6-4898-a5e3-e95929f16595",
+      "name": "Fetch Snapshot For Approved Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        1600,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const normalized = $('Normalize Engine Event').first().json;\nconst snapshot = $json.data;\nreturn [{ json: {\n  roomId: normalized.roomId,\n  roomSlug: normalized.roomSlug,\n  runId: normalized.runId,\n  eventId: normalized.eventId,\n  delivery: {\n    subject: `Proposal approved for ${snapshot.room.name}`,\n    roomName: snapshot.room.name,\n    portalUrl: snapshot.room.portalUrl,\n    phase: snapshot.room.phase,\n  },\n} }];"
+      },
+      "id": "8c1931eb-fde7-43e1-bb89-df5258f7bf1f",
+      "name": "Prepare Proposal Delivery Handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.isStageChanged}}",
+              "operation": "true"
+            }
+          ]
+        }
+      },
+      "id": "059ab429-548b-4fd8-b970-8679ab63d177",
+      "name": "Stage Changed Trigger?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  roomId: $json.roomId,\n  roomSlug: $json.roomSlug,\n  eventId: $json.eventId,\n  crm: {\n    fromPhase: $json.data.fromPhase,\n    toPhase: $json.data.toPhase,\n    source: $json.data.source,\n    signalId: $json.data.signalId,\n  },\n} }];"
+      },
+      "id": "fa1d5222-9193-4a3b-bfc5-78cf0a50fd66",
+      "name": "Prepare CRM Stage Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.isProcessingFailed}}",
+              "operation": "true"
+            }
+          ]
+        }
+      },
+      "id": "3881578e-bc45-4ca5-845d-ca67c9a5d77e",
+      "name": "Processing Failed Trigger?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1860,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  roomId: $json.roomId,\n  roomSlug: $json.roomSlug,\n  eventId: $json.eventId,\n  alert: {\n    scope: $json.data.scope,\n    message: $json.data.message,\n    observationId: $json.data.observationId ?? null,\n    runId: $json.data.runId ?? null,\n  },\n} }];"
+      },
+      "id": "d3d856f1-e45e-4a80-b499-c16d0dd2bf2b",
+      "name": "Prepare Ops Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2120,
+        920
+      ]
+    }
+  ],
+  "connections": {
+    "Engine Events Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Engine Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Engine Event": {
+      "main": [
+        [
+          {
+            "node": "Stage Suggestion Trigger?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage Suggestion Trigger?": {
+      "main": [
+        [
+          {
+            "node": "Create Proposal Recap",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Document Completed Trigger?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Completed Trigger?": {
+      "main": [
+        [
+          {
+            "node": "Approve Proposal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Document Approved Trigger?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Approved Trigger?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Snapshot For Approved Run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stage Changed Trigger?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Snapshot For Approved Run": {
+      "main": [
+        [
+          {
+            "node": "Prepare Proposal Delivery Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage Changed Trigger?": {
+      "main": [
+        [
+          {
+            "node": "Prepare CRM Stage Update",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Processing Failed Trigger?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Processing Failed Trigger?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Ops Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "versionId": "6dbf3955-0b0c-4f3f-b918-f633c2212bb6",
+  "id": "coarray-sarah-engine-events",
+  "tags": []
+}

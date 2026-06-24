@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BFN — Add content (full flow)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:            #FBFBFA;
+    --surface:       #FFFFFF;
+    --surface-alt:   #F6F5F2;
+    --surface-hover: #F1F0EC;
+    --ink:           #1B1B18;
+    --ink-2:         #46443E;
+    --ink-3:         #87857C;
+    --ink-4:         #B6B3A8;
+    --line:          rgba(27, 27, 24, 0.08);
+    --line-2:        rgba(27, 27, 24, 0.14);
+    --line-3:        rgba(27, 27, 24, 0.22);
+    --ok:            #1F7A4D;
+    --ok-soft:       #E5F1EA;
+    --warn:          #B07300;
+    --warn-soft:     #FBF3DF;
+    --bad:           #B43A3A;
+    --bad-soft:      #FBEAEA;
+    --magic:         #5B3FCC;
+    --magic-soft:    #F0EDFB;
+    --radius:    6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    background: #f0eee8;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    min-height: 100vh;
+    padding: 32px 16px 80px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  button, input, textarea { font-family: inherit; }
+  input:focus, textarea:focus { outline: none; }
+
+  @keyframes dot-breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(31,122,77,0.45); }
+    50%      { box-shadow: 0 0 0 4px rgba(31,122,77,0); }
+  }
+  @keyframes magic-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(91,63,204,0.5); }
+    50%      { box-shadow: 0 0 0 5px rgba(91,63,204,0); }
+  }
+  @keyframes orb-spin { to { transform: rotate(360deg); } }
+  @keyframes block-fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes panel-slide {
+    from { opacity: 0; transform: translateX(20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -150% 0; }
+    100% { background-position: 250% 0; }
+  }
+
+  /* DEMO HEADER */
+  .demo-header {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4px;
+  }
+  .demo-title {
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .demo-title-step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-4);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 2px 7px;
+    background: rgba(255,255,255,0.7);
+    border: 0.5px solid var(--line);
+    border-radius: 999px;
+  }
+  .demo-controls {
+    display: flex; gap: 6px;
+  }
+  .demo-btn {
+    height: 28px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .demo-btn:hover { background: #000; }
+  .demo-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .demo-btn svg { width: 11px; height: 11px; stroke-width: 1.8; }
+  .demo-btn.ghost {
+    background: rgba(255,255,255,0.7);
+    color: var(--ink-2);
+    border: 0.5px solid var(--line-2);
+    box-shadow: 0 1px 0 rgba(27,27,24,0.02);
+  }
+  .demo-btn.ghost:hover {
+    background: #fff;
+    border-color: var(--line-3);
+    color: var(--ink);
+  }
+
+  /* PANEL */
+  .panel {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg);
+    height: 760px;
+    border-radius: 16px;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 16px 48px rgba(0,0,0,0.08);
+    border: 0.5px solid rgba(0,0,0,0.05);
+  }
+
+  /* HEADER */
+  .panel-head {
+    padding: 14px 18px 12px;
+    border-bottom: 0.5px solid var(--line);
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    background: var(--bg);
+    z-index: 5;
+  }
+  .panel-head-l {
+    min-width: 0; flex: 1;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .panel-back {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: transparent;
+    border: 0.5px solid var(--line-2);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.18s, width 0.2s, margin 0.2s, background 0.12s, color 0.12s, border-color 0.12s;
+    margin-top: 4px;
+  }
+  .panel-back:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+    border-color: var(--line-3);
+  }
+  .panel-back svg { width: 13px; height: 13px; stroke-width: 1.8; }
+  .panel-back.hidden {
+    opacity: 0; width: 0;
+    margin-right: -8px;
+    pointer-events: none;
+    border-color: transparent;
+  }
+
+  .panel-eyebrow {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .panel-eyebrow .crumb { color: var(--ink-3); }
+  .panel-eyebrow .sep { color: var(--ink-4); margin: 0 1px; }
+  .panel-eyebrow .here { color: var(--ink-2); font-weight: 500; }
+  .panel-title {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.014em;
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .panel-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .icon-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: transparent;
+    border: 0.5px solid var(--line-2);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .icon-btn:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+    border-color: var(--line-3);
+  }
+  .icon-btn svg { width: 13px; height: 13px; stroke-width: 1.8; }
+
+  /* BODY */
+  .body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 18px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* STAGES */
+  .stage {
+    display: none;
+  }
+  .stage.active {
+    display: block;
+    animation: panel-slide 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .text-stage.active {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* ============ CHOOSER ============ */
+  .stage-desc {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    line-height: 1.6;
+    margin: 0 0 18px;
+  }
+  .quick-card {
+    background: var(--magic-soft);
+    border: 0.5px solid rgba(91, 63, 204, 0.15);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 22px;
+  }
+  .quick-card-eyebrow {
+    font-size: 10.5px;
+    color: var(--magic);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .quick-card-eyebrow svg { width: 10px; height: 10px; stroke-width: 1.8; }
+  .quick-card-prompt {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .quick-card-sub {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin: 0 0 10px;
+  }
+  .quick-input-wrap {
+    background: var(--surface);
+    border: 0.5px solid rgba(91, 63, 204, 0.18);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    display: flex; align-items: flex-end; gap: 8px;
+    transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .quick-input-wrap:focus-within {
+    border-color: var(--magic);
+    box-shadow: 0 0 0 3px rgba(91, 63, 204, 0.08);
+  }
+  .quick-input {
+    flex: 1; border: none; background: transparent;
+    resize: none;
+    font-size: 13.5px; line-height: 1.5;
+    color: var(--ink);
+    padding: 2px 0;
+    min-height: 22px; max-height: 120px;
+  }
+  .quick-input::placeholder { color: var(--ink-4); }
+  .quick-send {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    color: var(--ink-4);
+    border: none;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    cursor: not-allowed;
+    transition: background 0.12s, color 0.12s, transform 0.12s;
+  }
+  .quick-send.ready { background: var(--magic); color: #fff; cursor: pointer; }
+  .quick-send.ready:hover { background: #4a31a8; transform: translateY(-1px); }
+  .quick-send svg {
+    width: 11px; height: 11px; stroke-width: 1.8;
+    transform: rotate(-45deg) translateX(-1px);
+  }
+
+  .sec-h {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+
+  .options {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .option {
+    display: grid;
+    grid-template-columns: 32px 1fr 14px;
+    gap: 12px;
+    padding: 14px;
+    border-bottom: 0.5px solid var(--line);
+    align-items: flex-start;
+    cursor: pointer;
+    background: transparent;
+    border-left: none; border-right: none; border-top: none;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    transition: background 0.12s;
+  }
+  .option:last-child { border-bottom: none; }
+  .option:hover { background: var(--surface-alt); }
+  .option:hover .option-arrow { color: var(--ink); transform: translateX(2px); }
+  .option:hover .option-icon { background: var(--magic-soft); color: var(--magic); }
+  .option.demo-highlight {
+    background: var(--surface-alt);
+    box-shadow: inset 2px 0 0 var(--magic);
+  }
+  .option.demo-highlight .option-icon { background: var(--magic-soft); color: var(--magic); }
+  .option-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--ink-2);
+    display: grid; place-items: center;
+    flex-shrink: 0; margin-top: -1px;
+    transition: background 0.12s, color 0.12s;
+  }
+  .option-icon svg { width: 14px; height: 14px; stroke-width: 1.6; }
+  .option-text { min-width: 0; }
+  .option-name {
+    font-size: 14px; font-weight: 500;
+    color: var(--ink); margin: 0 0 3px;
+    line-height: 1.35;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .option-desc {
+    font-size: 12.5px; color: var(--ink-3);
+    line-height: 1.5; margin: 0;
+  }
+  .option-tag {
+    font-size: 10px; padding: 1px 6px;
+    background: var(--surface-alt);
+    border-radius: 4px;
+    color: var(--ink-3); font-weight: 500;
+    border: 0.5px solid var(--line);
+  }
+  .option-tag.private {
+    background: var(--magic-soft);
+    color: var(--magic);
+    border-color: rgba(91,63,204,0.15);
+  }
+  .option-arrow {
+    color: var(--ink-4); align-self: center;
+    transition: color 0.12s, transform 0.15s;
+  }
+  .option-arrow svg { width: 14px; height: 14px; stroke-width: 1.8; }
+
+  .footer-link {
+    display: flex; align-items: center; gap: 6px;
+    background: transparent; border: none;
+    padding: 6px 0;
+    color: var(--ink-3);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .footer-link:hover { color: var(--ink); }
+  .footer-link svg { width: 11px; height: 11px; stroke-width: 1.8; transition: transform 0.15s; }
+  .footer-link:hover svg:last-child { transform: translateX(2px); }
+
+  /* ============ TEXT STAGE ============ */
+  .text-hero { margin-bottom: 14px; }
+  .text-title {
+    font-size: 18px; font-weight: 500;
+    letter-spacing: -0.012em;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .text-sub {
+    font-size: 13px; color: var(--ink-3);
+    line-height: 1.55; margin: 0;
+  }
+
+  .compose-area {
+    flex: 1;
+    display: flex; flex-direction: column;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 12px;
+    transition: border-color 0.12s, box-shadow 0.12s;
+    min-height: 200px;
+  }
+  .compose-area:focus-within {
+    border-color: var(--ink-3);
+    box-shadow: 0 0 0 3px rgba(27,27,24,0.05);
+  }
+  .compose-area.has-content:focus-within,
+  .compose-area.has-content {
+    border-color: rgba(91, 63, 204, 0.35);
+  }
+  .compose-area.has-content:focus-within {
+    box-shadow: 0 0 0 3px rgba(91, 63, 204, 0.08);
+  }
+  .compose-textarea {
+    flex: 1; border: none; background: transparent;
+    resize: none;
+    font-size: 14.5px; line-height: 1.6;
+    color: var(--ink);
+    padding: 14px 16px 8px;
+    min-height: 140px;
+    max-height: 240px;
+  }
+  .compose-textarea::placeholder { color: var(--ink-4); }
+  .compose-toolbar {
+    display: flex; align-items: center; gap: 4px;
+    padding: 6px 8px;
+    border-top: 0.5px solid var(--line);
+    background: var(--bg);
+  }
+  .toolbar-btn {
+    width: 28px; height: 28px;
+    background: transparent; border: none;
+    border-radius: var(--radius);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .toolbar-btn:hover { background: var(--surface-alt); color: var(--ink); }
+  .toolbar-btn svg { width: 13px; height: 13px; stroke-width: 1.6; }
+  .toolbar-divider {
+    width: 0.5px; height: 16px;
+    background: var(--line-2);
+    margin: 0 4px;
+  }
+  .toolbar-meta {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--ink-4);
+    font-variant-numeric: tabular-nums;
+    padding-right: 4px;
+  }
+  .toolbar-meta b { color: var(--ink-3); font-weight: 500; }
+
+  .preview-strip {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    transition: opacity 0.2s;
+    overflow: hidden;
+  }
+  .preview-strip.empty { opacity: 0.55; }
+  .preview-strip-h {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10.5px;
+    color: var(--magic);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .preview-strip-h svg {
+    width: 11px; height: 11px; stroke-width: 1.8;
+  }
+  .preview-strip-h.thinking svg {
+    animation: orb-spin 4s linear infinite;
+  }
+  .preview-strip-text {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .preview-strip-text.muted { color: var(--ink-3); }
+  .field-chips {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    margin-top: 8px;
+  }
+  .field-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px;
+    background: var(--magic-soft);
+    color: var(--magic);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 0.5px solid rgba(91, 63, 204, 0.15);
+    font-family: 'JetBrains Mono', monospace;
+    animation: block-fade-up 0.25s ease backwards;
+  }
+
+  .compose-foot {
+    border-top: 0.5px solid var(--line);
+    background: var(--bg);
+    padding: 12px 18px 16px;
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .compose-foot-hint {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.5;
+    flex: 1; min-width: 0;
+  }
+  .compose-foot-hint b { color: var(--ink-2); font-weight: 500; }
+
+  .send-btn {
+    height: 32px; padding: 0 14px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--ink-4);
+    border: 0.5px solid transparent;
+    font-size: 12.5px; font-weight: 500;
+    cursor: not-allowed;
+    display: inline-flex; align-items: center; gap: 6px;
+    flex-shrink: 0;
+    transition: background 0.12s, color 0.12s, transform 0.12s;
+  }
+  .send-btn.ready {
+    background: var(--magic);
+    color: #fff;
+    cursor: pointer;
+  }
+  .send-btn.ready:hover {
+    background: #4a31a8;
+    transform: translateY(-1px);
+  }
+  .send-btn.thinking {
+    background: var(--magic-soft);
+    color: var(--magic);
+    cursor: not-allowed;
+  }
+  .send-btn svg {
+    width: 12px; height: 12px;
+    stroke-width: 1.8;
+    transform: rotate(-45deg) translateX(-1px);
+  }
+  .send-btn.thinking svg {
+    transform: none;
+    animation: orb-spin 1.4s linear infinite;
+  }
+
+  /* ============ DRAFTING STATE ============ */
+  .drafting-stage {
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .drafting-stage.active { display: flex; animation: panel-slide 0.22s ease; }
+  .drafting-orb {
+    width: 48px; height: 48px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .drafting-orb svg {
+    width: 100%; height: 100%;
+    color: var(--magic);
+    animation: orb-spin 4s linear infinite;
+    filter: drop-shadow(0 0 12px rgba(91,63,204,0.18));
+  }
+  .drafting-orb::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(91,63,204,0.18);
+    animation: magic-pulse 2.6s ease-in-out infinite;
+  }
+  .drafting-h {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .drafting-sub {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin: 0 0 22px;
+    line-height: 1.55;
+    max-width: 280px;
+  }
+  .drafting-steps {
+    display: flex; flex-direction: column;
+    gap: 4px; width: 100%;
+    max-width: 320px;
+  }
+  .draft-step {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    transition: opacity 0.3s, color 0.3s;
+    text-align: left;
+  }
+  .draft-step.done { color: var(--ink-2); }
+  .draft-step.active { color: var(--ink); font-weight: 500; }
+  .draft-step.pending { opacity: 0.4; }
+  .draft-step .step-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 0.5px solid var(--line-3);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .draft-step.done .step-dot { background: var(--ok); border-color: var(--ok); }
+  .draft-step.active .step-dot {
+    background: var(--magic);
+    border-color: var(--magic);
+    animation: magic-pulse 1.4s ease-in-out infinite;
+  }
+  .draft-step .step-time {
+    margin-left: auto;
+    font-size: 10.5px;
+    color: var(--ink-4);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============ REVIEW STAGE ============ */
+  .review-summary {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    background: var(--ok-soft);
+    border: 0.5px solid rgba(31, 122, 77, 0.18);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .review-summary svg {
+    width: 14px; height: 14px; color: var(--ok);
+    stroke-width: 2;
+    flex-shrink: 0;
+  }
+  .review-summary b { color: var(--ink); font-weight: 500; }
+
+  .source-quote {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-left: 2px solid var(--magic);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+  }
+  .source-quote-h {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .source-quote-h svg { width: 10px; height: 10px; stroke-width: 1.8; color: var(--magic); }
+  .source-quote-text {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    font-style: italic;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* Diff cards */
+  .diff-list {
+    display: flex; flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .diff-card {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.18s, opacity 0.2s, transform 0.2s, max-height 0.3s, padding 0.2s, margin 0.2s;
+    max-height: 320px;
+  }
+  .diff-card.dismissed {
+    opacity: 0; max-height: 0;
+    padding: 0; margin-bottom: 0;
+    border-width: 0;
+    pointer-events: none;
+  }
+  .diff-card.applied { border-color: rgba(31, 122, 77, 0.25); }
+  .diff-card-head {
+    padding: 10px 14px 8px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: flex-start;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .diff-card-info { min-width: 0; }
+  .diff-card-name {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .diff-field {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--magic);
+    background: var(--magic-soft);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid rgba(91,63,204,0.15);
+  }
+  .diff-card-label {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  /* Confidence indicator */
+  .conf {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .conf.high { background: var(--ok-soft); color: var(--ok); }
+  .conf.med { background: var(--warn-soft); color: var(--warn); }
+  .conf-bars {
+    display: inline-flex; gap: 1.5px; align-items: end; height: 8px;
+  }
+  .conf-bars i { width: 2px; background: currentColor; border-radius: 0.5px; }
+  .conf-bars i:nth-child(1) { height: 30%; }
+  .conf-bars i:nth-child(2) { height: 60%; }
+  .conf-bars i:nth-child(3) { height: 100%; }
+  .conf.med .conf-bars i:nth-child(3) { opacity: 0.3; }
+
+  .diff-dismiss {
+    width: 22px; height: 22px;
+    background: transparent;
+    border: none;
+    color: var(--ink-4);
+    border-radius: var(--radius);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .diff-dismiss:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+  .diff-dismiss svg { width: 11px; height: 11px; stroke-width: 1.8; }
+
+  /* Diff body — old vs new */
+  .diff-body {
+    padding: 10px 14px;
+  }
+  .diff-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 4px 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .diff-side {
+    width: 36px;
+    font-size: 10px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 500;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .diff-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .diff-old {
+    color: var(--ink-3);
+    text-decoration: line-through;
+    text-decoration-color: var(--ink-4);
+    text-decoration-thickness: 1px;
+  }
+  .diff-old.empty {
+    color: var(--ink-4);
+    font-style: italic;
+    text-decoration: none;
+  }
+  .diff-new {
+    color: var(--ink);
+    font-weight: 450;
+  }
+  .diff-new mark {
+    background: var(--ok-soft);
+    color: var(--ink);
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+
+  .diff-actions {
+    padding: 8px 14px 12px;
+    border-top: 0.5px solid var(--line);
+    display: flex; gap: 4px;
+    align-items: center;
+  }
+  .diff-action-btn {
+    height: 24px; padding: 0 9px;
+    background: transparent;
+    border: 0.5px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--ink-2);
+    font-weight: 450;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .diff-action-btn:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-color: var(--line-3);
+  }
+  .diff-action-btn svg { width: 10px; height: 10px; stroke-width: 1.8; }
+  .diff-applied-msg {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--ok);
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .diff-applied-msg svg { width: 11px; height: 11px; stroke-width: 2.4; }
+
+  /* Edit-in-place input */
+  .diff-edit-input {
+    width: 100%;
+    border: 0.5px solid var(--magic);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    font-size: 13px;
+    color: var(--ink);
+    margin-top: 4px;
+    box-shadow: 0 0 0 3px rgba(91, 63, 204, 0.08);
+  }
+
+  /* Review actions footer */
+  .review-foot {
+    border-top: 0.5px solid var(--line);
+    background: var(--bg);
+    padding: 12px 18px 16px;
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .review-foot-hint {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.5;
+    flex: 1; min-width: 0;
+  }
+  .review-foot-hint b { color: var(--ink-2); font-weight: 500; }
+
+  .save-btn {
+    height: 32px; padding: 0 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    font-size: 12.5px; font-weight: 500;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    flex-shrink: 0;
+    transition: background 0.12s, transform 0.12s;
+  }
+  .save-btn:hover { background: #000; transform: translateY(-1px); }
+  .save-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .save-btn svg { width: 12px; height: 12px; stroke-width: 2; }
+
+  /* ============ SAVED STAGE ============ */
+  .saved-stage {
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .saved-stage.active { display: flex; animation: panel-slide 0.3s ease; }
+
+  .saved-check {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--ok-soft);
+    color: var(--ok);
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+    animation: scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes scale-in {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .saved-check svg { width: 26px; height: 26px; stroke-width: 2.4; }
+  .saved-h {
+    font-size: 18px; font-weight: 500;
+    color: var(--ink); margin: 0 0 6px;
+    letter-spacing: -0.012em;
+  }
+  .saved-sub {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin: 0 0 22px;
+    line-height: 1.55;
+    max-width: 280px;
+  }
+
+  .saved-summary {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 18px;
+  }
+  .saved-summary-h {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+  .saved-summary-list {
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .saved-summary-list li {
+    list-style: none;
+    padding: 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .saved-summary-list li svg {
+    width: 10px; height: 10px; color: var(--ok); stroke-width: 2.4;
+    flex-shrink: 0;
+  }
+
+  .saved-actions {
+    display: flex; gap: 6px;
+  }
+  .saved-action {
+    height: 30px; padding: 0 12px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    font-weight: 450;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: 0 1px 0 rgba(27,27,24,0.02);
+  }
+  .saved-action:hover { background: var(--surface-hover); color: var(--ink); border-color: var(--line-3); }
+  .saved-action svg { width: 11px; height: 11px; stroke-width: 1.8; }
+
+  /* ============ DEMO POINTER ============ */
+  .demo-pointer {
+    position: absolute;
+    width: 24px; height: 24px;
+    background: var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 100;
+    box-shadow: 0 0 0 0 rgba(27,27,24,0.4), 0 4px 12px rgba(0,0,0,0.18);
+    transform: translate(-50%, -50%);
+  }
+  .demo-pointer.show {
+    opacity: 0.85;
+  }
+  .demo-pointer.tap {
+    animation: pointer-tap 0.5s ease;
+  }
+  @keyframes pointer-tap {
+    0%   { box-shadow: 0 0 0 0 rgba(27,27,24,0.5), 0 4px 12px rgba(0,0,0,0.18); }
+    50%  { box-shadow: 0 0 0 14px rgba(27,27,24,0), 0 4px 12px rgba(0,0,0,0.18); transform: translate(-50%, -50%) scale(0.85); }
+    100% { box-shadow: 0 0 0 0 rgba(27,27,24,0), 0 4px 12px rgba(0,0,0,0.18); transform: translate(-50%, -50%); }
+  }
+
+  /* Status caption shown during demo */
+  .demo-caption {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-3);
+    height: 18px;
+    transition: opacity 0.2s;
+  }
+  .demo-caption.hidden { opacity: 0; }
+  .demo-caption b { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- DEMO HEADER -->
+<div class="demo-header">
+  <div class="demo-title">
+    Add content flow
+    <span class="demo-title-step" id="demo-step">1 / 5</span>
+  </div>
+  <div class="demo-controls">
+    <button class="demo-btn ghost" id="reset-btn">Reset</button>
+    <button class="demo-btn" id="play-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Play flow
+    </button>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+
+  <!-- HEADER -->
+  <div class="panel-head">
+    <div class="panel-head-l">
+      <button class="panel-back hidden" id="back-btn" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div>
+        <div class="panel-eyebrow" id="panel-eyebrow">
+          <span class="crumb here">Add content</span>
+        </div>
+        <h1 class="panel-title" id="panel-title">What do you want to add?</h1>
+      </div>
+    </div>
+    <div class="panel-actions">
+      <button class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body" id="body">
+
+    <!-- ============ STAGE 1: CHOOSER ============ -->
+    <div class="stage active" id="stage-chooser">
+      <p class="stage-desc">Start with a note, document, or quick update. Pathwai turns it into a draft before anything changes.</p>
+
+      <div class="quick-card">
+        <div class="quick-card-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+          Fastest path
+        </div>
+        <p class="quick-card-prompt">Just tell Pathwai what happened.</p>
+        <p class="quick-card-sub">Type or paste anything — Pathwai sorts the rest.</p>
+        <div class="quick-input-wrap">
+          <textarea class="quick-input" id="quick-input" placeholder="e.g. Closed the Hatch contract today, ARC procurement pushed to Q3…" rows="1"></textarea>
+          <button class="quick-send" id="quick-send" aria-label="Send" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sec-h">Or be specific</div>
+      <div class="options">
+        <button class="option" data-option="text" id="opt-text">
+          <span class="option-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h12M4 18h8"/></svg>
+          </span>
+          <span class="option-text">
+            <h3 class="option-name">Text</h3>
+            <p class="option-desc">Writing, response, pitch, or bio</p>
+          </span>
+          <span class="option-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </button>
+        <button class="option" data-option="document">
+          <span class="option-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          </span>
+          <span class="option-text">
+            <h3 class="option-name">Document</h3>
+            <p class="option-desc">PDF, spreadsheet, or file link</p>
+          </span>
+          <span class="option-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </button>
+        <button class="option" data-option="context">
+          <span class="option-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+          </span>
+          <span class="option-text">
+            <h3 class="option-name">Context <span class="option-tag private">Operator only</span></h3>
+            <p class="option-desc">Background info that's not founder-visible</p>
+          </span>
+          <span class="option-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </button>
+        <button class="option" data-option="update">
+          <span class="option-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <span class="option-text">
+            <h3 class="option-name">Update</h3>
+            <p class="option-desc">Progress note attached to a goal or milestone</p>
+          </span>
+          <span class="option-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
+        </button>
+      </div>
+
+      <button class="footer-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Review recent profile changes
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- ============ STAGE 2: TEXT INPUT ============ -->
+    <div class="stage text-stage" id="stage-text">
+      <div class="text-hero">
+        <h2 class="text-title">Tell Pathwai what happened</h2>
+        <p class="text-sub">Write the note first. Pathwai will draft the structured changes after it understands.</p>
+      </div>
+      <div class="compose-area" id="compose-area">
+        <textarea class="compose-textarea" id="compose-textarea" placeholder="e.g. Closed the Hatch contract today for $48k, 12-month term. ARC pushed to Q3 — flagged a budget review."></textarea>
+        <div class="compose-toolbar">
+          <button class="toolbar-btn" title="Attach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></button>
+          <button class="toolbar-btn" title="Voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M19 10a7 7 0 01-14 0M12 19v3"/></svg></button>
+          <button class="toolbar-btn" title="Paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+          <span class="toolbar-divider"></span>
+          <button class="toolbar-btn" title="Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></button>
+          <span class="toolbar-meta" id="toolbar-meta"><b>0</b> words</span>
+        </div>
+      </div>
+      <div class="preview-strip empty" id="preview-strip">
+        <div class="preview-strip-h" id="preview-strip-h">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+          <span id="preview-strip-label">What Pathwai will draft</span>
+        </div>
+        <p class="preview-strip-text muted" id="preview-strip-text">Start typing — Pathwai will detect what fields to update as you write.</p>
+        <div class="field-chips" id="field-chips"></div>
+      </div>
+    </div>
+
+    <!-- ============ STAGE 3: DRAFTING ============ -->
+    <div class="drafting-stage" id="stage-drafting">
+      <div class="drafting-orb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/>
+          <path d="M19 14l.7 2.1L22 17l-2.3.9L19 20l-.7-2.1L16 17l2.3-.9L19 14z"/>
+        </svg>
+      </div>
+      <h2 class="drafting-h">Drafting changes</h2>
+      <p class="drafting-sub">Pathwai is reading your note and matching it to founder profile fields.</p>
+      <div class="drafting-steps" id="draft-steps">
+        <div class="draft-step pending" data-i="0">
+          <span class="step-dot"></span>
+          <span>Parsing note for entities</span>
+          <span class="step-time"></span>
+        </div>
+        <div class="draft-step pending" data-i="1">
+          <span class="step-dot"></span>
+          <span>Matching to profile fields</span>
+          <span class="step-time"></span>
+        </div>
+        <div class="draft-step pending" data-i="2">
+          <span class="step-dot"></span>
+          <span>Composing diffs</span>
+          <span class="step-time"></span>
+        </div>
+        <div class="draft-step pending" data-i="3">
+          <span class="step-dot"></span>
+          <span>Scoring confidence</span>
+          <span class="step-time"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STAGE 4: REVIEW ============ -->
+    <div class="stage" id="stage-review">
+
+      <div class="review-summary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+        Pathwai drafted <b>4 changes</b> from your note. Review each one before saving.
+      </div>
+
+      <div class="source-quote">
+        <div class="source-quote-h">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Your note
+        </div>
+        <p class="source-quote-text" id="review-source">"Closed the Hatch contract today for $48k, 12-month term. ARC procurement pushed to Q3 — they flagged a budget review. Decision committee meets next Tuesday."</p>
+      </div>
+
+      <div class="diff-list" id="diff-list">
+
+        <!-- DIFF 1: Goal milestone -->
+        <div class="diff-card" data-diff="1">
+          <div class="diff-card-head">
+            <div class="diff-card-info">
+              <div class="diff-card-name">
+                <span class="diff-field">goal.milestone</span>
+              </div>
+              <div class="diff-card-label">Goal 1 · Convert pilots to paid</div>
+            </div>
+            <span class="conf high">
+              <span class="conf-bars"><i></i><i></i><i></i></span>
+              High
+            </span>
+            <button class="diff-dismiss" aria-label="Dismiss" data-action="dismiss">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="diff-body">
+            <div class="diff-row">
+              <span class="diff-side">Old</span>
+              <span class="diff-content"><span class="diff-old">Hatch pilot extension renewed (Mar 14) · Land first paid contract (in progress)</span></span>
+            </div>
+            <div class="diff-row">
+              <span class="diff-side">New</span>
+              <span class="diff-content"><span class="diff-new">Hatch pilot extension renewed (Mar 14) · <mark>Hatch contract signed · $48k · 12-month term (May 5) ✓</mark></span></span>
+            </div>
+          </div>
+          <div class="diff-actions">
+            <button class="diff-action-btn" data-action="apply">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+              Accept
+            </button>
+            <button class="diff-action-btn" data-action="edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+          </div>
+        </div>
+
+        <!-- DIFF 2: Revenue -->
+        <div class="diff-card" data-diff="2">
+          <div class="diff-card-head">
+            <div class="diff-card-info">
+              <div class="diff-card-name">
+                <span class="diff-field">venture.revenue</span>
+              </div>
+              <div class="diff-card-label">Annual contract value</div>
+            </div>
+            <span class="conf high">
+              <span class="conf-bars"><i></i><i></i><i></i></span>
+              High
+            </span>
+            <button class="diff-dismiss" aria-label="Dismiss" data-action="dismiss">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="diff-body">
+            <div class="diff-row">
+              <span class="diff-side">Old</span>
+              <span class="diff-content"><span class="diff-old empty">Pilot revenue · ~$8k MRR</span></span>
+            </div>
+            <div class="diff-row">
+              <span class="diff-side">New</span>
+              <span class="diff-content"><span class="diff-new"><mark>$48k ACV (Hatch · 12-month annual)</mark> · Pilot MRR continues</span></span>
+            </div>
+          </div>
+          <div class="diff-actions">
+            <button class="diff-action-btn" data-action="apply">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+              Accept
+            </button>
+            <button class="diff-action-btn" data-action="edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+          </div>
+        </div>
+
+        <!-- DIFF 3: Blocker -->
+        <div class="diff-card" data-diff="3">
+          <div class="diff-card-head">
+            <div class="diff-card-info">
+              <div class="diff-card-name">
+                <span class="diff-field">goal.blocker</span>
+              </div>
+              <div class="diff-card-label">New blocker on Goal 1</div>
+            </div>
+            <span class="conf med">
+              <span class="conf-bars"><i></i><i></i><i></i></span>
+              Medium
+            </span>
+            <button class="diff-dismiss" aria-label="Dismiss" data-action="dismiss">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="diff-body">
+            <div class="diff-row">
+              <span class="diff-side">Old</span>
+              <span class="diff-content"><span class="diff-old empty">No blockers reported</span></span>
+            </div>
+            <div class="diff-row">
+              <span class="diff-side">New</span>
+              <span class="diff-content"><span class="diff-new"><mark>ARC procurement pushed to Q3 · budget review flagged</mark></span></span>
+            </div>
+          </div>
+          <div class="diff-actions">
+            <button class="diff-action-btn" data-action="apply">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+              Accept
+            </button>
+            <button class="diff-action-btn" data-action="edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+          </div>
+        </div>
+
+        <!-- DIFF 4: Activity -->
+        <div class="diff-card" data-diff="4">
+          <div class="diff-card-head">
+            <div class="diff-card-info">
+              <div class="diff-card-name">
+                <span class="diff-field">activity.note</span>
+              </div>
+              <div class="diff-card-label">Activity log entry</div>
+            </div>
+            <span class="conf high">
+              <span class="conf-bars"><i></i><i></i><i></i></span>
+              High
+            </span>
+            <button class="diff-dismiss" aria-label="Dismiss" data-action="dismiss">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="diff-body">
+            <div class="diff-row">
+              <span class="diff-side">New</span>
+              <span class="diff-content"><span class="diff-new">Logged: <mark>Hatch contract signed · ARC delayed</mark> (May 5)</span></span>
+            </div>
+          </div>
+          <div class="diff-actions">
+            <button class="diff-action-btn" data-action="apply">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+              Accept
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ STAGE 5: SAVED ============ -->
+    <div class="saved-stage" id="stage-saved">
+      <div class="saved-check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+      </div>
+      <h2 class="saved-h">Saved to Amina's profile</h2>
+      <p class="saved-sub">All changes are reflected on the founder profile and visible to the BFN network.</p>
+
+      <div class="saved-summary">
+        <div class="saved-summary-h">What changed</div>
+        <ul class="saved-summary-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>Goal 1 milestone updated</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>Annual contract value set to $48k</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>Blocker added to Goal 1</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>Activity logged</li>
+        </ul>
+      </div>
+
+      <div class="saved-actions">
+        <button class="saved-action" id="undo-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5"/></svg>
+          Undo
+        </button>
+        <button class="saved-action" id="view-profile-btn">
+          View profile
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COMPOSE FOOT (text stage) -->
+  <div class="compose-foot" id="compose-foot" style="display: none;">
+    <div class="compose-foot-hint">
+      <b>Nothing changes yet.</b> Pathwai drafts; you confirm before save.
+    </div>
+    <button class="send-btn" id="send-btn" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      <span id="send-label">Send to Pathwai</span>
+    </button>
+  </div>
+
+  <!-- REVIEW FOOT -->
+  <div class="review-foot" id="review-foot" style="display: none;">
+    <div class="review-foot-hint">
+      <b id="review-foot-count">4 changes</b> · review individually before saving
+    </div>
+    <button class="save-btn" id="save-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+      Save all
+    </button>
+  </div>
+
+  <!-- DEMO POINTER -->
+  <div class="demo-pointer" id="demo-pointer"></div>
+</div>
+
+<!-- DEMO CAPTION -->
+<div class="demo-caption hidden" id="demo-caption"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+let isThinking = false;
+let isPlaying = false;
+
+/* ============ STAGE NAVIGATION ============ */
+const STAGES = ['stage-chooser', 'stage-text', 'stage-drafting', 'stage-review', 'stage-saved'];
+
+function showStage(id) {
+  STAGES.forEach(s => {
+    const el = $(s);
+    if (s === id) {
+      el.classList.add('active');
+    } else {
+      el.classList.remove('active');
+    }
+  });
+
+  // Update step counter
+  const idx = STAGES.indexOf(id);
+  if (idx >= 0) $('demo-step').textContent = `${idx + 1} / 5`;
+
+  // Show/hide foot bars
+  $('compose-foot').style.display = (id === 'stage-text') ? 'flex' : 'none';
+  $('review-foot').style.display = (id === 'stage-review') ? 'flex' : 'none';
+
+  // Header changes
+  if (id === 'stage-chooser') {
+    $('back-btn').classList.add('hidden');
+    $('panel-title').textContent = 'What do you want to add?';
+    $('panel-eyebrow').innerHTML = '<span class="crumb here">Add content</span>';
+  } else if (id === 'stage-text') {
+    $('back-btn').classList.remove('hidden');
+    $('panel-title').textContent = 'Tell Pathwai what happened';
+    $('panel-eyebrow').innerHTML = '<span class="crumb">Add content</span><span class="sep">/</span><span class="crumb here">Text</span>';
+  } else if (id === 'stage-drafting') {
+    $('back-btn').classList.add('hidden');
+    $('panel-title').textContent = 'Drafting…';
+    $('panel-eyebrow').innerHTML = '<span class="crumb">Add content</span><span class="sep">/</span><span class="crumb">Text</span><span class="sep">/</span><span class="crumb here">Drafting</span>';
+  } else if (id === 'stage-review') {
+    $('back-btn').classList.remove('hidden');
+    $('panel-title').textContent = 'Review changes';
+    $('panel-eyebrow').innerHTML = '<span class="crumb">Add content</span><span class="sep">/</span><span class="crumb here">Review</span>';
+  } else if (id === 'stage-saved') {
+    $('back-btn').classList.add('hidden');
+    $('panel-title').textContent = 'Saved';
+    $('panel-eyebrow').innerHTML = '<span class="crumb here">Saved</span>';
+  }
+
+  $('body').scrollTop = 0;
+}
+
+/* ============ POINTER + CAPTION ============ */
+const pointer = $('demo-pointer');
+const caption = $('demo-caption');
+const panelEl = $('panel');
+
+function showPointer(targetEl, captionText) {
+  if (!targetEl) return;
+  const panelRect = panelEl.getBoundingClientRect();
+  const targetRect = targetEl.getBoundingClientRect();
+  const x = targetRect.left + targetRect.width / 2 - panelRect.left;
+  const y = targetRect.top + targetRect.height / 2 - panelRect.top;
+  pointer.style.left = x + 'px';
+  pointer.style.top = y + 'px';
+  pointer.classList.add('show');
+  if (captionText) showCaption(captionText);
+}
+
+function tapPointer() {
+  pointer.classList.remove('tap');
+  void pointer.offsetWidth;
+  pointer.classList.add('tap');
+}
+
+function hidePointer() {
+  pointer.classList.remove('show', 'tap');
+  hideCaption();
+}
+
+function showCaption(text) {
+  caption.innerHTML = text;
+  caption.classList.remove('hidden');
+}
+
+function hideCaption() {
+  caption.classList.add('hidden');
+}
+
+/* ============ STAGE 2: TEXT INPUT — type animation ============ */
+const ta = $('compose-textarea');
+const sendBtn = $('send-btn');
+
+async function typeText(text, speed = 35) {
+  ta.value = '';
+  ta.dispatchEvent(new Event('input'));
+  ta.focus();
+  for (let i = 0; i < text.length; i++) {
+    ta.value += text[i];
+    ta.dispatchEvent(new Event('input'));
+    await sleep(speed + Math.random() * 30);
+  }
+}
+
+ta.addEventListener('input', () => {
+  const val = ta.value;
+  const trimmed = val.trim();
+  const wc = trimmed.length === 0 ? 0 : trimmed.split(/\s+/).length;
+  $('toolbar-meta').innerHTML = `<b>${wc}</b> word${wc === 1 ? '' : 's'}`;
+
+  if (trimmed.length > 0) {
+    sendBtn.classList.add('ready');
+    sendBtn.disabled = false;
+    $('compose-area').classList.add('has-content');
+  } else {
+    sendBtn.classList.remove('ready', 'thinking');
+    sendBtn.disabled = true;
+    $('compose-area').classList.remove('has-content');
+  }
+
+  clearTimeout(detectTimer);
+  if (trimmed.length === 0) {
+    $('preview-strip').classList.add('empty');
+    $('preview-strip-text').textContent = 'Start typing — Pathwai will detect what fields to update as you write.';
+    $('preview-strip-text').classList.add('muted');
+    $('field-chips').innerHTML = '';
+    $('preview-strip-label').textContent = 'What Pathwai will draft';
+    $('preview-strip-h').classList.remove('thinking');
+    return;
+  }
+  if (trimmed.length < 10) {
+    $('preview-strip').classList.add('empty');
+    $('preview-strip-text').textContent = 'Keep going — Pathwai needs a bit more to understand.';
+    return;
+  }
+
+  $('preview-strip').classList.remove('empty');
+  $('preview-strip-h').classList.add('thinking');
+  $('preview-strip-label').textContent = 'Pathwai is reading…';
+  $('preview-strip-text').textContent = 'Detecting fields and entities…';
+  $('preview-strip-text').classList.remove('muted');
+  $('field-chips').innerHTML = '';
+  detectTimer = setTimeout(() => detectFields(trimmed), 500);
+});
+
+let detectTimer;
+function detectFields(text) {
+  const detected = [];
+  if (/contract|signed|paid|hatch|arc/i.test(text)) detected.push('goal.milestone');
+  if (/\$[\d,]+|\d+k|revenue|mrr|acv/i.test(text)) detected.push('venture.revenue');
+  if (/blocked|stuck|risk|push|delay|pushed|review/i.test(text)) detected.push('goal.blocker');
+  detected.push('activity.note');
+
+  $('preview-strip-h').classList.remove('thinking');
+  $('preview-strip-label').textContent = `Pathwai found ${detected.length} field${detected.length === 1 ? '' : 's'}`;
+
+  if (detected.length === 1) {
+    $('preview-strip-text').innerHTML = `Pathwai will draft an <b>activity log entry</b> on the founder's profile. Nothing else changes.`;
+  } else {
+    $('preview-strip-text').innerHTML = `Pathwai will draft updates to <b>${detected.length - 1} field${detected.length === 2 ? '' : 's'}</b> plus an activity log entry. You'll see the changes before anything saves.`;
+  }
+  $('preview-strip-text').classList.remove('muted');
+
+  $('field-chips').innerHTML = '';
+  detected.forEach((f, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'field-chip';
+    chip.style.animationDelay = (i * 0.05) + 's';
+    chip.textContent = f;
+    $('field-chips').appendChild(chip);
+  });
+}
+
+/* ============ STAGE 3: DRAFTING ============ */
+async function runDraftingSteps() {
+  const steps = $('draft-steps').querySelectorAll('.draft-step');
+  const times = ['1.2s', '2.4s', '3.1s', '4.0s'];
+
+  // Reset
+  steps.forEach(s => {
+    s.classList.remove('done', 'active');
+    s.classList.add('pending');
+    s.querySelector('.step-time').textContent = '';
+  });
+
+  for (let i = 0; i < steps.length; i++) {
+    steps[i].classList.remove('pending');
+    steps[i].classList.add('active');
+    await sleep(900 + Math.random() * 400);
+    steps[i].classList.remove('active');
+    steps[i].classList.add('done');
+    steps[i].querySelector('.step-time').textContent = times[i];
+  }
+}
+
+/* ============ STAGE 4: REVIEW INTERACTIONS ============ */
+function updateReviewCount() {
+  const remaining = document.querySelectorAll('.diff-card:not(.dismissed):not(.applied-removed)').length;
+  $('review-foot-count').textContent = `${remaining} change${remaining === 1 ? '' : 's'}`;
+  if (remaining === 0) {
+    $('save-btn').disabled = true;
+  } else {
+    $('save-btn').disabled = false;
+  }
+}
+
+document.querySelectorAll('.diff-card').forEach(card => {
+  card.querySelectorAll('[data-action]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const action = btn.dataset.action;
+      handleDiffAction(card, action);
+    });
+  });
+});
+
+function handleDiffAction(card, action) {
+  if (action === 'dismiss') {
+    card.classList.add('dismissed');
+    setTimeout(() => updateReviewCount(), 200);
+  } else if (action === 'apply') {
+    // Replace actions with "applied" indicator
+    const actions = card.querySelector('.diff-actions');
+    actions.innerHTML = `
+      <span class="diff-applied-msg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>
+        Accepted
+      </span>
+      <button class="diff-action-btn" data-action="undo-apply" style="margin-left: auto;">Undo</button>
+    `;
+    card.classList.add('applied');
+    actions.querySelector('[data-action="undo-apply"]').addEventListener('click', e => {
+      e.stopPropagation();
+      restoreCardActions(card);
+    });
+  } else if (action === 'edit') {
+    enableEditMode(card);
+  }
+}
+
+function restoreCardActions(card) {
+  card.classList.remove('applied');
+  const diffNum = card.dataset.diff;
+  const actions = card.querySelector('.diff-actions');
+  actions.innerHTML = `
+    <button class="diff-action-btn" data-action="apply">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+      Accept
+    </button>
+    <button class="diff-action-btn" data-action="edit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edit
+    </button>
+  `;
+  actions.querySelectorAll('[data-action]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      handleDiffAction(card, btn.dataset.action);
+    });
+  });
+}
+
+function enableEditMode(card) {
+  const newRow = card.querySelector('.diff-row:last-child .diff-content');
+  const currentText = newRow.textContent.trim();
+  newRow.innerHTML = `<input class="diff-edit-input" value="${currentText.replace(/"/g, '&quot;')}" />`;
+  const input = newRow.querySelector('input');
+  input.focus();
+  input.select();
+  input.addEventListener('blur', () => {
+    const val = input.value;
+    newRow.innerHTML = `<span class="diff-new"><mark>${val}</mark></span>`;
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') input.blur();
+    if (e.key === 'Escape') {
+      newRow.innerHTML = `<span class="diff-new"><mark>${currentText}</mark></span>`;
+    }
+  });
+}
+
+/* ============ ACTION HANDLERS ============ */
+
+// Quick send (chooser)
+const qInput = $('quick-input');
+const qSend = $('quick-send');
+qInput.addEventListener('input', () => {
+  qInput.style.height = 'auto';
+  qInput.style.height = Math.min(qInput.scrollHeight, 120) + 'px';
+  if (qInput.value.trim()) {
+    qSend.classList.add('ready');
+    qSend.disabled = false;
+  } else {
+    qSend.classList.remove('ready');
+    qSend.disabled = true;
+  }
+});
+qSend.addEventListener('click', () => {
+  const text = qInput.value.trim();
+  if (!text) return;
+  showStage('stage-text');
+  ta.value = text;
+  ta.dispatchEvent(new Event('input'));
+});
+
+// Option clicks
+document.querySelectorAll('.option').forEach(o => {
+  o.addEventListener('click', () => {
+    showStage('stage-text');
+  });
+});
+
+// Back
+$('back-btn').addEventListener('click', () => {
+  if (isThinking) return;
+  const active = STAGES.find(s => $(s).classList.contains('active'));
+  if (active === 'stage-text') showStage('stage-chooser');
+  else if (active === 'stage-review') showStage('stage-text');
+});
+
+// Send
+sendBtn.addEventListener('click', async () => {
+  if (sendBtn.disabled) return;
+  isThinking = true;
+  showStage('stage-drafting');
+  await runDraftingSteps();
+  await sleep(300);
+  showStage('stage-review');
+  isThinking = false;
+});
+
+// Save all
+$('save-btn').addEventListener('click', () => {
+  showStage('stage-saved');
+});
+
+// View profile / undo
+$('view-profile-btn').addEventListener('click', () => {
+  resetFlow();
+});
+$('undo-btn').addEventListener('click', () => {
+  showStage('stage-review');
+});
+
+/* ============ AUTO-PLAY DEMO ============ */
+async function playDemo() {
+  if (isPlaying) return;
+  isPlaying = true;
+  resetFlow();
+  $('play-btn').disabled = true;
+  $('reset-btn').disabled = true;
+
+  await sleep(600);
+
+  // Step 1: Highlight + click Text option
+  showCaption('1 · Pick the <b>Text</b> path');
+  const textOpt = $('opt-text');
+  showPointer(textOpt, '1 · Pick the <b>Text</b> path');
+  await sleep(800);
+  tapPointer();
+  textOpt.classList.add('demo-highlight');
+  await sleep(400);
+  hidePointer();
+  textOpt.classList.remove('demo-highlight');
+  showStage('stage-text');
+
+  await sleep(700);
+
+  // Step 2: Type the note
+  showCaption('2 · Write what happened');
+  await typeText("Closed the Hatch contract today for $48k, 12-month term. ARC procurement pushed to Q3 — they flagged a budget review. Decision committee meets next Tuesday.", 25);
+  await sleep(1200);
+
+  // Step 3: Send
+  showCaption('3 · Send to Pathwai');
+  showPointer($('send-btn'));
+  await sleep(700);
+  tapPointer();
+  await sleep(400);
+  hidePointer();
+  isThinking = true;
+  showStage('stage-drafting');
+  await runDraftingSteps();
+  await sleep(400);
+
+  // Step 4: Review opens
+  showStage('stage-review');
+  isThinking = false;
+  showCaption('4 · Review structured changes · diffs with confidence');
+  await sleep(1800);
+
+  // Demo: dismiss the medium-confidence one
+  showCaption('5 · Dismiss the medium-confidence change');
+  const medCard = document.querySelector('.diff-card[data-diff="3"]');
+  const dismissBtn = medCard.querySelector('[data-action="dismiss"]');
+  showPointer(dismissBtn);
+  await sleep(700);
+  tapPointer();
+  await sleep(200);
+  handleDiffAction(medCard, 'dismiss');
+  hidePointer();
+  await sleep(800);
+
+  // Edit one
+  showCaption('6 · Edit a value inline');
+  const editBtn = document.querySelector('.diff-card[data-diff="2"] [data-action="edit"]');
+  if (editBtn) {
+    showPointer(editBtn);
+    await sleep(700);
+    tapPointer();
+    await sleep(200);
+    enableEditMode(document.querySelector('.diff-card[data-diff="2"]'));
+    hidePointer();
+    await sleep(1400);
+    document.querySelector('.diff-card[data-diff="2"] .diff-edit-input')?.blur();
+    await sleep(800);
+  }
+
+  // Save all
+  showCaption('7 · Save all changes');
+  showPointer($('save-btn'));
+  await sleep(700);
+  tapPointer();
+  await sleep(300);
+  hidePointer();
+  showStage('stage-saved');
+
+  await sleep(2000);
+  hideCaption();
+  $('play-btn').disabled = false;
+  $('reset-btn').disabled = false;
+  isPlaying = false;
+}
+
+function resetFlow() {
+  // Reset all state
+  showStage('stage-chooser');
+  ta.value = '';
+  ta.dispatchEvent(new Event('input'));
+  qInput.value = '';
+  qInput.dispatchEvent(new Event('input'));
+
+  // Reset diff cards
+  document.querySelectorAll('.diff-card').forEach(card => {
+    card.classList.remove('dismissed', 'applied');
+    const diffNum = card.dataset.diff;
+    const actions = card.querySelector('.diff-actions');
+    if (diffNum === '4') {
+      actions.innerHTML = `
+        <button class="diff-action-btn" data-action="apply">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+          Accept
+        </button>
+      `;
+    } else {
+      actions.innerHTML = `
+        <button class="diff-action-btn" data-action="apply">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+          Accept
+        </button>
+        <button class="diff-action-btn" data-action="edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit
+        </button>
+      `;
+    }
+    actions.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        handleDiffAction(card, btn.dataset.action);
+      });
+    });
+  });
+  updateReviewCount();
+  hidePointer();
+  hideCaption();
+}
+
+$('play-btn').addEventListener('click', playDemo);
+$('reset-btn').addEventListener('click', resetFlow);
+
+updateReviewCount();
+</script>
+
+</body>
+</html>

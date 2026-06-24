@@ -1,0 +1,28 @@
+{
+  "$schema": "../widget-schema.json",
+  "id": "stakeholder_card",
+  "name": "Stakeholder card",
+  "version": "1.0.0",
+  "family": "operational",
+  "purpose": "List of the people involved in a corporate decision with initials, role, and current review responsibility.",
+  "customer_types": ["corporate"],
+  "valid_stages": ["negotiation", "signed"],
+  "required_pack_fields": ["domain.proposal.stakeholders"],
+  "optional_pack_fields": [],
+  "required_signals": [],
+  "conditional_render": null,
+  "config_options": {
+    "max_items": {
+      "type": "integer",
+      "default": 4,
+      "min": 1,
+      "max": 8,
+      "description": "Maximum visible stakeholders before collapse."
+    }
+  },
+  "can_pair_horizontally": true,
+  "status": "active",
+  "deprecated_by": null,
+  "introduced_at": "2026-04-20",
+  "render_note": "Warm-tinted stakeholder panel with stacked person rows. Each row has a circular initials chip, bold name, and muted role line. Used as the left side of the proposal overview split in the corporate sample."
+}

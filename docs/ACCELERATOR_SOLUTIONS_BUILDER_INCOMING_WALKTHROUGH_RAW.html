@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solutions builder walkthrough</title>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --muted: #F2F1ED;
+    --hover: #EAE9E3;
+    --text: #1A1A19;
+    --text-2: #6B6A65;
+    --text-3: #9A9893;
+    --border: rgba(0,0,0,0.07);
+    --border-strong: rgba(0,0,0,0.14);
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --r-card: 20px;
+    --green: #3B6D11;
+    --green-bg: #EAF3DE;
+    --amber: #BA7517;
+    --amber-bg: #FAEEDA;
+    --red: #A32D2D;
+    --red-bg: #FCEBEB;
+    --blue: #185FA5;
+    --blue-bg: #E6F1FB;
+    --purple: #534AB7;
+    --purple-bg: #EEEDFE;
+    --coral: #D85A30;
+    --coral-bg: #FAECE7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--muted);
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* WALKTHROUGH SHELL */
+  .walkthrough {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+  .walkthrough-header {
+    margin-bottom: 28px;
+  }
+  .walkthrough-title {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .walkthrough-subtitle {
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  .step {
+    margin-bottom: 36px;
+  }
+  .step-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .step-num {
+    width: 24px; height: 24px;
+    background: var(--text);
+    color: var(--surface);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--text-2);
+    margin-left: 34px;
+    margin-bottom: 14px;
+    max-width: 720px;
+  }
+  .step-frame {
+    border-radius: var(--r-lg);
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .frame-chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--muted);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .frame-chrome .light {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--text-3);
+    opacity: 0.4;
+  }
+  .frame-chrome .url {
+    margin-left: 10px;
+    font-size: 11.5px;
+    color: var(--text-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  /* COMMON CHROME (inside frames) */
+  .app-shell {
+    background: var(--bg);
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    height: 44px;
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .scope {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    background: var(--purple-bg);
+    color: #3C3489;
+    border-radius: var(--r-sm);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  .scope i { font-size: 12px; }
+  .scope.tenant {
+    background: var(--muted);
+    color: var(--text);
+  }
+  .crumb i.sep { color: var(--text-3); font-size: 12px; }
+  .crumb .now { color: var(--text); font-weight: 500; }
+  .crumb .ctx { color: var(--text-2); }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .user-chip .avatar {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 500;
+  }
+  .user-chip .avatar.member {
+    background: var(--purple);
+  }
+
+  /* MAIN COLUMNS */
+  .main {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    min-height: 620px;
+  }
+  .sidebar {
+    background: var(--surface);
+    border-right: 0.5px solid var(--border);
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .nav-group { display: flex; flex-direction: column; gap: 1px; }
+  .nav-label {
+    font-size: 10.5px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    padding: 0 10px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px;
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .nav-item.active {
+    background: var(--muted);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .nav-item i { font-size: 15px; color: var(--text-3); }
+  .nav-item.active i { color: var(--text); }
+  .nav-item .count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .page-header {
+    padding: 22px 28px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--bg);
+  }
+  .page-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 3px;
+  }
+  .page-subtitle {
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .page-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    padding: 6px 12px;
+    border-radius: var(--r-md);
+    font-size: 13px;
+    border: 0.5px solid var(--border);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+  }
+  .btn:hover { background: var(--muted); }
+  .btn i { font-size: 14px; }
+  .btn-primary {
+    background: var(--text);
+    color: var(--surface);
+    border: none;
+    font-weight: 500;
+  }
+
+  /* TABLES */
+  .filter-bar {
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--bg);
+  }
+  .tabs {
+    display: flex;
+    gap: 2px;
+  }
+  .tab {
+    padding: 5px 11px;
+    border-radius: var(--r-sm);
+    font-size: 12.5px;
+    color: var(--text-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab.active {
+    background: var(--muted);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .tab .num {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .tab.active .num { color: var(--text-2); }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: 12.5px;
+    color: var(--text-3);
+    min-width: 220px;
+  }
+  .search i { font-size: 13px; }
+  .search .ph { color: var(--text-3); }
+
+  table.t {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--bg);
+  }
+  table.t thead th {
+    text-align: left;
+    padding: 9px 14px;
+    font-size: 11px;
+    color: var(--text-3);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 0.5px solid var(--border);
+  }
+  table.t tbody td {
+    padding: 11px 14px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: middle;
+  }
+  table.t tbody tr.highlight {
+    background: var(--blue-bg);
+  }
+  td .row-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  td .row-cell .icon {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--muted);
+    color: var(--text-2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  td .row-cell .icon i { font-size: 14px; }
+  td .row-cell .icon.purple { background: var(--purple-bg); color: var(--purple); }
+  td .row-cell .icon.blue { background: var(--blue-bg); color: var(--blue); }
+  td .row-cell .icon.green { background: var(--green-bg); color: var(--green); }
+  td .row-cell .icon.coral { background: var(--coral-bg); color: var(--coral); }
+  td .name-stack { display: flex; flex-direction: column; min-width: 0; }
+  td .name-stack .primary { font-weight: 500; }
+  td .name-stack .secondary {
+    font-size: 11.5px;
+    color: var(--text-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  td.muted { color: var(--text-2); }
+  td.mono {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  td .tenant-cell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  td .tenant-cell .tag {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    color: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 500;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .pill.draft { background: var(--muted); color: var(--text-2); }
+  .pill.draft .dot { background: var(--text-3); }
+  .pill.published { background: var(--green-bg); color: var(--green); }
+  .pill.published .dot { background: var(--green); }
+  .pill.running { background: var(--blue-bg); color: var(--blue); }
+  .pill.running .dot { background: var(--blue); animation: pulse 1.6s infinite; }
+  .pill.failed { background: var(--red-bg); color: var(--red); }
+  .pill.failed .dot { background: var(--red); }
+  .pill.degraded { background: var(--amber-bg); color: var(--amber); }
+  .pill.degraded .dot { background: var(--amber); }
+  .pill.installed { background: var(--green-bg); color: var(--green); }
+  .pill.installed .dot { background: var(--green); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* MODAL — Create new solution */
+  .modal-overlay {
+    background: rgba(20,20,18,0.32);
+    padding: 40px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 620px;
+  }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+  .modal-header {
+    padding: 20px 24px 14px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .modal-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 3px;
+  }
+  .modal-subtitle {
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .modal-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-label {
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .field-input {
+    padding: 9px 11px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: 13px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .field-input.placeholder { color: var(--text-3); }
+  .field-input.focused {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-bg);
+    outline: none;
+  }
+  .field-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    font-size: 13px;
+    background: var(--surface);
+  }
+  .field-control .val { flex: 1; }
+  .field-control .val.mono {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+  }
+  .field-control .val.dim { color: var(--text-3); }
+  .field-control .chev {
+    color: var(--text-3);
+    font-size: 13px;
+  }
+  .template-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .template-card {
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .template-card.selected {
+    border: 1.5px solid var(--blue);
+    background: var(--blue-bg);
+    padding: 11.5px;
+  }
+  .template-card .icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .template-card .icon i { font-size: 14px; }
+  .template-card .name {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .template-card .desc {
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .modal-footer {
+    padding: 14px 24px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--bg);
+  }
+  .modal-close {
+    padding: 5px;
+    line-height: 0;
+    color: var(--text-2);
+    border-radius: var(--r-sm);
+  }
+  .modal-close i { font-size: 16px; }
+
+  /* BUILDER (step 3) - splits into design + preview */
+  .builder-split {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    min-height: 560px;
+  }
+  .builder-main {
+    padding: 24px 28px;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+  .builder-section {
+    margin-bottom: 22px;
+  }
+  .section-label {
+    font-size: 10.5px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .kv-list {
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .kv-row {
+    display: flex;
+    align-items: center;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    border-bottom: 0.5px solid var(--border);
+    gap: 12px;
+  }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-row .k {
+    color: var(--text-2);
+    min-width: 110px;
+  }
+  .kv-row .v.mono {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .kv-row .v {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kv-row .v-pill {
+    margin-left: auto;
+  }
+
+  /* Block list (ordered) */
+  .block-list {
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .block-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    gap: 10px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 12.5px;
+  }
+  .block-row.dragging {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+  }
+  .block-row:last-child { border-bottom: none; }
+  .block-row .ord {
+    font-size: 11px;
+    color: var(--text-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    min-width: 18px;
+  }
+  .block-row .icon {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--muted);
+    color: var(--text-2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .block-row .icon i { font-size: 13px; }
+  .block-row .icon.blue { background: var(--blue-bg); color: var(--blue); }
+  .block-row .icon.purple { background: var(--purple-bg); color: var(--purple); }
+  .block-row .icon.coral { background: var(--coral-bg); color: var(--coral); }
+  .block-row .name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+  }
+  .block-row .source {
+    font-size: 11px;
+    color: var(--text-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .block-row .size-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    background: var(--muted);
+    color: var(--text-2);
+    border-radius: 4px;
+  }
+  .block-row .grip i {
+    font-size: 14px;
+    color: var(--text-3);
+    cursor: grab;
+  }
+  .add-row {
+    padding: 10px 12px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .add-row i { font-size: 13px; }
+
+  /* PREVIEW */
+  .preview {
+    background: var(--muted);
+    border-left: 0.5px solid var(--border);
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .preview-label {
+    font-size: 11px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .preview-tag {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    background: var(--surface);
+    color: var(--text-2);
+    border-radius: 4px;
+    border: 0.5px solid var(--border);
+  }
+  .preview-canvas {
+    background: var(--surface);
+    border-radius: var(--r-card);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 480px;
+    border: 0.5px solid var(--border);
+  }
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Widget cards (iOS style) */
+  .w {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+  }
+  .w.span-2 { grid-column: span 2; min-height: 130px; }
+  .w-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: auto;
+  }
+  .w-icon i { font-size: 13px; }
+  .w-icon.purple { background: var(--purple-bg); color: var(--purple); }
+  .w-icon.blue { background: var(--blue-bg); color: var(--blue); }
+  .w-icon.coral { background: var(--coral-bg); color: var(--coral); }
+  .w-icon.amber { background: var(--amber-bg); color: var(--amber); }
+  .w-body { margin-top: 10px; }
+  .w-value {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .w-value .unit {
+    font-size: 12px;
+    color: var(--text-2);
+    font-weight: 400;
+    margin-left: 2px;
+  }
+  .w-label {
+    font-size: 11px;
+    color: var(--text-2);
+    margin-top: 4px;
+  }
+  .w-title {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .w-sub {
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+  .w-header {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .w-text { min-width: 0; flex: 1; }
+  .w-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .w-list .row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .w-list .when {
+    margin-left: auto;
+    color: var(--text-3);
+    font-size: 10px;
+  }
+  .w-list .check {
+    width: 11px; height: 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .w-list .check.done {
+    background: var(--text);
+    border-color: var(--text);
+  }
+  .w-list .done-text {
+    color: var(--text-3);
+    text-decoration: line-through;
+  }
+
+  /* METRIC CONTRACTS (step 4) */
+  .contract-list {
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .contract-row {
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .contract-row:last-child { border-bottom: none; }
+  .contract-row .icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .contract-row .icon i { font-size: 14px; }
+  .contract-row .icon.green { background: var(--green-bg); color: var(--green); }
+  .contract-row .icon.amber { background: var(--amber-bg); color: var(--amber); }
+  .contract-row .icon.gray { background: var(--muted); color: var(--text-2); }
+  .contract-row .body { flex: 1; min-width: 0; }
+  .contract-row .name {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .contract-row .meta {
+    font-size: 11.5px;
+    color: var(--text-2);
+    margin-bottom: 6px;
+  }
+  .contract-row .meta code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    background: var(--muted);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .contract-row .threshold {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    background: var(--muted);
+    border-radius: var(--r-sm);
+    font-size: 11.5px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .contract-row .threshold .op { color: var(--text-3); }
+
+  /* RELEASE PANEL (step 5) */
+  .release-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 24px 28px;
+  }
+  .release-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .release-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .release-card-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .release-card-meta {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .diff-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .diff-row .sign {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+  }
+  .diff-row .sign.add { background: var(--green-bg); color: var(--green); }
+  .diff-row .sign.mod { background: var(--amber-bg); color: var(--amber); }
+  .diff-row .sign.rm { background: var(--red-bg); color: var(--red); }
+  .diff-row .text {
+    flex: 1;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .checklist-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .checklist-row .icon {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .checklist-row .icon i { font-size: 11px; }
+  .checklist-row .icon.green { background: var(--green); color: var(--surface); }
+  .checklist-row .icon.gray { background: var(--muted); color: var(--text-3); border: 0.5px solid var(--border); }
+  .checklist-row .body {
+    flex: 1;
+    min-width: 0;
+  }
+  .checklist-row .body .label {
+    color: var(--text);
+  }
+  .checklist-row .body .sub {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 1px;
+  }
+  .checklist-row.pending .body .label {
+    color: var(--text-2);
+  }
+
+  /* RUN PROGRESS (step 6) */
+  .run-state {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    background: var(--blue-bg);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .run-state .spinner {
+    width: 24px; height: 24px;
+    border: 2px solid var(--blue-bg);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .run-state .info { flex: 1; }
+  .run-state .title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--blue);
+  }
+  .run-state .sub {
+    font-size: 12px;
+    color: var(--blue);
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+  .run-id {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--blue);
+    background: var(--surface);
+    padding: 4px 9px;
+    border-radius: var(--r-sm);
+  }
+
+  .activity-list {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .activity-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 12.5px;
+  }
+  .activity-row:last-child { border-bottom: none; }
+  .activity-row .step-icon {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .activity-row .step-icon i { font-size: 11px; }
+  .activity-row .step-icon.done { background: var(--green); color: var(--surface); }
+  .activity-row .step-icon.active {
+    background: var(--blue-bg);
+    color: var(--blue);
+    position: relative;
+  }
+  .activity-row .step-icon.active::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1.5px solid var(--blue);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.9s linear infinite;
+  }
+  .activity-row .step-icon.pending {
+    background: var(--muted);
+    color: var(--text-3);
+    border: 0.5px solid var(--border);
+  }
+  .activity-row .body { flex: 1; min-width: 0; }
+  .activity-row .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .activity-row.pending .label { color: var(--text-3); }
+  .activity-row .desc {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+  .activity-row .time {
+    font-size: 11px;
+    color: var(--text-3);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  /* INSTALLED LINK (step 7) */
+  .install-banner {
+    margin: 24px 28px 0;
+    background: var(--green-bg);
+    border: 0.5px solid var(--green-bg);
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .install-banner .icon {
+    width: 28px; height: 28px;
+    background: var(--green);
+    color: var(--surface);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .install-banner .icon i { font-size: 16px; }
+  .install-banner .info { flex: 1; }
+  .install-banner .info .title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green);
+  }
+  .install-banner .info .sub {
+    font-size: 11.5px;
+    color: var(--green);
+    opacity: 0.85;
+    margin-top: 1px;
+  }
+  .install-banner .url-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-md);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--text);
+  }
+  .install-banner .url-pill i { font-size: 13px; color: var(--text-3); }
+  .install-banner .url-pill .copy {
+    color: var(--text-3);
+    cursor: pointer;
+  }
+
+  /* TENANT DASHBOARD (step 8) */
+  .tenant-shell {
+    background: var(--bg);
+  }
+  .tenant-content {
+    padding: 28px 36px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .tenant-greeting {
+    margin-bottom: 22px;
+  }
+  .tenant-greeting h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .tenant-greeting p {
+    font-size: 13px;
+    color: var(--text-2);
+    margin: 0;
+  }
+  .tenant-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .tenant-w {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 16px;
+    min-height: 138px;
+    display: flex;
+    flex-direction: column;
+    border: 0.5px solid var(--border);
+  }
+  .tenant-w.span-1 { grid-column: span 1; }
+  .tenant-w.span-2 { grid-column: span 2; }
+  .tenant-w.span-4 { grid-column: span 4; }
+  .tenant-w .w-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    margin-bottom: auto;
+  }
+  .tenant-w .w-icon i { font-size: 14px; }
+  .tenant-w .w-value {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .tenant-w .w-label {
+    font-size: 12px;
+    color: var(--text-2);
+    margin-top: 4px;
+  }
+  .tenant-w .w-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .tenant-w .w-sub {
+    font-size: 11.5px;
+    color: var(--text-3);
+  }
+  .tenant-w .w-header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .tenant-w .w-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .tenant-w .w-list .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tenant-w .w-list .when {
+    margin-left: auto;
+    color: var(--text-3);
+    font-size: 11px;
+  }
+  .tenant-w .w-list .check {
+    width: 13px; height: 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .tenant-w .w-list .check.done {
+    background: var(--text);
+    border-color: var(--text);
+    position: relative;
+  }
+  .tenant-w .w-list .check.done::after {
+    content: "";
+    position: absolute;
+    left: 3px; top: 1px;
+    width: 4px; height: 6px;
+    border: solid var(--surface);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .tenant-w .w-list .done-text {
+    color: var(--text-3);
+    text-decoration: line-through;
+  }
+
+  /* Footer connector annotation */
+  .annotation {
+    margin-top: 12px;
+    margin-left: 34px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-left: 2px solid var(--border-strong);
+    font-size: 12px;
+    color: var(--text-2);
+    max-width: 760px;
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  }
+  .annotation code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--surface);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--text);
+    font-size: 11.5px;
+    border: 0.5px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="walkthrough">
+
+  <div class="walkthrough-header">
+    <h1 class="walkthrough-title">Solutions builder walkthrough</h1>
+    <p class="walkthrough-subtitle">From draft to instantiated tenant portal. Superadmin internal flow → Temporal workflow → tenant runtime.</p>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 1: Solutions list -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">1</span>
+      <span class="step-title">Open the Solutions table</span>
+    </div>
+    <p class="step-desc">Superadmin lands on the internal solutions index. Existing solutions show real persisted state — drafts, published versions, running instantiations, and degraded runtimes. Click <code>New solution</code>.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">internal.accelerator/solutions</span>
+      </div>
+      <div class="app-shell">
+
+        <div class="topbar">
+          <div class="crumb">
+            <span class="scope"><i class="ti ti-shield-lock"></i>Superadmin</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="ctx">Accelerator</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="now">Solutions</span>
+          </div>
+          <div class="top-right">
+            <div class="user-chip">
+              <div class="avatar">DV</div>
+              <span>dilan@anthropic-internal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="main">
+          <aside class="sidebar">
+            <div class="nav-group">
+              <div class="nav-label">Build</div>
+              <div class="nav-item active">
+                <i class="ti ti-stack-2"></i><span>Solutions</span><span class="count">14</span>
+              </div>
+              <div class="nav-item">
+                <i class="ti ti-rocket"></i><span>Releases</span><span class="count">42</span>
+              </div>
+              <div class="nav-item">
+                <i class="ti ti-player-play"></i><span>Runs</span><span class="count">3</span>
+              </div>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">Resources</div>
+              <div class="nav-item"><i class="ti ti-building"></i><span>Tenants</span></div>
+              <div class="nav-item"><i class="ti ti-plug-connected"></i><span>Connectors</span></div>
+              <div class="nav-item"><i class="ti ti-database"></i><span>Primitives</span></div>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">Observe</div>
+              <div class="nav-item"><i class="ti ti-activity"></i><span>Temporal</span></div>
+              <div class="nav-item"><i class="ti ti-chart-dots"></i><span>Metrics</span></div>
+              <div class="nav-item"><i class="ti ti-history"></i><span>Lineage</span></div>
+            </div>
+          </aside>
+
+          <main class="content">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Solutions</h1>
+                <p class="page-subtitle">Templates, tenant bindings, and instantiation runs</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn"><i class="ti ti-upload"></i>Import</button>
+                <button class="btn btn-primary" style="outline: 3px solid var(--blue-bg); outline-offset: 2px;"><i class="ti ti-plus"></i>New solution</button>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="tabs">
+                <span class="tab active">All <span class="num">14</span></span>
+                <span class="tab">Drafts <span class="num">3</span></span>
+                <span class="tab">Published <span class="num">8</span></span>
+                <span class="tab">Running <span class="num">3</span></span>
+              </div>
+              <div class="search"><i class="ti ti-search"></i><span class="ph">Search</span></div>
+            </div>
+
+            <table class="t">
+              <thead>
+                <tr>
+                  <th style="width: 32%;">Solution</th>
+                  <th style="width: 20%;">Tenant</th>
+                  <th style="width: 12%;">Status</th>
+                  <th style="width: 10%;">Release</th>
+                  <th style="width: 14%;">Last run</th>
+                  <th style="width: 12%;">Freshness</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="row-cell"><div class="icon purple"><i class="ti ti-user-circle"></i></div><div class="name-stack"><span class="primary">Member portfolio</span><span class="secondary">sol_mbr_portfolio_v3</span></div></div></td>
+                  <td><div class="tenant-cell"><div class="tag" style="background:#534AB7;">NL</div><span>Northwind LLC</span></div></td>
+                  <td><span class="pill published"><span class="dot"></span>Published</span></td>
+                  <td class="mono">v12</td>
+                  <td class="muted">2h ago</td>
+                  <td class="muted">4m</td>
+                </tr>
+                <tr>
+                  <td><div class="row-cell"><div class="icon blue"><i class="ti ti-briefcase"></i></div><div class="name-stack"><span class="primary">Client engagement room</span><span class="secondary">sol_client_room_v2</span></div></div></td>
+                  <td><div class="tenant-cell"><div class="tag" style="background:#185FA5;">BW</div><span>Brightwater Advisors</span></div></td>
+                  <td><span class="pill running"><span class="dot"></span>Instantiating</span></td>
+                  <td class="mono">v8</td>
+                  <td class="muted">12s ago</td>
+                  <td class="muted">—</td>
+                </tr>
+                <tr>
+                  <td><div class="row-cell"><div class="icon green"><i class="ti ti-chart-pie"></i></div><div class="name-stack"><span class="primary">Portfolio overview</span><span class="secondary">sol_pf_overview_v7</span></div></div></td>
+                  <td><div class="tenant-cell"><div class="tag" style="background:#3B6D11;">AC</div><span>Apex Capital</span></div></td>
+                  <td><span class="pill published"><span class="dot"></span>Published</span></td>
+                  <td class="mono">v7</td>
+                  <td class="muted">1d ago</td>
+                  <td class="muted">2m</td>
+                </tr>
+                <tr>
+                  <td><div class="row-cell"><div class="icon"><i class="ti ti-folder"></i></div><div class="name-stack"><span class="primary">Document room</span><span class="secondary">sol_doc_room_v1</span></div></div></td>
+                  <td><div class="tenant-cell"><div class="tag" style="background:#888780;">HW</div><span>Halsten Wealth</span></div></td>
+                  <td><span class="pill degraded"><span class="dot"></span>Degraded</span></td>
+                  <td class="mono">v4</td>
+                  <td class="muted">6h ago</td>
+                  <td class="muted" style="color: var(--amber);">3h</td>
+                </tr>
+              </tbody>
+            </table>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotation">
+      Primitive: <code>accelerator.solution.list</code> reads from <code>solution_templates</code> and <code>solution_tenant_bindings</code>. Status pills are projected from <code>solution_releases</code> and <code>solution_instantiation_runs</code>.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 2: New solution modal -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">2</span>
+      <span class="step-title">Create the solution draft</span>
+    </div>
+    <p class="step-desc">A focused modal collects only what's needed to spin up a draft: name, source template, and target tenant. The solution starts unbound at the connector level — those come next.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">internal.accelerator/solutions · new</span>
+      </div>
+      <div class="modal-overlay">
+        <div class="modal">
+
+          <div class="modal-header">
+            <div>
+              <h3 class="modal-title">New solution</h3>
+              <p class="modal-subtitle">Creates a draft. You can publish it later.</p>
+            </div>
+            <button class="modal-close"><i class="ti ti-x"></i></button>
+          </div>
+
+          <div class="modal-body">
+
+            <div class="field">
+              <span class="field-label">Name</span>
+              <input class="field-input focused" type="text" value="Cedar Trust member portfolio" />
+            </div>
+
+            <div class="field">
+              <span class="field-label">Start from template</span>
+              <div class="template-grid">
+                <div class="template-card selected">
+                  <div class="w-icon purple"><i class="ti ti-user-circle"></i></div>
+                  <span class="name">Member portfolio</span>
+                  <span class="desc">Glanceable balances, tasks, documents</span>
+                </div>
+                <div class="template-card">
+                  <div class="w-icon blue"><i class="ti ti-briefcase"></i></div>
+                  <span class="name">Client engagement</span>
+                  <span class="desc">Requests, statements, advisor notes</span>
+                </div>
+                <div class="template-card">
+                  <div class="w-icon green"><i class="ti ti-chart-pie"></i></div>
+                  <span class="name">Portfolio overview</span>
+                  <span class="desc">Aggregated positions and performance</span>
+                </div>
+                <div class="template-card">
+                  <div class="w-icon coral"><i class="ti ti-stack-2"></i></div>
+                  <span class="name">Blank</span>
+                  <span class="desc">Start from an empty blueprint</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Tenant</span>
+              <div class="field-control">
+                <div class="tag" style="width:18px; height:18px; border-radius:4px; background:#D85A30; color:#fff; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:500;">CT</div>
+                <span class="val">Cedar Trust</span>
+                <i class="ti ti-chevron-down chev"></i>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Member class</span>
+              <div class="field-control">
+                <span class="val">Individual investor</span>
+                <i class="ti ti-chevron-down chev"></i>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn">Cancel</button>
+            <button class="btn btn-primary">Create draft</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotation">
+      Primitive: <code>accelerator.solution.create_draft</code> writes a new <code>solution_drafts</code> record, links to <code>solution_tenant_bindings</code>, and clones blocks from the chosen template. Returns a draft id; user is taken to the builder.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 3: Builder — design blocks with live preview -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">3</span>
+      <span class="step-title">Design the portal blocks</span>
+    </div>
+    <p class="step-desc">The builder is form-driven, not canvas-first. Audience and data sources are set explicitly. Visible blocks are an ordered list with drag handles. The right pane shows a live, read-only preview of how the portal will render for the member.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">internal.accelerator/solutions/sol_cedar_draft_4f · design</span>
+      </div>
+      <div class="app-shell">
+
+        <div class="topbar">
+          <div class="crumb">
+            <span class="scope"><i class="ti ti-shield-lock"></i>Superadmin</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="ctx">Solutions</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="now">Cedar Trust member portfolio</span>
+            <span class="pill draft" style="margin-left:8px;"><span class="dot"></span>Draft</span>
+          </div>
+          <div class="top-right">
+            <button class="btn"><i class="ti ti-eye"></i>Preview</button>
+            <button class="btn btn-primary">Continue → Contracts</button>
+          </div>
+        </div>
+
+        <div class="builder-split">
+          <div class="builder-main">
+
+            <div class="builder-section">
+              <div class="section-label">Audience</div>
+              <div class="field-grid">
+                <div class="field">
+                  <span class="field-label">Tenant</span>
+                  <div class="field-control"><span class="val">Cedar Trust</span><i class="ti ti-chevron-down chev"></i></div>
+                </div>
+                <div class="field">
+                  <span class="field-label">Member class</span>
+                  <div class="field-control"><span class="val">Individual investor</span><i class="ti ti-chevron-down chev"></i></div>
+                </div>
+                <div class="field">
+                  <span class="field-label">Portal type</span>
+                  <div class="field-control"><span class="val">Member</span><i class="ti ti-chevron-down chev"></i></div>
+                </div>
+                <div class="field">
+                  <span class="field-label">Object class</span>
+                  <div class="field-control"><span class="val mono">portfolio_position</span><i class="ti ti-chevron-down chev"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="builder-section">
+              <div class="section-label">Data sources</div>
+              <div class="kv-list">
+                <div class="kv-row">
+                  <span class="k">Airtable</span>
+                  <span class="v mono">base_CT_positions · positions</span>
+                  <span class="v-pill"><span class="pill published"><span class="dot"></span>Bound</span></span>
+                </div>
+                <div class="kv-row">
+                  <span class="k">Portal upload</span>
+                  <span class="v">Member statement uploads</span>
+                  <span class="v-pill"><span class="pill published"><span class="dot"></span>Bound</span></span>
+                </div>
+                <div class="kv-row">
+                  <span class="k">Manual edit</span>
+                  <span class="v">Advisor notes</span>
+                  <span class="v-pill"><span class="pill draft"><span class="dot"></span>Optional</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="builder-section">
+              <div class="section-label">Visible blocks</div>
+              <div class="block-list">
+                <div class="block-row">
+                  <span class="ord">1</span>
+                  <div class="icon purple"><i class="ti ti-send"></i></div>
+                  <span class="name">Open requests</span>
+                  <span class="source">request.*</span>
+                  <span class="size-tag">S</span>
+                  <span class="grip"><i class="ti ti-grip-vertical"></i></span>
+                </div>
+                <div class="block-row">
+                  <span class="ord">2</span>
+                  <div class="icon coral"><i class="ti ti-wallet"></i></div>
+                  <span class="name">Portfolio balance</span>
+                  <span class="source">portfolio_position</span>
+                  <span class="size-tag">S</span>
+                  <span class="grip"><i class="ti ti-grip-vertical"></i></span>
+                </div>
+                <div class="block-row dragging">
+                  <span class="ord">3</span>
+                  <div class="icon blue"><i class="ti ti-chart-line"></i></div>
+                  <span class="name">Request throughput · 7d</span>
+                  <span class="source">projection.outbox</span>
+                  <span class="size-tag">M</span>
+                  <span class="grip"><i class="ti ti-grip-vertical"></i></span>
+                </div>
+                <div class="block-row">
+                  <span class="ord">4</span>
+                  <div class="icon purple"><i class="ti ti-list-check"></i></div>
+                  <span class="name">Member tasks</span>
+                  <span class="source">request.assigned</span>
+                  <span class="size-tag">M</span>
+                  <span class="grip"><i class="ti ti-grip-vertical"></i></span>
+                </div>
+                <div class="block-row">
+                  <span class="ord">5</span>
+                  <div class="icon"><i class="ti ti-file-description"></i></div>
+                  <span class="name">Recent documents</span>
+                  <span class="source">document.shelf</span>
+                  <span class="size-tag">Wide</span>
+                  <span class="grip"><i class="ti ti-grip-vertical"></i></span>
+                </div>
+                <div class="add-row">
+                  <i class="ti ti-plus"></i>
+                  <span>Add block</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <aside class="preview">
+            <div class="preview-header">
+              <span class="preview-label">Member preview</span>
+              <span class="preview-tag">Read-only</span>
+            </div>
+            <div class="preview-canvas">
+              <div class="preview-grid">
+
+                <div class="w">
+                  <div class="w-icon purple"><i class="ti ti-send"></i></div>
+                  <div class="w-body">
+                    <div class="w-value">14</div>
+                    <div class="w-label">Open requests</div>
+                  </div>
+                </div>
+
+                <div class="w">
+                  <div class="w-icon coral"><i class="ti ti-wallet"></i></div>
+                  <div class="w-body">
+                    <div class="w-value">$284k</div>
+                    <div class="w-label">Balance</div>
+                  </div>
+                </div>
+
+                <div class="w span-2">
+                  <div class="w-header">
+                    <div class="w-icon blue"><i class="ti ti-chart-line"></i></div>
+                    <div class="w-text">
+                      <div class="w-title">Request throughput</div>
+                      <div class="w-sub">Last 7 days</div>
+                    </div>
+                  </div>
+                  <div style="flex:1; display:flex; align-items:flex-end;">
+                    <svg viewBox="0 0 240 50" style="width:100%; height:50px;" preserveAspectRatio="none">
+                      <polygon points="0,40 30,32 60,36 90,22 120,28 150,14 180,18 210,8 240,12 240,50 0,50" fill="#E6F1FB"/>
+                      <polyline points="0,40 30,32 60,36 90,22 120,28 150,14 180,18 210,8 240,12" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="w span-2">
+                  <div class="w-header">
+                    <div class="w-icon purple"><i class="ti ti-list-check"></i></div>
+                    <div class="w-text">
+                      <div class="w-title">My tasks</div>
+                      <div class="w-sub">3 active</div>
+                    </div>
+                  </div>
+                  <div class="w-list">
+                    <div class="row"><span class="check"></span><span>Review onboarding packet</span><span class="when">Today</span></div>
+                    <div class="row"><span class="check"></span><span>Confirm Q3 statement</span><span class="when">Fri</span></div>
+                    <div class="row"><span class="check done"></span><span class="done-text">Sign IRA rollover</span><span class="when">Done</span></div>
+                  </div>
+                </div>
+
+                <div class="w span-2">
+                  <div class="w-header">
+                    <div class="w-icon coral"><i class="ti ti-file-description"></i></div>
+                    <div class="w-text">
+                      <div class="w-title">Recent documents</div>
+                      <div class="w-sub">Updated this week</div>
+                    </div>
+                  </div>
+                  <div class="w-list">
+                    <div class="row"><i class="ti ti-file-type-pdf" style="font-size:12px; color:var(--text-2);"></i><span>Q3 statement.pdf</span><span class="when">2d</span></div>
+                    <div class="row"><i class="ti ti-file-type-pdf" style="font-size:12px; color:var(--text-2);"></i><span>Onboarding packet.pdf</span><span class="when">5d</span></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      Primitives: <code>accelerator.solution.bind_connector</code> for data sources, <code>accelerator.portal.blueprint_update</code> for block order/config. Preview pane reads through <code>accelerator.snapshot.read_runtime</code> against the draft blueprint — same primitive the member runtime uses.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 4: Metric contracts -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">4</span>
+      <span class="step-title">Define metric contracts</span>
+    </div>
+    <p class="step-desc">Contracts must exist before publish. Each one becomes a durable record that Temporal evaluates during instantiation and on every run event. No fake "passed" gates — thresholds are explicit and checkable.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">internal.accelerator/solutions/sol_cedar_draft_4f · contracts</span>
+      </div>
+      <div class="app-shell">
+
+        <div class="topbar">
+          <div class="crumb">
+            <span class="scope"><i class="ti ti-shield-lock"></i>Superadmin</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="ctx">Solutions</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="now">Cedar Trust member portfolio</span>
+            <span class="pill draft" style="margin-left:8px;"><span class="dot"></span>Draft</span>
+          </div>
+          <div class="top-right">
+            <button class="btn"><i class="ti ti-arrow-left"></i>Back to design</button>
+            <button class="btn btn-primary">Continue → Release</button>
+          </div>
+        </div>
+
+        <div style="padding: 24px 28px;">
+          <div style="margin-bottom: 18px;">
+            <div class="section-label" style="margin-bottom: 4px;">Metric contracts</div>
+            <p style="font-size: 12.5px; color: var(--text-2); margin: 0;">Thresholds the runtime must satisfy. Failures surface as degraded status and Temporal run events.</p>
+          </div>
+
+          <div class="contract-list">
+
+            <div class="contract-row">
+              <div class="icon green"><i class="ti ti-clock"></i></div>
+              <div class="body">
+                <div class="name">Source freshness</div>
+                <div class="meta">Airtable sync age across <code>base_CT_positions</code></div>
+              </div>
+              <span class="threshold"><span class="op">≤</span>15m</span>
+            </div>
+
+            <div class="contract-row">
+              <div class="icon green"><i class="ti ti-rotate-clockwise"></i></div>
+              <div class="body">
+                <div class="name">Projection freshness</div>
+                <div class="meta">Lag on <code>projection.outbox</code> from event ingest to render</div>
+              </div>
+              <span class="threshold"><span class="op">≤</span>2m</span>
+            </div>
+
+            <div class="contract-row">
+              <div class="icon amber"><i class="ti ti-file-check"></i></div>
+              <div class="body">
+                <div class="name">Document coverage</div>
+                <div class="meta">% of active members with current statement on file</div>
+              </div>
+              <span class="threshold"><span class="op">≥</span>95%</span>
+            </div>
+
+            <div class="contract-row">
+              <div class="icon green"><i class="ti ti-send"></i></div>
+              <div class="body">
+                <div class="name">Request completion</div>
+                <div class="meta">Dispatched requests completed within SLA</div>
+              </div>
+              <span class="threshold"><span class="op">≥</span>90%</span>
+            </div>
+
+            <div class="contract-row">
+              <div class="icon gray"><i class="ti ti-quote"></i></div>
+              <div class="body">
+                <div class="name">Citation accuracy</div>
+                <div class="meta">AI/MCP answers with verified citations</div>
+              </div>
+              <span class="threshold"><span class="op">≥</span>90%</span>
+            </div>
+
+            <div class="contract-row">
+              <div class="icon gray"><i class="ti ti-replay"></i></div>
+              <div class="body">
+                <div class="name">Operator replay rate</div>
+                <div class="meta">Failed runs requiring manual replay (rolling 7d)</div>
+              </div>
+              <span class="threshold"><span class="op">≤</span>5%</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      Primitive: <code>accelerator.solution.define_metrics</code> writes <code>solution_metric_contracts</code>. Each contract is referenced by the Temporal workflow's <code>write_metric_snapshot</code> activity and by tenant-facing health badges.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 5: Release panel - publish -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">5</span>
+      <span class="step-title">Review the release</span>
+    </div>
+    <p class="step-desc">Publishing is an explicit step with a diff against the previous release and a real readiness checklist. Only when every required gate passes does the publish button enable.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">internal.accelerator/solutions/sol_cedar_draft_4f · release</span>
+      </div>
+      <div class="app-shell">
+
+        <div class="topbar">
+          <div class="crumb">
+            <span class="scope"><i class="ti ti-shield-lock"></i>Superadmin</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="ctx">Solutions</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="now">Cedar Trust member portfolio</span>
+            <span class="pill draft" style="margin-left:8px;"><span class="dot"></span>Draft → v1</span>
+          </div>
+          <div class="top-right">
+            <button class="btn"><i class="ti ti-arrow-left"></i>Back to contracts</button>
+            <button class="btn btn-primary" style="outline: 3px solid var(--blue-bg); outline-offset: 2px;"><i class="ti ti-rocket"></i>Publish release v1</button>
+          </div>
+        </div>
+
+        <div class="release-grid">
+
+          <div class="release-card">
+            <div class="release-card-header">
+              <span class="release-card-title">Readiness</span>
+              <span class="release-card-meta">5 of 5 checks passing</span>
+            </div>
+            <div class="checklist">
+              <div class="checklist-row">
+                <div class="icon green"><i class="ti ti-check"></i></div>
+                <div class="body">
+                  <div class="label">Required source mappings bound</div>
+                  <div class="sub">2 of 2 connectors configured</div>
+                </div>
+              </div>
+              <div class="checklist-row">
+                <div class="icon green"><i class="ti ti-check"></i></div>
+                <div class="body">
+                  <div class="label">Connector credentials valid</div>
+                  <div class="sub">Airtable token expires in 47d</div>
+                </div>
+              </div>
+              <div class="checklist-row">
+                <div class="icon green"><i class="ti ti-check"></i></div>
+                <div class="body">
+                  <div class="label">Object schema matches</div>
+                  <div class="sub"><code style="font-family:ui-monospace; font-size:11px;">portfolio_position</code> schema validated</div>
+                </div>
+              </div>
+              <div class="checklist-row">
+                <div class="icon green"><i class="ti ti-check"></i></div>
+                <div class="body">
+                  <div class="label">Portal blocks defined</div>
+                  <div class="sub">5 blocks, all bound to sources</div>
+                </div>
+              </div>
+              <div class="checklist-row">
+                <div class="icon green"><i class="ti ti-check"></i></div>
+                <div class="body">
+                  <div class="label">Metric contracts defined</div>
+                  <div class="sub">6 contracts, 4 required for publish</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="release-card">
+            <div class="release-card-header">
+              <span class="release-card-title">Diff summary</span>
+              <span class="release-card-meta">v0 (draft) → v1</span>
+            </div>
+            <div class="diff-list">
+              <div class="diff-row"><span class="sign add">+</span><span class="text">solution: cedar_trust_member_portfolio</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">connector: airtable.base_CT_positions</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">connector: portal.upload.statements</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">blueprint: 5 blocks (1S, 1S, 1M, 1M, 1W)</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">metric: source_freshness ≤15m</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">metric: projection_freshness ≤2m</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">metric: document_coverage ≥95%</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">metric: request_completion ≥90%</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">metric: citation_accuracy ≥90%</span></div>
+              <div class="diff-row"><span class="sign add">+</span><span class="text">metric: operator_replay ≤5%</span></div>
+            </div>
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--border); font-size: 11.5px; color: var(--text-3);">
+              Hash: <span style="font-family: ui-monospace; color: var(--text-2);">sha256:a47c…ef21</span>
+            </div>
+          </div>
+
+          <div class="release-card" style="grid-column: span 2;">
+            <div class="release-card-header">
+              <span class="release-card-title">Approvals</span>
+              <span class="release-card-meta">1 required · 1 received</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 8px 0;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="avatar" style="width:24px; height:24px; border-radius:50%; background: var(--text); color: var(--surface); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:500;">MR</div>
+                <div>
+                  <div style="font-size: 12.5px;">Maya Rodriguez</div>
+                  <div style="font-size: 11px; color: var(--text-3);">Platform engineering · approved 14m ago</div>
+                </div>
+              </div>
+              <span class="pill published" style="margin-left:auto;"><span class="dot"></span>Approved</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="annotation">
+      Primitive: <code>accelerator.solution.publish_release</code> writes <code>solution_releases</code>, calls <code>accelerator.release.bind_graph</code> to lock the release graph, then enqueues <code>accelerator.solution.start_instantiation</code> on the Temporal task queue.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 6: Temporal run progress -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">6</span>
+      <span class="step-title">Temporal instantiates the runtime</span>
+    </div>
+    <p class="step-desc">A durable workflow runs through validation, binding, projection materialization, and initial request creation. Every step writes a run event — replayable, queryable, never inferred.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">internal.accelerator/solution-runs/run_2k9x</span>
+      </div>
+      <div class="app-shell">
+
+        <div class="topbar">
+          <div class="crumb">
+            <span class="scope"><i class="ti ti-shield-lock"></i>Superadmin</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="ctx">Runs</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="now">run_2k9x</span>
+          </div>
+          <div class="top-right">
+            <button class="btn"><i class="ti ti-player-stop"></i>Cancel</button>
+            <button class="btn"><i class="ti ti-refresh"></i>Replay</button>
+          </div>
+        </div>
+
+        <div class="run-state">
+          <div class="spinner"></div>
+          <div class="info">
+            <div class="title">Instantiating Cedar Trust member portfolio</div>
+            <div class="sub">workflow.solution_instantiation · started 18s ago · 4 of 8 activities complete</div>
+          </div>
+          <span class="run-id">run_2k9x · v1</span>
+        </div>
+
+        <div class="activity-list">
+
+          <div class="activity-row">
+            <div class="step-icon done"><i class="ti ti-check"></i></div>
+            <div class="body">
+              <div class="label">load_solution_release</div>
+              <div class="desc">Loaded release v1 · hash sha256:a47c…ef21</div>
+            </div>
+            <span class="time">+0.4s</span>
+          </div>
+
+          <div class="activity-row">
+            <div class="step-icon done"><i class="ti ti-check"></i></div>
+            <div class="body">
+              <div class="label">validate_connector_bindings</div>
+              <div class="desc">2 connectors validated · Airtable, portal upload</div>
+            </div>
+            <span class="time">+2.1s</span>
+          </div>
+
+          <div class="activity-row">
+            <div class="step-icon done"><i class="ti ti-check"></i></div>
+            <div class="body">
+              <div class="label">bind_release_graph</div>
+              <div class="desc">release_graph node id rgn_88a · 14 edges</div>
+            </div>
+            <span class="time">+4.6s</span>
+          </div>
+
+          <div class="activity-row">
+            <div class="step-icon done"><i class="ti ti-check"></i></div>
+            <div class="body">
+              <div class="label">instantiate_portal_solution</div>
+              <div class="desc">portal_instance pi_cedar_001 created</div>
+            </div>
+            <span class="time">+7.2s</span>
+          </div>
+
+          <div class="activity-row">
+            <div class="step-icon active"></div>
+            <div class="body">
+              <div class="label">materialize_initial_projections</div>
+              <div class="desc">Hydrating projection.outbox · 142 of 318 records</div>
+            </div>
+            <span class="time">+11s</span>
+          </div>
+
+          <div class="activity-row pending">
+            <div class="step-icon pending"><i class="ti ti-clock"></i></div>
+            <div class="body">
+              <div class="label">create_initial_requests</div>
+              <div class="desc">Pending — waits for projections</div>
+            </div>
+            <span class="time">—</span>
+          </div>
+
+          <div class="activity-row pending">
+            <div class="step-icon pending"><i class="ti ti-clock"></i></div>
+            <div class="body">
+              <div class="label">write_solution_run_event</div>
+              <div class="desc">Pending</div>
+            </div>
+            <span class="time">—</span>
+          </div>
+
+          <div class="activity-row pending">
+            <div class="step-icon pending"><i class="ti ti-clock"></i></div>
+            <div class="body">
+              <div class="label">write_metric_snapshot</div>
+              <div class="desc">Pending — initial baseline for all 6 contracts</div>
+            </div>
+            <span class="time">—</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      Workflow: <code>accelerator.workflow.solution_instantiation</code>. Activities write to <code>solution_run_events</code> and <code>solution_instantiation_runs</code>. Failure on any step pauses the workflow and exposes a Signal (<code>replay_requested</code>) without losing prior state.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 7: Solution installed — link available -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">7</span>
+      <span class="step-title">Solution installed — share the link</span>
+    </div>
+    <p class="step-desc">Once the run completes, the solution shows as Installed in the superadmin table. A tenant portal URL is provisioned. The superadmin can copy the link or hand off to the tenant.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">internal.accelerator/solutions</span>
+      </div>
+      <div class="app-shell">
+
+        <div class="topbar">
+          <div class="crumb">
+            <span class="scope"><i class="ti ti-shield-lock"></i>Superadmin</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="ctx">Accelerator</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="now">Solutions</span>
+          </div>
+          <div class="top-right">
+            <div class="user-chip">
+              <div class="avatar">DV</div>
+              <span>dilan@anthropic-internal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="install-banner">
+          <div class="icon"><i class="ti ti-check"></i></div>
+          <div class="info">
+            <div class="title">Cedar Trust member portfolio is live</div>
+            <div class="sub">Installed v1 · pi_cedar_001 · 8 of 8 activities complete · 28s total</div>
+          </div>
+          <div class="url-pill">
+            <i class="ti ti-link"></i>
+            <span>cedar-trust.accelerator.app/portal/member</span>
+            <span class="copy"><i class="ti ti-copy"></i></span>
+          </div>
+        </div>
+
+        <table class="t" style="margin-top: 12px;">
+          <thead>
+            <tr>
+              <th style="width: 32%;">Solution</th>
+              <th style="width: 20%;">Tenant</th>
+              <th style="width: 12%;">Status</th>
+              <th style="width: 10%;">Release</th>
+              <th style="width: 14%;">Last run</th>
+              <th style="width: 12%;">Freshness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td><div class="row-cell"><div class="icon purple"><i class="ti ti-user-circle"></i></div><div class="name-stack"><span class="primary">Cedar Trust member portfolio</span><span class="secondary">sol_cedar_v1</span></div></div></td>
+              <td><div class="tenant-cell"><div class="tag" style="background:#D85A30; color:#fff; width:18px; height:18px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:500;">CT</div><span>Cedar Trust</span></div></td>
+              <td><span class="pill installed"><span class="dot"></span>Installed</span></td>
+              <td class="mono">v1</td>
+              <td class="muted">28s ago · system</td>
+              <td class="muted">1m</td>
+            </tr>
+            <tr>
+              <td><div class="row-cell"><div class="icon purple"><i class="ti ti-user-circle"></i></div><div class="name-stack"><span class="primary">Member portfolio</span><span class="secondary">sol_mbr_portfolio_v3</span></div></div></td>
+              <td><div class="tenant-cell"><div class="tag" style="background:#534AB7; color:#fff; width:18px; height:18px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:500;">NL</div><span>Northwind LLC</span></div></td>
+              <td><span class="pill published"><span class="dot"></span>Published</span></td>
+              <td class="mono">v12</td>
+              <td class="muted">2h ago</td>
+              <td class="muted">4m</td>
+            </tr>
+            <tr>
+              <td><div class="row-cell"><div class="icon green"><i class="ti ti-chart-pie"></i></div><div class="name-stack"><span class="primary">Portfolio overview</span><span class="secondary">sol_pf_overview_v7</span></div></div></td>
+              <td><div class="tenant-cell"><div class="tag" style="background:#3B6D11; color:#fff; width:18px; height:18px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:500;">AC</div><span>Apex Capital</span></div></td>
+              <td><span class="pill published"><span class="dot"></span>Published</span></td>
+              <td class="mono">v7</td>
+              <td class="muted">1d ago</td>
+              <td class="muted">2m</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      Primitive: <code>accelerator.portal.instantiate_solution</code> returns <code>portal_instance_id</code> and provisions the tenant-scoped URL. The link is rendered from <code>solution_tenant_bindings.public_url</code>, never constructed client-side.
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- STEP 8: Tenant view -->
+  <!-- ============================================ -->
+  <div class="step">
+    <div class="step-label">
+      <span class="step-num">8</span>
+      <span class="step-title">Member opens the portal</span>
+    </div>
+    <p class="step-desc">When a Cedar Trust member visits the link, they see the installed runtime — no builder chrome, no superadmin context. The same blocks that were composed in step 3, now rendering against live <code>snapshot.read_runtime</code> data.</p>
+
+    <div class="step-frame">
+      <div class="frame-chrome">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="url">cedar-trust.accelerator.app/portal/member</span>
+      </div>
+      <div class="tenant-shell">
+
+        <div class="topbar">
+          <div class="crumb">
+            <span class="scope tenant"><i class="ti ti-building"></i>Cedar Trust</span>
+            <i class="ti ti-chevron-right sep"></i>
+            <span class="now">My portfolio</span>
+          </div>
+          <div class="top-right">
+            <div class="user-chip">
+              <div class="avatar member">SR</div>
+              <span>Sarah Rivera</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tenant-content">
+
+          <div class="tenant-greeting">
+            <h1>Good morning, Sarah</h1>
+            <p>Here's what's happening with your portfolio</p>
+          </div>
+
+          <div class="tenant-grid">
+
+            <div class="tenant-w span-1">
+              <div class="w-icon purple"><i class="ti ti-send"></i></div>
+              <div class="w-body" style="margin-top: 14px;">
+                <div class="w-value">3</div>
+                <div class="w-label">Open requests</div>
+              </div>
+            </div>
+
+            <div class="tenant-w span-1">
+              <div class="w-icon coral"><i class="ti ti-wallet"></i></div>
+              <div class="w-body" style="margin-top: 14px;">
+                <div class="w-value">$284<span class="unit">k</span></div>
+                <div class="w-label">Balance</div>
+              </div>
+            </div>
+
+            <div class="tenant-w span-2">
+              <div class="w-header">
+                <div class="w-icon blue"><i class="ti ti-chart-line"></i></div>
+                <div>
+                  <div class="w-title">Request throughput</div>
+                  <div class="w-sub">Last 7 days</div>
+                </div>
+              </div>
+              <div style="flex:1; display:flex; align-items:flex-end;">
+                <svg viewBox="0 0 280 60" style="width:100%; height:60px;" preserveAspectRatio="none">
+                  <polygon points="0,48 35,40 70,44 105,28 140,34 175,18 210,22 245,8 280,14 280,60 0,60" fill="#E6F1FB"/>
+                  <polyline points="0,48 35,40 70,44 105,28 140,34 175,18 210,22 245,8 280,14" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="tenant-w span-2">
+              <div class="w-header">
+                <div class="w-icon purple"><i class="ti ti-list-check"></i></div>
+                <div>
+                  <div class="w-title">My tasks</div>
+                  <div class="w-sub">3 active</div>
+                </div>
+              </div>
+              <div class="w-list">
+                <div class="row"><span class="check"></span><span>Review onboarding packet</span><span class="when">Today</span></div>
+                <div class="row"><span class="check"></span><span>Confirm Q3 statement</span><span class="when">Fri</span></div>
+                <div class="row"><span class="check done"></span><span class="done-text">Sign IRA rollover</span><span class="when">Done</span></div>
+              </div>
+            </div>
+
+            <div class="tenant-w span-2">
+              <div class="w-header">
+                <div class="w-icon coral"><i class="ti ti-file-description"></i></div>
+                <div>
+                  <div class="w-title">Recent documents</div>
+                  <div class="w-sub">Updated this week</div>
+                </div>
+              </div>
+              <div class="w-list">
+                <div class="row"><i class="ti ti-file-type-pdf" style="font-size:13px; color:var(--text-2);"></i><span>Q3 statement.pdf</span><span class="when">2d ago</span></div>
+                <div class="row"><i class="ti ti-file-type-pdf" style="font-size:13px; color:var(--text-2);"></i><span>Onboarding packet.pdf</span><span class="when">5d ago</span></div>
+                <div class="row"><i class="ti ti-file-type-pdf" style="font-size:13px; color:var(--text-2);"></i><span>Engagement letter.pdf</span><span class="when">2w ago</span></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="annotation">
+      Tenant route: <code>/[tenantSlug]/dashboard/solutions</code> reads runtime through <code>accelerator.snapshot.read_runtime</code>. No builder code is imported here — tests enforce that the tenant bundle cannot mutate <code>solution_drafts</code>.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

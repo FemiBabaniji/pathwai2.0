@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maple Pathway — Smart intakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:            #FBFBFA;
+    --surface:       #FFFFFF;
+    --surface-alt:   #F6F5F2;
+    --surface-hover: #F1F0EC;
+    --ink:           #1B1B18;
+    --ink-2:         #46443E;
+    --ink-3:         #87857C;
+    --ink-4:         #B6B3A8;
+    --line:          rgba(27, 27, 24, 0.08);
+    --line-2:        rgba(27, 27, 24, 0.14);
+    --line-3:        rgba(27, 27, 24, 0.22);
+    --ok:            #1F7A4D;
+    --ok-soft:       #E5F1EA;
+    --warn:          #B07300;
+    --warn-soft:     #FBF3DF;
+    --bad:           #B43A3A;
+    --bad-soft:      #FBEAEA;
+    --magic:         #5B3FCC;
+    --magic-soft:    #F0EDFB;
+    --magic-tint:    rgba(91, 63, 204, 0.06);
+    --radius:    6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    overflow: hidden;
+  }
+  button, input, textarea, select { font-family: inherit; }
+  input:focus, textarea:focus, select:focus { outline: none; }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  @keyframes magic-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(91,63,204,0.5); }
+    50%      { box-shadow: 0 0 0 5px rgba(91,63,204,0); }
+  }
+  @keyframes flag-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(176,115,0,0.4); }
+    50% { box-shadow: 0 0 0 4px rgba(176,115,0,0); }
+  }
+
+  /* TOP BAR */
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 24px;
+    border-bottom: 0.5px solid var(--line);
+    background: var(--bg);
+    height: 52px;
+    flex-shrink: 0;
+  }
+  .top-l { display: flex; align-items: center; gap: 14px; }
+  .partner {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    font-size: 12px; color: var(--ink-2); font-weight: 500;
+  }
+  .partner .firm { font-weight: 550; color: var(--ink); }
+  .partner .div { width: 0.5px; height: 12px; background: var(--line-2); }
+  .crumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+  .crumbs .sep { color: var(--ink-4); }
+  .crumbs .here { color: var(--ink); font-weight: 500; }
+  .crumbs a { color: var(--ink-3); cursor: pointer; }
+  .crumbs a:hover { color: var(--ink); }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .btn {
+    height: 30px; padding: 0 12px;
+    font-size: 13px; font-weight: 450;
+    color: var(--ink-2); background: var(--surface);
+    border: 0.5px solid var(--line-2); border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 1px 0 rgba(27,27,24,0.02);
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--line-3); color: var(--ink); }
+  .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+  .btn-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+  .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #000; }
+  .btn-magic { background: var(--magic); border-color: var(--magic); color: #fff; }
+  .btn-magic:hover { background: #4a31a8; border-color: #4a31a8; }
+  .btn-warn { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .btn-warn:hover { background: #8c5a00; border-color: #8c5a00; }
+  .btn-tiny { height: 22px; padding: 0 7px; font-size: 11px; border-radius: 4px; }
+  .icon { width: 14px; height: 14px; stroke-width: 1.6; }
+
+  .ai-tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px 6px;
+    background: rgba(91,63,204,0.12);
+    color: var(--magic);
+    font-size: 9.5px;
+    border-radius: 999px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 0.5px solid rgba(91,63,204,0.2);
+  }
+  .ai-tag svg { width: 8px; height: 8px; stroke-width: 2.2; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10.5px; font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .pill .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+  .pill.draft { background: var(--surface-alt); color: var(--ink-2); border: 0.5px solid var(--line-2); }
+  .pill.draft .dot { background: var(--ink-3); }
+  .pill.awaiting { background: var(--magic-soft); color: var(--magic); border: 0.5px solid rgba(91,63,204,0.18); }
+  .pill.awaiting .dot { background: var(--magic); animation: magic-pulse 1.6s ease-in-out infinite; }
+  .pill.progress { background: var(--magic-soft); color: var(--magic); border: 0.5px solid rgba(91,63,204,0.18); }
+  .pill.progress .dot { background: var(--magic); }
+  .pill.submitted { background: var(--ok-soft); color: var(--ok); border: 0.5px solid rgba(31,122,77,0.2); }
+  .pill.submitted .dot { background: var(--ok); }
+  .pill.flagged { background: var(--warn-soft); color: var(--warn); border: 0.5px solid rgba(176,115,0,0.18); }
+  .pill.flagged .dot { background: var(--warn); animation: flag-pulse 1.4s ease-in-out infinite; }
+  .pill.resolved { background: var(--ok-soft); color: var(--ok); border: 0.5px solid rgba(31,122,77,0.2); }
+  .pill.resolved .dot { background: var(--ok); }
+
+  /* APP */
+  .app {
+    height: calc(100vh - 52px);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .hero {
+    padding: 22px 36px 16px;
+    border-bottom: 0.5px solid var(--line);
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+  .hero-row {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 18px;
+  }
+  .hero-l { min-width: 0; flex: 1; }
+  .hero-eyebrow {
+    font-size: 10.5px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 28px; font-weight: 500;
+    letter-spacing: -0.014em;
+    margin: 0 0 4px;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .hero-sub {
+    font-size: 13.5px; color: var(--ink-2);
+    line-height: 1.55;
+    margin: 0;
+    max-width: 64ch;
+  }
+  .hero-sub b { color: var(--ink); font-weight: 500; }
+  .hero-r { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .scroll { flex: 1; overflow-y: auto; }
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px 36px 80px;
+  }
+
+  /* INDEX */
+  .index-tabs {
+    display: flex; gap: 18px;
+    margin-bottom: 18px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .index-tab {
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid transparent;
+    cursor: pointer;
+    font-weight: 450;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .index-tab:hover { color: var(--ink); }
+  .index-tab.active {
+    color: var(--ink);
+    font-weight: 500;
+    border-bottom-color: var(--ink);
+  }
+  .index-tab .ct {
+    font-size: 11px;
+    color: var(--ink-4);
+    font-variant-numeric: tabular-nums;
+    background: var(--surface-alt);
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 0.5px solid var(--line);
+  }
+  .index-tab.active .ct { color: var(--ink-2); background: var(--surface); }
+
+  .intake-list {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .intake-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 220px 130px 140px 100px auto;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 0.5px solid var(--line);
+    align-items: center;
+    background: transparent;
+    transition: background 0.12s;
+    cursor: pointer;
+  }
+  .intake-row:last-child { border-bottom: none; }
+  .intake-row:hover { background: var(--surface-alt); }
+
+  .intake-icon {
+    width: 24px; height: 24px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line-2);
+    border-radius: 4px;
+    display: grid; place-items: center;
+    color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .intake-icon svg { width: 12px; height: 12px; stroke-width: 1.7; }
+
+  .intake-name {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 2px;
+  }
+  .intake-purpose {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .intake-client {
+    display: flex; align-items: center; gap: 8px;
+    min-width: 0;
+  }
+  .client-av-sm {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    background: #EFE6D9; color: #6B4F20;
+    display: inline-grid; place-items: center;
+    font-size: 9.5px; font-weight: 600;
+    flex-shrink: 0;
+    letter-spacing: -0.01em;
+  }
+  .client-av-sm.alt-1 { background: #DDE5E0; color: #2D5142; }
+  .client-av-sm.alt-2 { background: #E5E1F0; color: #3A2E73; }
+  .client-av-sm.alt-3 { background: #F0E0E0; color: #6B2D2D; }
+  .client-av-sm.alt-4 { background: #E5DCD0; color: #4A3522; }
+  .intake-client-name {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .intake-client-name b { color: var(--ink); font-weight: 500; }
+  .intake-client-stream {
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  .intake-progress {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+  .intake-progress b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .progress-bar-mini {
+    height: 3px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    margin-top: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-mini-fill {
+    height: 100%;
+    background: var(--magic);
+    border-radius: 999px;
+  }
+  .progress-bar-mini-fill.flagged { background: var(--warn); }
+  .progress-bar-mini-fill.done { background: var(--ok); }
+
+  .intake-time {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .intake-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .intake-action-btn {
+    height: 26px;
+    padding: 0 9px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11.5px;
+    font-weight: 450;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .intake-action-btn:hover { background: var(--surface-hover); border-color: var(--line-3); color: var(--ink); }
+  .intake-action-btn.review { color: var(--warn); border-color: rgba(176,115,0,0.25); }
+  .intake-action-btn.review:hover { background: var(--warn-soft); border-color: rgba(176,115,0,0.35); }
+  .intake-action-btn.commit { color: var(--ok); border-color: rgba(31,122,77,0.25); }
+  .intake-action-btn.commit:hover { background: var(--ok-soft); border-color: rgba(31,122,77,0.35); }
+  .intake-action-btn svg { width: 11px; height: 11px; stroke-width: 1.8; }
+
+  .more-btn {
+    height: 26px; width: 26px;
+    background: transparent;
+    border: 0.5px solid transparent;
+    color: var(--ink-3);
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .more-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--line-2); }
+  .more-btn svg { width: 12px; height: 12px; stroke-width: 1.7; }
+
+  /* Templates */
+  .tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .tpl-card {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .tpl-card:hover {
+    border-color: var(--line-2);
+    box-shadow: 0 1px 0 rgba(27,27,24,0.04), 0 4px 12px rgba(27,27,24,0.04);
+  }
+  .tpl-card-eyebrow {
+    font-size: 10px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+  .tpl-card-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px; font-weight: 500;
+    letter-spacing: -0.012em;
+    margin: 0 0 3px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .tpl-card-sub {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .tpl-card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 0.5px solid var(--line);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .tpl-card-foot-l { display: flex; align-items: center; gap: 8px; }
+  .tpl-card-foot b { color: var(--ink); font-weight: 500; }
+  .tpl-card-foot-r {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: var(--magic);
+    font-weight: 500;
+    font-size: 11.5px;
+  }
+  .tpl-card-foot-r svg { width: 10px; height: 10px; stroke-width: 2; }
+  .tpl-fields {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--magic);
+    background: var(--magic-soft);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid rgba(91,63,204,0.15);
+    line-height: 1.3;
+  }
+
+  .tpl-new {
+    background: transparent;
+    border: 1px dashed var(--line-2);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    cursor: pointer;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    min-height: 158px;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .tpl-new:hover {
+    background: var(--surface-alt);
+    border-color: var(--line-3);
+  }
+  .tpl-new-orb {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    margin-bottom: 10px;
+  }
+  .tpl-new-orb svg { width: 13px; height: 13px; stroke-width: 1.8; }
+  .tpl-new-h {
+    font-size: 12.5px; color: var(--ink); font-weight: 500;
+    margin: 0 0 3px;
+  }
+  .tpl-new-sub {
+    font-size: 11px; color: var(--ink-3);
+    line-height: 1.5;
+    max-width: 220px;
+    margin: 0;
+  }
+
+  /* BUILD */
+  .build-h { margin-bottom: 16px; }
+  .build-h-eyebrow {
+    font-size: 10.5px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  .build-tabs {
+    display: flex;
+    background: var(--surface-alt);
+    padding: 3px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--line);
+    width: fit-content;
+    margin-bottom: 18px;
+  }
+  .build-tab {
+    padding: 6px 14px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    border: none; background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 450;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 0.12s, color 0.12s;
+  }
+  .build-tab:hover { color: var(--ink); }
+  .build-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(27,27,24,0.06);
+  }
+  .build-tab .step {
+    font-size: 10px;
+    color: var(--ink-4);
+    font-variant-numeric: tabular-nums;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: inline-grid; place-items: center;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .build-tab.active .step { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .build-tab.complete .step { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .build-tab.complete .step svg { width: 9px; height: 9px; stroke-width: 3; }
+
+  .build-grid {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .build-grid { grid-template-columns: 1fr; }
+  }
+
+  .assemble-sidebar {
+    position: sticky;
+    top: 0;
+  }
+  .assemble-panel {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+  .assemble-sidebar .assemble-panel + .assemble-panel {
+    margin-top: 12px;
+  }
+  .assemble-main {
+    min-width: 0;
+  }
+
+  .assemble-h { margin-bottom: 14px; }
+  .assemble-h-title {
+    font-size: 13px; color: var(--ink); font-weight: 500;
+    margin: 0 0 4px;
+  }
+  .assemble-h-sub {
+    font-size: 12px; color: var(--ink-3);
+    line-height: 1.5; margin: 0;
+  }
+
+  .source-toggle {
+    display: flex;
+    background: var(--surface-alt);
+    padding: 3px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--line);
+    margin-bottom: 14px;
+    width: fit-content;
+  }
+  .source-toggle-btn {
+    padding: 5px 11px;
+    font-size: 12px;
+    color: var(--ink-3);
+    border: none; background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 450;
+    transition: background 0.12s, color 0.12s;
+  }
+  .source-toggle-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(27,27,24,0.06);
+  }
+
+  .doc-pickrow {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .doc-pickrow-row {
+    display: grid;
+    grid-template-columns: 26px 1fr 110px 30px;
+    gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 0.5px solid var(--line);
+    align-items: center;
+  }
+  .doc-pickrow-row:last-child { border-bottom: none; }
+
+  .doc-mini-icon {
+    width: 22px; height: 24px;
+    border-radius: 3px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line-2);
+    display: grid; place-items: center;
+    color: var(--ink-2);
+    flex-shrink: 0;
+    font-size: 9px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .doc-mini-icon.principal { background: #EFE6D9; color: #6B4F20; border-color: #D9C4A0; }
+  .doc-mini-icon.spouse { background: #DDE5E0; color: #2D5142; border-color: #B8CFC0; }
+  .doc-mini-icon.child { background: #E5E1F0; color: #3A2E73; border-color: #C8C0E0; }
+  .doc-mini-icon.support { background: #E5DCD0; color: #4A3522; border-color: #C8B498; }
+  .doc-mini-icon.declaration { background: #F0E0E0; color: #6B2D2D; border-color: #DCB8B8; }
+
+  .doc-pickrow-info { min-width: 0; }
+  .doc-pickrow-name {
+    font-size: 12.5px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 0 2px;
+    display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap;
+  }
+  .doc-pickrow-tag {
+    font-size: 9px;
+    color: var(--ink-3);
+    background: var(--surface-alt);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid var(--line);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+  .doc-pickrow-tag.ircc {
+    background: rgba(91,63,204,0.06);
+    color: var(--magic);
+    border-color: rgba(91,63,204,0.18);
+  }
+  .doc-pickrow-fields {
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1.4;
+    margin: 0;
+  }
+  .doc-pickrow-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--magic);
+    background: var(--magic-soft);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid rgba(91,63,204,0.15);
+    line-height: 1.3;
+    display: inline-block;
+  }
+
+  .doc-pickrow-remove {
+    width: 24px; height: 24px;
+    background: transparent;
+    border: 0.5px solid transparent;
+    color: var(--ink-3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .doc-pickrow-remove:hover {
+    background: var(--bad-soft);
+    color: var(--bad);
+    border-color: rgba(180,58,58,0.2);
+  }
+  .doc-pickrow-remove svg { width: 10px; height: 10px; stroke-width: 2; }
+
+  .add-doc-btn {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px dashed var(--line-2);
+    border-radius: var(--radius-md);
+    color: var(--ink-3);
+    cursor: pointer;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    margin-bottom: 18px;
+  }
+  .add-doc-btn:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-color: var(--line-3);
+  }
+  .add-doc-btn svg { width: 11px; height: 11px; stroke-width: 1.8; }
+
+  .union-card {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+  .union-card-h {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .union-card-h-l {
+    font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .union-card-h-r {
+    font-size: 11.5px; color: var(--ink-3);
+  }
+  .union-card-h-r b { color: var(--ink); font-weight: 500; }
+  .union-card-explain {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin: 0 0 12px;
+  }
+  .union-card-explain b { color: var(--ink); font-weight: 500; }
+
+  .field-tags-list {
+    display: flex; flex-wrap: wrap;
+    gap: 4px;
+  }
+  .field-tag-detail {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--magic);
+    background: var(--magic-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 0.5px solid rgba(91,63,204,0.15);
+    line-height: 1.3;
+  }
+  .field-tag-detail .ct {
+    color: var(--ink-4);
+    font-size: 9px;
+    background: rgba(255,255,255,0.5);
+    padding: 0px 3px;
+    border-radius: 99px;
+  }
+
+  .question-list-h {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .question-list-h-l {
+    font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .question-list-h-r {
+    font-size: 11.5px; color: var(--ink-3);
+  }
+  .question-list-h-r b { color: var(--ink); font-weight: 500; }
+
+  .question-list {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .question-row {
+    padding: 13px 16px;
+    border-bottom: 0.5px solid var(--line);
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .question-row:last-child { border-bottom: none; }
+  .question-row-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-4);
+    line-height: 1.5;
+    text-align: right;
+    margin-top: 1px;
+  }
+  .question-row-content { min-width: 0; }
+  .question-row-prompt {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 450;
+    line-height: 1.45;
+    margin: 0 0 4px;
+  }
+  .question-row-meta {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .question-row-meta-field {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--magic);
+    background: var(--magic-soft);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid rgba(91,63,204,0.15);
+    line-height: 1.3;
+  }
+  .question-row-meta-info {
+    font-size: 10.5px;
+    color: var(--ink-3);
+  }
+  .question-row-actions {
+    display: flex; gap: 4px;
+  }
+  .q-action-btn {
+    width: 24px; height: 24px;
+    background: transparent;
+    border: 0.5px solid transparent;
+    color: var(--ink-3);
+    border-radius: 4px;
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .q-action-btn:hover { background: var(--surface-alt); color: var(--ink); border-color: var(--line-2); }
+  .q-action-btn svg { width: 11px; height: 11px; stroke-width: 1.8; }
+
+  /* SEND */
+  .send-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .send-panel {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+  .send-section {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .send-section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+  .send-section-h {
+    font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .recipient-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 10px;
+    padding: 8px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .recipient-name { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.3; }
+  .recipient-meta { font-size: 11px; color: var(--ink-3); line-height: 1.3; }
+  .recipient-row .client-av-sm { width: 28px; height: 28px; font-size: 11px; }
+  .add-recipient-btn {
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px dashed var(--line-2);
+    border-radius: var(--radius);
+    color: var(--ink-3);
+    cursor: pointer;
+    font-size: 11.5px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .add-recipient-btn:hover { background: var(--surface-alt); color: var(--ink); border-color: var(--line-3); }
+  .add-recipient-btn svg { width: 10px; height: 10px; stroke-width: 1.8; }
+
+  .opt-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .opt-row:last-child { margin-bottom: 0; }
+  .opt-label { font-size: 11.5px; color: var(--ink-2); font-weight: 450; }
+
+  .channel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .channel-btn {
+    padding: 8px 0;
+    font-size: 11px;
+    color: var(--ink-3);
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 4px;
+    font-weight: 450;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .channel-btn:hover { background: var(--surface-hover); color: var(--ink); border-color: var(--line-3); }
+  .channel-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .channel-btn svg { width: 12px; height: 12px; stroke-width: 1.7; }
+
+  .select-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 28px 0 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    color: var(--ink);
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2387857C' stroke-width='1.7'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+  }
+  .text-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .textarea-input {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 84px;
+    font-family: inherit;
+  }
+
+  .send-foot {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 0.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .send-foot-l { font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+  .send-foot-l b { color: var(--ink-2); font-weight: 500; }
+  .send-foot-r { display: flex; gap: 6px; }
+
+  /* REVIEW */
+  .review-banner {
+    background: var(--magic-tint);
+    border: 0.5px solid rgba(91,63,204,0.15);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .review-banner-orb {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--magic-soft);
+    color: var(--magic);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .review-banner-orb svg { width: 13px; height: 13px; stroke-width: 1.8; }
+  .review-banner-text {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .review-banner-text b { color: var(--ink); font-weight: 500; }
+
+  .review-list {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .answer-row {
+    padding: 14px 16px;
+    border-bottom: 0.5px solid var(--line);
+    transition: background 0.18s;
+  }
+  .answer-row:last-child { border-bottom: none; }
+  .answer-row.flagged {
+    background: linear-gradient(90deg, var(--warn-soft) 0%, transparent 80%);
+    border-left: 2px solid var(--warn);
+    padding-left: 14px;
+  }
+
+  .answer-row-h {
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .answer-row-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-4);
+    line-height: 1.5;
+    margin-top: 1px;
+  }
+  .answer-row-q {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 450;
+    line-height: 1.45;
+    margin: 0 0 4px;
+  }
+  .answer-row-meta {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .answer-row-meta-field {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--magic);
+    background: var(--magic-soft);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 0.5px solid rgba(91,63,204,0.15);
+    line-height: 1.3;
+  }
+  .answer-row-meta-info { font-size: 10.5px; color: var(--ink-3); }
+  .answer-row-meta-info svg { width: 9px; height: 9px; stroke-width: 1.8; vertical-align: -1px; }
+
+  .answer-row-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .answer-row-action {
+    width: 26px; height: 26px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: 4px;
+    color: var(--ink-3);
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .answer-row-action:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-color: var(--line-3);
+  }
+  .answer-row-action.flag-active {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: rgba(176,115,0,0.3);
+  }
+  .answer-row-action svg { width: 12px; height: 12px; stroke-width: 1.8; }
+
+  .answer-value {
+    margin-left: 30px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-left: 2px solid var(--ok);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 450;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .answer-value.empty {
+    border-left-color: var(--bad);
+    color: var(--ink-3);
+    font-style: italic;
+  }
+  .answer-value.flagged-val {
+    border-left-color: var(--warn);
+  }
+
+  .comment-thread {
+    margin-left: 30px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 0.5px dashed var(--line-2);
+    display: none;
+  }
+  .answer-row.has-comments .comment-thread,
+  .answer-row.flagged .comment-thread {
+    display: block;
+  }
+  .comment-row {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .comment-av {
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    background: #DDE5E0; color: #2D5142;
+    display: inline-grid; place-items: center;
+    font-size: 8.5px; font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .comment-av.alt-0 { background: #EFE6D9; color: #6B4F20; }
+  .comment-av.alt-1 { background: #DDE5E0; color: #2D5142; }
+  .comment-body {
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .comment-h {
+    display: flex; align-items: baseline; gap: 6px;
+    margin-bottom: 2px;
+  }
+  .comment-author { font-weight: 500; color: var(--ink); font-size: 11.5px; }
+  .comment-time { font-size: 10px; color: var(--ink-4); }
+
+  .comment-input-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .comment-input {
+    height: 26px;
+    padding: 0 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+
+  .review-foot {
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .review-foot-l {
+    font-size: 12.5px; color: var(--ink-2);
+    line-height: 1.5;
+    flex: 1;
+    min-width: 280px;
+  }
+  .review-foot-l b { color: var(--ink); font-weight: 500; }
+  .review-foot-stats {
+    display: flex; gap: 14px;
+    margin-bottom: 4px;
+  }
+  .review-stat {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px;
+  }
+  .review-stat .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .review-stat.ok .dot { background: var(--ok); }
+  .review-stat.flag .dot { background: var(--warn); }
+  .review-stat b { color: var(--ink); font-weight: 500; }
+  .review-foot-r { display: flex; gap: 6px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(40px);
+    background: var(--ink);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 90;
+    display: flex; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast svg { width: 12px; height: 12px; color: var(--ok); stroke-width: 2.4; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-l">
+    <div class="partner">
+      <span class="firm">Maple Pathway</span>
+      <span class="div"></span>
+      <span>Immigration Consulting · RCIC</span>
+    </div>
+    <div class="crumbs">
+      <a>Operations</a>
+      <span class="sep">/</span>
+      <span class="here" id="crumb-current">Smart intakes</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-ghost">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </button>
+  </div>
+</div>
+
+<div class="app">
+  <div class="hero" id="hero">
+    <div class="hero-row">
+      <div class="hero-l">
+        <div class="hero-eyebrow" id="hero-eyebrow">Smart intakes</div>
+        <h1 class="hero-title" id="hero-title">One questionnaire, every IRCC form</h1>
+        <p class="hero-sub" id="hero-sub">
+          Bundle the questions any combination of <b>IRCC forms</b> needs — then send a single intake to your client.
+          Maple Pathway dedupes, translates, and threads comments. Flagged answers come right back to fix.
+        </p>
+      </div>
+      <div class="hero-r" id="hero-actions">
+        <button class="btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Templates
+        </button>
+        <button class="btn btn-magic" id="new-intake-btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+          New intake
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll">
+    <div class="container" id="content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+  <span id="toast-text"></span>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* ============ DATA ============ */
+const CLIENTS = [
+  { id: 'priya', name: 'Priya Sharma', stream: 'Express Entry · FSW', file: 'MP-2026-0418', av: 'PS', avAlt: 0, email: 'priya.sharma@gmail.com', phone: '+91 80 4567 8901', country: 'India', preferredLang: 'en' },
+  { id: 'chen', name: 'Wei Chen', stream: 'PNP · Ontario tech draw', file: 'MP-2026-0392', av: 'WC', avAlt: 1, email: 'wei.chen@outlook.com', country: 'China', preferredLang: 'zh' },
+  { id: 'mendoza', name: 'Carlos Mendoza', stream: 'Spousal sponsorship', file: 'MP-2026-0455', av: 'CM', avAlt: 2, email: 'cmendoza@hotmail.com', country: 'Mexico', preferredLang: 'es' },
+  { id: 'okafor', name: 'Adaeze Okafor', stream: 'Study permit → PGWP', file: 'MP-2026-0471', av: 'AO', avAlt: 3, email: 'a.okafor@gmail.com', country: 'Nigeria', preferredLang: 'en' }
+];
+
+const FORMS = [
+  { id: 'imm0008', name: 'IMM 0008 — Generic application', code: 'IMM 0008', source: 'IRCC', who: 'principal', fields: 14, fieldList: ['client.full_name', 'client.dob', 'client.address', 'client.country_of_birth', 'client.country_of_citizenship', 'client.passport_number', 'client.passport_expiry', 'client.uci', 'client.marital_status', 'client.children_count', 'client.intended_occupation', 'client.intended_destination', 'client.email', 'client.phone'] },
+  { id: 'imm5669', name: 'IMM 5669 — Schedule A: Background', code: 'IMM 5669', source: 'IRCC', who: 'principal', fields: 18, fieldList: ['client.full_name', 'client.dob', 'client.uci', 'client.address_history_10y', 'client.employment_history_10y', 'client.education_history', 'client.org_memberships', 'client.gov_positions', 'client.military_service', 'client.criminal_history', 'client.refusals_history', 'client.passport_number', 'client.country_of_citizenship', 'client.father_name', 'client.father_dob', 'client.mother_name', 'client.mother_dob', 'client.travel_history_10y'] },
+  { id: 'imm5645', name: 'IMM 5645 — Family information', code: 'IMM 5645', source: 'IRCC', who: 'family', fields: 12, fieldList: ['client.full_name', 'client.dob', 'spouse.full_name', 'spouse.dob', 'spouse.country_of_birth', 'spouse.address', 'children.list', 'parents.list', 'siblings.list', 'spouse.occupation', 'spouse.accompanying', 'children.accompanying'] },
+  { id: 'sched4', name: 'Schedule 4 — Economic class (FSW)', code: 'Schedule 4', source: 'IRCC', who: 'principal', fields: 11, fieldList: ['client.full_name', 'client.uci', 'client.noc_code', 'client.years_skilled_work', 'client.language_test', 'client.language_score_listening', 'client.language_score_speaking', 'client.language_score_reading', 'client.language_score_writing', 'client.eca_provider', 'client.eca_credential'] },
+  { id: 'imm5406', name: 'IMM 5406 — Additional family (spouse)', code: 'IMM 5406', source: 'IRCC', who: 'spouse', fields: 9, fieldList: ['spouse.full_name', 'spouse.dob', 'spouse.country_of_birth', 'spouse.country_of_citizenship', 'spouse.passport_number', 'spouse.address', 'spouse.occupation', 'spouse.education', 'spouse.parents_list'] },
+  { id: 'imm5707', name: 'IMM 5707 — Family information (child)', code: 'IMM 5707', source: 'IRCC', who: 'child', fields: 8, fieldList: ['child.full_name', 'child.dob', 'child.country_of_birth', 'child.relationship', 'child.accompanying', 'child.passport_number', 'child.school_name', 'child.address'] },
+  { id: 'pof', name: 'Proof of funds checklist', code: 'POF', source: 'Maple', who: 'support', fields: 6, fieldList: ['client.full_name', 'client.bank_name', 'client.account_balance_cad', 'client.statement_date', 'client.family_size', 'client.fund_threshold'] },
+  { id: 'employer', name: 'Employer reference letter request', code: 'Reference', source: 'Maple', who: 'support', fields: 7, fieldList: ['client.employer_name', 'client.job_title', 'client.start_date', 'client.end_date', 'client.duties_summary', 'client.salary', 'client.hours_per_week'] }
+];
+
+const INTAKES = [
+  {
+    id: 'i-priya-eapr',
+    name: 'e-APR full intake',
+    purpose: 'For 8 IRCC forms — IMM 0008, IMM 5669, IMM 5645, Schedule 4, IMM 5406 (spouse), IMM 5707 (child), proof of funds, employer letter',
+    formIds: ['imm0008', 'imm5669', 'imm5645', 'sched4', 'imm5406', 'imm5707', 'pof', 'employer'],
+    clientId: 'priya',
+    status: 'flagged',
+    questionsTotal: 38,
+    questionsAnswered: 38,
+    questionsFlagged: 3,
+    sentAt: '5 days ago',
+    submittedAt: '2 days ago',
+    flaggedAt: '1 day ago',
+    language: 'en'
+  },
+  {
+    id: 'i-chen-pnp',
+    name: 'OINP tech draw intake',
+    purpose: 'For OINP nomination form, IMM 0008, IMM 5669, Schedule 4, employer letter',
+    formIds: ['imm0008', 'imm5669', 'sched4', 'employer'],
+    clientId: 'chen',
+    status: 'progress',
+    questionsTotal: 28,
+    questionsAnswered: 19,
+    questionsFlagged: 0,
+    sentAt: '4 days ago',
+    language: 'zh'
+  },
+  {
+    id: 'i-mendoza-spousal',
+    name: 'Spousal sponsorship intake',
+    purpose: 'For IMM 1344, IMM 5532, IMM 5669, IMM 5409 (statutory declaration)',
+    formIds: ['imm0008', 'imm5669', 'imm5645'],
+    clientId: 'mendoza',
+    status: 'awaiting',
+    questionsTotal: 24,
+    questionsAnswered: 0,
+    questionsFlagged: 0,
+    sentAt: '12 hours ago',
+    language: 'es'
+  },
+  {
+    id: 'i-okafor-pgwp',
+    name: 'PGWP application intake',
+    purpose: 'For IMM 5710 + supporting docs',
+    formIds: ['imm0008'],
+    clientId: 'okafor',
+    status: 'submitted',
+    questionsTotal: 12,
+    questionsAnswered: 12,
+    questionsFlagged: 0,
+    sentAt: '3 days ago',
+    submittedAt: '6 hours ago',
+    language: 'en'
+  }
+];
+
+const TEMPLATES = [
+  { id: 't-eapr', name: 'Express Entry e-APR', desc: 'Full questionnaire for FSW/CEC/FST applicants. Auto-generates all 8 IRCC forms.', formCount: 8, fieldCount: 38, runs: 24, lastRun: '2 days ago' },
+  { id: 't-pnp', name: 'Provincial Nominee Program', desc: 'Universal PNP intake — works for OINP, AAIP, BC PNP, SINP. Adds province-specific questions conditionally.', formCount: 6, fieldCount: 32, runs: 18, lastRun: 'Yesterday' },
+  { id: 't-spousal', name: 'Spousal sponsorship', desc: 'Sponsor and applicant intake combined. Includes relationship history and statutory declarations.', formCount: 5, fieldCount: 26, runs: 14, lastRun: '3 days ago' },
+  { id: 't-study', name: 'Study permit', desc: 'For initial study permit applications and extensions. Includes LOA verification.', formCount: 4, fieldCount: 22, runs: 21, lastRun: '5 days ago' },
+  { id: 't-pgwp', name: 'PGWP', desc: 'Post-Graduation Work Permit. Lightweight — most data already on file from study permit.', formCount: 2, fieldCount: 12, runs: 9, lastRun: 'Today' },
+  { id: 't-onboard', name: 'Initial client onboarding', desc: 'First intake when a new client retains the firm. Profile-building only.', formCount: 0, fieldCount: 28, runs: 32, lastRun: 'Today' }
+];
+
+// e-APR question set — built from union of FSW Express Entry forms
+const EAPR_QUESTIONS = [
+  { id: 'q1', num: 1, prompt: 'What is your full legal name as it appears on your passport?', help: 'Used by all 8 forms. Match passport exactly — IRCC is strict on spelling.', field: 'client.full_name', neededBy: 8, type: 'text' },
+  { id: 'q2', num: 2, prompt: 'What is your date of birth?', help: 'YYYY-MM-DD format on the IRCC forms.', field: 'client.dob', neededBy: 7, type: 'date' },
+  { id: 'q3', num: 3, prompt: 'What is your IRCC UCI (if you have one)?', help: 'Unique Client Identifier from any prior IRCC application. Leave blank if first-time applicant.', field: 'client.uci', neededBy: 4, type: 'text' },
+  { id: 'q4', num: 4, prompt: 'What is your current passport number and expiry date?', help: 'Passport must be valid for the duration of your intended stay in Canada.', field: 'client.passport_number', neededBy: 4, type: 'text' },
+  { id: 'q5', num: 5, prompt: 'What is your country of birth and country of citizenship?', help: 'List all citizenships if you hold dual nationality.', field: 'client.country_of_citizenship', neededBy: 5, type: 'text' },
+  { id: 'q6', num: 6, prompt: 'What is your current home address?', help: 'Where you currently live, not where you intend to settle in Canada.', field: 'client.address', neededBy: 3, type: 'text' },
+  { id: 'q7', num: 7, prompt: 'What is your marital status?', help: 'Single, married, common-law, separated, divorced, widowed, or annulled.', field: 'client.marital_status', neededBy: 3, type: 'select' },
+  { id: 'q8', num: 8, prompt: 'List every address you have lived at in the past 10 years.', help: 'Required by IMM 5669 Schedule A. Even short stays (1+ months) must be listed. No gaps allowed.', field: 'client.address_history_10y', neededBy: 1, type: 'longtext' },
+  { id: 'q9', num: 9, prompt: 'List every job you have held in the past 10 years.', help: 'Including unemployment, study periods, and travel. IRCC checks for unexplained gaps.', field: 'client.employment_history_10y', neededBy: 1, type: 'longtext' },
+  { id: 'q10', num: 10, prompt: 'What is your NOC code for the position you are claiming work experience in?', help: 'TEER 0, 1, 2, or 3 occupations qualify for FSW. We can help identify if unsure.', field: 'client.noc_code', neededBy: 1, type: 'text' },
+  { id: 'q11', num: 11, prompt: 'How many years of full-time skilled work experience in this NOC?', help: 'Minimum 1 year continuous required. Part-time hours can be combined.', field: 'client.years_skilled_work', neededBy: 1, type: 'number' },
+  { id: 'q12', num: 12, prompt: 'What language test did you take and what were your scores?', help: 'IELTS General, CELPIP General, TEF Canada, or TCF Canada. We need scores in all 4 bands.', field: 'client.language_test', neededBy: 1, type: 'longtext' },
+  { id: 'q13', num: 13, prompt: 'What was your highest level of education and where?', help: 'Need ECA report from WES, ICAS, IQAS, ICES, or CES for foreign credentials.', field: 'client.education_history', neededBy: 2, type: 'longtext' },
+  { id: 'q14', num: 14, prompt: 'List all professional, social, political, or cultural organizations you have belonged to in the past 10 years.', help: 'IMM 5669 Section 11. Includes alumni associations, professional bodies, religious groups, sports clubs.', field: 'client.org_memberships', neededBy: 1, type: 'longtext' },
+  { id: 'q15', num: 15, prompt: 'Have you ever held a government position, served in the military, or worked in security/intelligence?', help: 'Mandatory disclosure under IMM 5669. Includes police, paramilitary, judiciary.', field: 'client.gov_positions', neededBy: 1, type: 'longtext' },
+  { id: 'q16', num: 16, prompt: 'List every country you have travelled to in the past 10 years for trips of 7+ days.', help: 'IMM 5669 Section 13. Include dates and reason for travel (work, study, vacation, family).', field: 'client.travel_history_10y', neededBy: 1, type: 'longtext' },
+  { id: 'q17', num: 17, prompt: 'What is your spouse\'s full legal name and date of birth?', help: 'Required if spouse is accompanying or non-accompanying. Match their passport exactly.', field: 'spouse.full_name', neededBy: 2, type: 'text' },
+  { id: 'q18', num: 18, prompt: 'What is your spouse\'s country of birth and citizenship?', help: 'List all citizenships if your spouse holds dual nationality.', field: 'spouse.country_of_birth', neededBy: 2, type: 'text' },
+  { id: 'q19', num: 19, prompt: 'Will your spouse accompany you to Canada?', help: 'If non-accompanying, they still must be declared and medically examined.', field: 'spouse.accompanying', neededBy: 2, type: 'select' },
+  { id: 'q20', num: 20, prompt: 'List all your dependent children (under 22) with their names, DOBs, and accompanying status.', help: 'Even non-accompanying children must be declared. Failure to declare bars future sponsorship.', field: 'children.list', neededBy: 2, type: 'longtext' }
+];
+
+// Submitted answers for the Priya flagged review state
+const PRIYA_ANSWERS = [
+  { qId: 'q1', value: 'Priya Sharma', flagged: false },
+  { qId: 'q2', value: '1991-06-14', flagged: false },
+  { qId: 'q3', value: '1234-5678', flagged: false },
+  { qId: 'q4', value: 'M8765432, expires 2031-08-22', flagged: false },
+  { qId: 'q5', value: 'India / India', flagged: false },
+  { qId: 'q6', value: 'Flat 4B, 12 Indiranagar, Bengaluru 560038', flagged: false },
+  { qId: 'q7', value: 'Married', flagged: false },
+  { qId: 'q8', value: 'Bengaluru 2019–present, Mumbai 2017–2019, Pune 2014–2017', flagged: true, flagNote: 'Need full street addresses, not just cities. IMM 5669 requires complete addresses with no gaps.' },
+  { qId: 'q9', value: 'Software engineer at Infosys 2017–present, intern at TCS 2016–2017', flagged: false },
+  { qId: 'q10', value: '21231 — Software engineer', flagged: false },
+  { qId: 'q11', value: '7 years', flagged: false },
+  { qId: 'q12', value: 'IELTS General — L 8.5 / R 8.0 / W 7.5 / S 7.5', flagged: false },
+  { qId: 'q13', value: 'B.Tech Computer Science, Anna University, 2013', flagged: false },
+  { qId: 'q14', value: 'IEEE member 2018–present', flagged: true, flagNote: 'Section 11 also requires you to list any religious, cultural, or political affiliations. Even alumni associations count. Please re-confirm.' },
+  { qId: 'q15', value: 'No', flagged: false },
+  { qId: 'q16', value: 'UAE 2022 (vacation, 12 days), Singapore 2019 (work, 3 weeks)', flagged: false },
+  { qId: 'q17', value: 'Rohan Sharma, 1989-04-03', flagged: false },
+  { qId: 'q18', value: 'India / India', flagged: false },
+  { qId: 'q19', value: 'Yes — accompanying', flagged: false },
+  { qId: 'q20', value: 'Aarav Sharma, 2020-09-12, accompanying', flagged: true, flagNote: 'You mentioned a second child during our intake call. Please confirm — is that correct, or only Aarav? IRCC bars future sponsorship if a child is not declared.' }
+];
+
+const COMMENTS = {
+  q8: [
+    { author: 'Sarah Chen, RCIC', avAlt: 1, time: '1 day ago', body: 'Hi Priya — I need full street addresses for all three locations, not just the cities. IMM 5669 is strict here, even small gaps trigger requests for clarification. Can you pull these from old utility bills or rental agreements?' },
+    { author: 'Priya Sharma', avAlt: 0, time: '6 hours ago', body: 'Got it — I\'ll send the rental agreements tonight. Bengaluru I have, Mumbai address was a PG accommodation so let me check what I can get.' }
+  ],
+  q14: [
+    { author: 'Sarah Chen, RCIC', avAlt: 1, time: '1 day ago', body: 'Section 11 catches a lot of people out. Think broadly: alumni networks, religious congregations, cultural societies, residents\' associations — anything formal. Better to over-disclose than under-disclose here.' }
+  ],
+  q20: [
+    { author: 'Sarah Chen, RCIC', avAlt: 1, time: '1 day ago', body: 'During our retainer call you mentioned Aarav and a younger child. I want to confirm before we file — undeclared dependents are one of the most serious issues IRCC flags, and it would bar you from sponsoring them later.' }
+  ]
+};
+
+let currentView = 'index';
+let activeIntakeId = null;
+let activeBuildTab = 'assemble';
+let activeIndexTab = 'active';
+let buildIntake = null;
+let assembleSource = 'forms';
+let previewLang = 'en';
+let flaggedSet = new Set();
+
+const STATUS_LABELS = {
+  draft: 'Draft',
+  awaiting: 'Awaiting client',
+  progress: 'In progress',
+  submitted: 'Submitted',
+  flagged: 'Flagged',
+  resolved: 'Committed'
+};
+
+/* ============ INDEX ============ */
+function renderIndex() {
+  $('hero-eyebrow').textContent = 'Smart intakes';
+  $('hero-title').textContent = 'One questionnaire, every IRCC form';
+  $('hero-sub').innerHTML = 'Bundle the questions any combination of <b>IRCC forms</b> needs — then send a single intake to your client. Maple Pathway dedupes, translates, and threads comments. Flagged answers come right back to fix.';
+
+  const counts = {
+    active: INTAKES.filter(i => i.status !== 'resolved').length,
+    templates: TEMPLATES.length
+  };
+
+  $('content').innerHTML = `
+    <div class="index-tabs">
+      <button class="index-tab ${activeIndexTab === 'active' ? 'active' : ''}" data-t="active">
+        Active intakes <span class="ct">${counts.active}</span>
+      </button>
+      <button class="index-tab ${activeIndexTab === 'templates' ? 'active' : ''}" data-t="templates">
+        Templates <span class="ct">${counts.templates}</span>
+      </button>
+    </div>
+    <div id="index-body"></div>
+  `;
+
+  document.querySelectorAll('.index-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      activeIndexTab = t.dataset.t;
+      renderIndex();
+    });
+  });
+
+  if (activeIndexTab === 'active') renderActiveIntakes();
+  else renderTemplates();
+}
+
+function renderActiveIntakes() {
+  const intakes = INTAKES.filter(i => i.status !== 'resolved');
+
+  $('index-body').innerHTML = `
+    <div class="intake-list">
+      ${intakes.map(i => {
+        const client = CLIENTS.find(c => c.id === i.clientId);
+        const pct = i.questionsTotal > 0 ? Math.round((i.questionsAnswered / i.questionsTotal) * 100) : 0;
+        const progressClass = i.status === 'flagged' ? 'flagged' : '';
+
+        let progressHTML = '';
+        if (i.status === 'awaiting') {
+          progressHTML = `<div>Not started</div><div class="progress-bar-mini"><div class="progress-bar-mini-fill" style="width: 0%;"></div></div>`;
+        } else if (i.status === 'progress') {
+          progressHTML = `<div><b>${i.questionsAnswered}/${i.questionsTotal}</b> answered</div><div class="progress-bar-mini"><div class="progress-bar-mini-fill" style="width: ${pct}%;"></div></div>`;
+        } else if (i.status === 'submitted') {
+          progressHTML = `<div><b>${i.questionsAnswered}/${i.questionsTotal}</b> awaiting review</div><div class="progress-bar-mini"><div class="progress-bar-mini-fill" style="width: 100%;"></div></div>`;
+        } else if (i.status === 'flagged') {
+          progressHTML = `<div><b>${i.questionsFlagged}</b> flagged · ${i.questionsTotal - i.questionsFlagged} ok</div><div class="progress-bar-mini"><div class="progress-bar-mini-fill ${progressClass}" style="width: ${((i.questionsTotal - i.questionsFlagged) / i.questionsTotal) * 100}%;"></div></div>`;
+        }
+
+        let actionBtn = '';
+        if (i.status === 'awaiting' || i.status === 'progress') {
+          actionBtn = `<button class="intake-action-btn" data-action="open" data-id="${i.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>Open</button>`;
+        } else if (i.status === 'submitted') {
+          actionBtn = `<button class="intake-action-btn commit" data-action="open" data-id="${i.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Review</button>`;
+        } else if (i.status === 'flagged') {
+          actionBtn = `<button class="intake-action-btn review" data-action="open" data-id="${i.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V15"/></svg>Review</button>`;
+        }
+
+        return `
+          <div class="intake-row" data-id="${i.id}">
+            <div class="intake-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div>
+            <div>
+              <p class="intake-name">${i.name}</p>
+              <p class="intake-purpose">${i.purpose}</p>
+            </div>
+            <div class="intake-client">
+              <span class="client-av-sm alt-${client.avAlt}">${client.av}</span>
+              <span class="intake-client-name"><b>${client.name}</b><br/><span class="intake-client-stream">${client.stream}</span></span>
+            </div>
+            <div>
+              <span class="pill ${i.status}"><span class="dot"></span>${STATUS_LABELS[i.status]}</span>
+            </div>
+            <div class="intake-progress">${progressHTML}</div>
+            <div class="intake-time">${i.flaggedAt || i.submittedAt || i.sentAt}</div>
+            <div class="intake-actions">
+              ${actionBtn}
+              <button class="more-btn" data-action="more" data-id="${i.id}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="6" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18" r="1"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  document.querySelectorAll('.intake-row').forEach(r => {
+    r.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
+      openIntake(r.dataset.id);
+    });
+  });
+  document.querySelectorAll('[data-action="open"]').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      openIntake(b.dataset.id);
+    });
+  });
+  document.querySelectorAll('[data-action="more"]').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      showToast('More: Edit · Duplicate · Resend · Cancel · Export answers');
+    });
+  });
+}
+
+function renderTemplates() {
+  $('index-body').innerHTML = `
+    <div class="tpl-grid">
+      ${TEMPLATES.map(t => `
+        <div class="tpl-card" data-id="${t.id}">
+          <div class="tpl-card-h">
+            <div class="tpl-card-eyebrow">Template${t.formCount > 0 ? ' · ' + t.formCount + ' form' + (t.formCount === 1 ? '' : 's') : ''}</div>
+            <h3 class="tpl-card-title">${t.name}</h3>
+            <p class="tpl-card-sub">${t.desc}</p>
+          </div>
+          <div class="tpl-card-foot">
+            <span class="tpl-card-foot-l">
+              <span class="tpl-fields">${t.fieldCount} fields</span>
+              <span><b>${t.runs}</b> runs · ${t.lastRun}</span>
+            </span>
+            <span class="tpl-card-foot-r">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3l14 9-14 9V3z"/></svg>
+              Use
+            </span>
+          </div>
+        </div>
+      `).join('')}
+
+      <div class="tpl-new" id="tpl-new">
+        <span class="tpl-new-orb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <p class="tpl-new-h">New template</p>
+        <p class="tpl-new-sub">Save a recurring intake — work permit renewal, citizenship application, study permit extension.</p>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('.tpl-card').forEach(c => {
+    c.addEventListener('click', () => openNewIntakeFromTemplate(c.dataset.id));
+  });
+  $('tpl-new').addEventListener('click', () => showToast('Template builder opens'));
+}
+
+/* ============ BUILD ============ */
+function openIntake(id) {
+  activeIntakeId = id;
+  buildIntake = INTAKES.find(i => i.id === id);
+  if (!buildIntake) return;
+  if (buildIntake.status === 'submitted' || buildIntake.status === 'flagged') {
+    activeBuildTab = 'review';
+    flaggedSet = new Set();
+    if (buildIntake.status === 'flagged' && buildIntake.id === 'i-priya-eapr') {
+      PRIYA_ANSWERS.forEach(a => { if (a.flagged) flaggedSet.add(a.qId); });
+    }
+  } else if (buildIntake.status === 'awaiting' || buildIntake.status === 'progress') {
+    activeBuildTab = 'send';
+  } else {
+    activeBuildTab = 'assemble';
+  }
+  currentView = 'build';
+  renderBuild();
+}
+
+function openNewIntakeFromTemplate(tplId) {
+  const tpl = TEMPLATES.find(t => t.id === tplId);
+  if (!tpl) return;
+  buildIntake = {
+    id: 'i-new',
+    name: tpl.name,
+    purpose: tpl.desc,
+    formIds: tpl.id === 't-eapr' ? ['imm0008', 'imm5669', 'imm5645', 'sched4', 'imm5406', 'imm5707', 'pof', 'employer'] : (tpl.id === 't-pgwp' ? ['imm0008'] : ['imm0008', 'imm5669']),
+    clientId: 'priya',
+    status: 'draft',
+    questionsTotal: tpl.fieldCount,
+    questionsAnswered: 0,
+    questionsFlagged: 0,
+    language: 'en'
+  };
+  activeIntakeId = 'i-new';
+  activeBuildTab = 'assemble';
+  currentView = 'build';
+  renderBuild();
+}
+
+function renderBuild() {
+  if (!buildIntake) return;
+  const client = CLIENTS.find(c => c.id === buildIntake.clientId);
+
+  $('hero-eyebrow').textContent = 'Smart intakes';
+  $('hero-title').textContent = buildIntake.name;
+  $('hero-sub').innerHTML = buildIntake.purpose;
+  $('hero-actions').innerHTML = `
+    <button class="btn" id="back-to-index">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>
+      All intakes
+    </button>
+  `;
+  $('back-to-index').addEventListener('click', () => {
+    currentView = 'index';
+    activeIntakeId = null;
+    buildIntake = null;
+    $('hero-actions').innerHTML = `
+      <button class="btn">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Templates
+      </button>
+      <button class="btn btn-magic" id="new-intake-btn">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+        New intake
+      </button>
+    `;
+    $('new-intake-btn').addEventListener('click', () => openNewIntakeFromTemplate('t-eapr'));
+    renderIndex();
+  });
+  $('crumb-current').innerHTML = `<a id="crumb-back" style="color: var(--ink-3); cursor: pointer;">Smart intakes</a> <span class="sep">/</span> ${buildIntake.name}`;
+  $('crumb-back').addEventListener('click', () => $('back-to-index').click());
+
+  const assembleStatus = buildIntake.status === 'draft' ? 'active' : 'complete';
+  const sendStatus = (buildIntake.status === 'awaiting' || buildIntake.status === 'progress') ? 'active' : ((buildIntake.status === 'submitted' || buildIntake.status === 'flagged' || buildIntake.status === 'resolved') ? 'complete' : '');
+  const reviewStatus = (buildIntake.status === 'submitted' || buildIntake.status === 'flagged') ? 'active' : (buildIntake.status === 'resolved' ? 'complete' : '');
+
+  const tab = (key, label, idx, status) => {
+    const isActive = activeBuildTab === key;
+    const classes = `build-tab ${isActive ? 'active' : ''} ${status === 'complete' ? 'complete' : ''}`;
+    const stepInner = status === 'complete'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>'
+      : idx;
+    return `<button class="${classes}" data-t="${key}"><span class="step">${stepInner}</span>${label}</button>`;
+  };
+
+  $('content').innerHTML = `
+    <div class="build-h">
+      <div class="build-h-eyebrow">
+        <span class="pill ${buildIntake.status}"><span class="dot"></span>${STATUS_LABELS[buildIntake.status]}</span>
+        <span style="color: var(--ink-4);">·</span>
+        For
+        <span class="client-av-sm alt-${client.avAlt}" style="width: 14px; height: 14px; font-size: 7.5px; border-radius: 3px;">${client.av}</span>
+        <span style="color: var(--ink); font-weight: 500; text-transform: none; letter-spacing: 0;">${client.name}</span>
+        <span style="color: var(--ink-4);">·</span>
+        <span style="text-transform: none; letter-spacing: 0; color: var(--ink-3);">${client.file}</span>
+      </div>
+      <div class="build-tabs" id="build-tabs">
+        ${tab('assemble', 'Assemble', 1, assembleStatus)}
+        ${tab('send', 'Send', 2, sendStatus)}
+        ${tab('review', 'Review', 3, reviewStatus)}
+      </div>
+    </div>
+    <div id="build-body"></div>
+  `;
+
+  document.querySelectorAll('#build-tabs .build-tab').forEach(b => {
+    b.addEventListener('click', () => {
+      activeBuildTab = b.dataset.t;
+      renderBuild();
+    });
+  });
+
+  if (activeBuildTab === 'assemble') renderAssemble();
+  else if (activeBuildTab === 'send') renderSend();
+  else if (activeBuildTab === 'review') renderReview();
+}
+
+/* ============ ASSEMBLE ============ */
+function renderAssemble() {
+  const forms = buildIntake.formIds.map(id => FORMS.find(f => f.id === id)).filter(Boolean);
+  const fieldMap = {};
+  forms.forEach(f => {
+    (f.fieldList || []).forEach(fld => {
+      fieldMap[fld] = (fieldMap[fld] || 0) + 1;
+    });
+  });
+  const fieldEntries = Object.entries(fieldMap).sort((a, b) => b[1] - a[1]);
+  const totalFieldsBeforeDedup = forms.reduce((s, f) => s + f.fields, 0);
+  const questions = EAPR_QUESTIONS.slice(0, Math.min(20, Math.max(8, fieldEntries.length)));
+
+  $('build-body').innerHTML = `
+    <div class="build-grid">
+      <aside class="assemble-sidebar">
+        <div class="assemble-panel">
+        <div class="assemble-h">
+          <p class="assemble-h-title">What's this intake for?</p>
+          <p class="assemble-h-sub">Pick IRCC forms below to auto-build the question set, or write custom questions. Maple Pathway dedupes — if 8 forms all need the client's full name, they're only asked once.</p>
+        </div>
+
+        <div class="source-toggle">
+          <button class="source-toggle-btn ${assembleSource === 'forms' ? 'active' : ''}" data-s="forms">From IRCC forms</button>
+          <button class="source-toggle-btn ${assembleSource === 'custom' ? 'active' : ''}" data-s="custom">Custom questions</button>
+        </div>
+
+        ${assembleSource === 'forms' ? `
+          <div class="doc-pickrow">
+            ${forms.map(f => `
+              <div class="doc-pickrow-row">
+                <div class="doc-mini-icon ${f.who}">${f.code.split(' ')[0].slice(0, 3)}</div>
+                <div class="doc-pickrow-info">
+                  <p class="doc-pickrow-name">${f.name}<span class="doc-pickrow-tag ${f.source==='IRCC'?'ircc':''}">${f.source}</span></p>
+                  <p class="doc-pickrow-fields">${f.fields} fields · ${f.who === 'principal' ? 'principal applicant' : (f.who === 'spouse' ? 'spouse only' : (f.who === 'child' ? 'each accompanying child' : (f.who === 'family' ? 'whole family' : 'supporting')))}</p>
+                </div>
+                <div><span class="doc-pickrow-count">${f.fields} fields</span></div>
+                <button class="doc-pickrow-remove" data-id="${f.id}" title="Remove from intake">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <button class="add-doc-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            Add IRCC form to intake
+          </button>
+        ` : `
+          <div style="padding: 30px 20px; text-align: center; background: var(--surface-alt); border: 0.5px solid var(--line); border-radius: 8px; color: var(--ink-3);">
+            <p style="font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; color: var(--ink-2); margin: 0 0 6px;">Custom questions</p>
+            <p style="font-size: 12.5px; line-height: 1.55; margin: 0; max-width: 400px; margin-left: auto; margin-right: auto;">Write standalone questions that aren't tied to an IRCC form. Useful for client onboarding surveys, post-landing check-ins, or referral source tracking.</p>
+          </div>
+        `}
+        </div>
+      </aside>
+
+      <div class="assemble-main">
+        <div class="union-card">
+          <div class="union-card-h">
+            <div class="union-card-h-l">
+              <span class="ai-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>AI</span>
+              Field union
+            </div>
+            <div class="union-card-h-r">
+              <b>${fieldEntries.length}</b> unique fields · saves <b>${totalFieldsBeforeDedup - fieldEntries.length}</b> redundant questions
+            </div>
+          </div>
+          <p class="union-card-explain">
+            These ${forms.length} forms collectively need <b>${totalFieldsBeforeDedup} fields</b>, but Maple Pathway dedupes overlap. Your client will be asked <b>${fieldEntries.length} questions</b> instead of ${totalFieldsBeforeDedup}. Hover any tag to see which forms need it.
+          </p>
+          <div class="field-tags-list">
+            ${fieldEntries.map(([f, ct]) => `
+              <span class="field-tag-detail" title="Needed by ${ct} form${ct === 1 ? '' : 's'}">${f}<span class="ct">×${ct}</span></span>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="question-list-h" style="margin-top: 18px;">
+          <div class="question-list-h-l">
+            <span class="ai-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>Generated</span>
+            Questions in this intake
+          </div>
+          <div class="question-list-h-r"><b>${questions.length}</b> total · 18–25 min for client</div>
+        </div>
+        <div class="question-list">
+          ${questions.map(q => `
+            <div class="question-row">
+              <span class="question-row-num">${q.num}</span>
+              <div class="question-row-content">
+                <p class="question-row-prompt">${q.prompt}</p>
+                <div class="question-row-meta">
+                  <span class="question-row-meta-field">${q.field}</span>
+                  <span class="question-row-meta-info">Needed by ${q.neededBy} form${q.neededBy === 1 ? '' : 's'}</span>
+                </div>
+              </div>
+              <div class="question-row-actions">
+                <button class="q-action-btn" title="Edit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button class="q-action-btn" title="Reorder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 9h13M8 15h13M3 9h.01M3 15h.01M3 21h.01M3 3h.01"/></svg>
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="send-foot" style="margin-top: 18px; padding: 16px 20px; background: var(--surface); border: 0.5px solid var(--line); border-radius: 8px;">
+          <div class="send-foot-l">
+            Maple Pathway will translate to your client's preferred language and send via your chosen channel.
+          </div>
+          <div class="send-foot-r">
+            <button class="btn">Save as template</button>
+            <button class="btn btn-primary" id="goto-send">
+              Continue to send
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('.source-toggle-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      assembleSource = b.dataset.s;
+      renderAssemble();
+    });
+  });
+  $('goto-send').addEventListener('click', () => {
+    activeBuildTab = 'send';
+    renderBuild();
+  });
+}
+
+/* ============ SEND ============ */
+function renderSend() {
+  const client = CLIENTS.find(c => c.id === buildIntake.clientId);
+
+  $('build-body').innerHTML = `
+    <div class="send-grid">
+      <div class="send-panel">
+        <div class="send-section">
+          <div class="send-section-h">Recipients</div>
+          <div class="recipient-row">
+            <span class="client-av-sm alt-${client.avAlt}">${client.av}</span>
+            <div>
+              <div class="recipient-name">${client.name}</div>
+              <div class="recipient-meta">${client.email}${client.phone ? ' · ' + client.phone : ''} · ${client.country}</div>
+            </div>
+            <button class="more-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+          <button class="add-recipient-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            Add spouse or dependant as recipient
+          </button>
+        </div>
+
+        <div class="send-section">
+          <div class="send-section-h">Delivery</div>
+          <div class="opt-row">
+            <span class="opt-label">Channel</span>
+            <div class="channel-grid">
+              <button class="channel-btn active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                Email
+              </button>
+              <button class="channel-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                SMS
+              </button>
+              <button class="channel-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                Portal
+              </button>
+              <button class="channel-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                Link
+              </button>
+            </div>
+          </div>
+          <div class="opt-row">
+            <span class="opt-label">Language</span>
+            <select class="select-input">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+              <option>中文 (简体)</option>
+              <option>हिन्दी</option>
+              <option>العربية</option>
+              <option>Português</option>
+              <option>Tagalog</option>
+              <option>Tiếng Việt</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span class="opt-label">Reminders</span>
+            <select class="select-input">
+              <option>2 days, then weekly</option>
+              <option>Daily for 5 days</option>
+              <option>Weekly</option>
+              <option>None</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <span class="opt-label">Due by</span>
+            <input type="text" class="text-input" value="Friday, May 17" />
+          </div>
+        </div>
+
+        <div class="send-section">
+          <div class="send-section-h">Cover message</div>
+          <textarea class="textarea-input">Hi ${client.name.split(' ')[0]} —
+
+I'm putting together your e-APR for IRCC and need to confirm a handful of details. This intake covers all 8 forms (IMM 0008, IMM 5669 Schedule A, IMM 5645, Schedule 4, plus the spouse and child forms and supporting documents) — answer once and Maple Pathway populates everything.
+
+Should take 18–25 minutes. Reply here if anything is unclear, and don't worry about getting things perfect — I'll review every answer and flag anything that needs another look.
+
+— Sarah Chen, RCIC</textarea>
+        </div>
+
+        <div class="send-foot">
+          <div class="send-foot-l">
+            Client will receive a secure link · auto-translated to <b>English</b>. You'll be notified when they submit.
+          </div>
+          <div class="send-foot-r">
+            <button class="btn" id="back-to-assemble">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>
+              Back
+            </button>
+            <button class="btn btn-magic" id="send-intake-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              Send to ${client.name.split(' ')[0]}
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  $('back-to-assemble').addEventListener('click', () => {
+    activeBuildTab = 'assemble';
+    renderBuild();
+  });
+  $('send-intake-btn').addEventListener('click', () => {
+    showToast(`Intake sent to ${client.name}`);
+  });
+  document.querySelectorAll('.channel-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.channel-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+}
+
+/* ============ REVIEW ============ */
+function renderReview() {
+  const client = CLIENTS.find(c => c.id === buildIntake.clientId);
+  const isFlaggedView = buildIntake.status === 'flagged';
+
+  let answers;
+  if (buildIntake.id === 'i-priya-eapr') {
+    answers = PRIYA_ANSWERS;
+  } else if (buildIntake.id === 'i-okafor-pgwp') {
+    answers = EAPR_QUESTIONS.slice(0, 12).map(q => ({ qId: q.id, value: sampleOkaforValue(q.id), flagged: false }));
+  } else {
+    answers = EAPR_QUESTIONS.slice(0, 8).map(q => ({ qId: q.id, value: 'Sample answer', flagged: false }));
+  }
+
+  const flaggedCount = flaggedSet.size;
+  const okCount = answers.length - flaggedCount;
+
+  $('build-body').innerHTML = `
+    <div class="review-banner">
+      <span class="review-banner-orb">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+      </span>
+      <span class="review-banner-text">
+        <b>${client.name}</b> submitted ${answers.length} answers ${buildIntake.submittedAt ? buildIntake.submittedAt : 'recently'}.
+        ${isFlaggedView
+          ? `You flagged <b>${flaggedCount} answer${flaggedCount === 1 ? '' : 's'}</b> for follow-up — they're highlighted below. Reshare just the flagged set, or commit the rest now.`
+          : `Maple Pathway's confidence is high. Approve to commit answers to ${client.name.split(' ')[0]}'s file and unlock IRCC form generation.`
+        }
+      </span>
+    </div>
+
+    <div class="review-list">
+      ${answers.map(a => {
+        const q = EAPR_QUESTIONS.find(qx => qx.id === a.qId);
+        if (!q) return '';
+        const isFlagged = flaggedSet.has(a.qId);
+        const hasComments = COMMENTS[a.qId] && COMMENTS[a.qId].length > 0;
+        const valEmpty = !a.value || a.value === '';
+        return `
+          <div class="answer-row ${isFlagged ? 'flagged' : ''} ${hasComments ? 'has-comments' : ''}" data-qid="${a.qId}">
+            <div class="answer-row-h">
+              <span class="answer-row-num">${q.num}</span>
+              <div>
+                <p class="answer-row-q">${q.prompt}</p>
+                <div class="answer-row-meta">
+                  <span class="answer-row-meta-field">${q.field}</span>
+                  <span class="answer-row-meta-info">Needed by ${q.neededBy} form${q.neededBy === 1 ? '' : 's'}</span>
+                  ${hasComments ? `<span class="answer-row-meta-info" style="color: var(--magic);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> ${COMMENTS[a.qId].length}</span>` : ''}
+                </div>
+              </div>
+              <div class="answer-row-actions">
+                <button class="answer-row-action ${isFlagged ? 'flag-active' : ''}" data-action="flag" data-qid="${a.qId}" title="${isFlagged ? 'Unflag' : 'Flag for follow-up'}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V15"/></svg>
+                </button>
+                <button class="answer-row-action" data-action="comment" data-qid="${a.qId}" title="Comment">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                </button>
+                <button class="answer-row-action" data-action="edit" data-qid="${a.qId}" title="Edit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="answer-value ${valEmpty ? 'empty' : ''} ${isFlagged ? 'flagged-val' : ''}">${valEmpty ? 'No answer provided' : a.value}</div>
+            ${(hasComments || isFlagged) ? `
+              <div class="comment-thread">
+                ${(COMMENTS[a.qId] || []).map(c => `
+                  <div class="comment-row">
+                    <span class="comment-av alt-${c.avAlt}">${c.author.split(' ').map(n => n[0]).join('').slice(0,2)}</span>
+                    <div class="comment-body">
+                      <div class="comment-h">
+                        <span class="comment-author">${c.author}</span>
+                        <span class="comment-time">${c.time}</span>
+                      </div>
+                      ${c.body}
+                    </div>
+                  </div>
+                `).join('')}
+                <div class="comment-input-row">
+                  <span class="comment-av alt-1">SC</span>
+                  <input type="text" class="comment-input" placeholder="Add a comment for ${client.name.split(' ')[0]}…" />
+                  <button class="btn btn-tiny btn-primary">Post</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="review-foot">
+      <div class="review-foot-l">
+        <div class="review-foot-stats">
+          <span class="review-stat ok"><span class="dot"></span><b>${okCount}</b> approved</span>
+          <span class="review-stat flag"><span class="dot"></span><b>${flaggedCount}</b> flagged</span>
+        </div>
+        ${flaggedCount > 0
+          ? `Only the <b>${flaggedCount} flagged question${flaggedCount === 1 ? '' : 's'}</b> will go back to ${client.name.split(' ')[0]} — she won't see the questions you already approved.`
+          : `Ready to commit <b>${okCount} answers</b> to ${client.name.split(' ')[0]}'s file. This will populate <b>${buildIntake.formIds.length} IRCC form${buildIntake.formIds.length === 1 ? '' : 's'}</b> ready for your final review.`
+        }
+      </div>
+      <div class="review-foot-r">
+        ${flaggedCount > 0
+          ? `<button class="btn btn-warn" id="reshare-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              Reshare ${flaggedCount} flagged
+            </button>
+            <button class="btn btn-magic" id="commit-rest-btn">
+              Commit other ${okCount}
+            </button>`
+          : `<button class="btn">Export answers</button>
+            <button class="btn btn-magic" id="commit-all-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+              Commit ${okCount} → generate forms
+            </button>`
+        }
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('[data-action="flag"]').forEach(b => {
+    b.addEventListener('click', () => {
+      const qid = b.dataset.qid;
+      if (flaggedSet.has(qid)) flaggedSet.delete(qid);
+      else flaggedSet.add(qid);
+      renderReview();
+    });
+  });
+  document.querySelectorAll('[data-action="comment"]').forEach(b => {
+    b.addEventListener('click', () => {
+      const qid = b.dataset.qid;
+      const row = document.querySelector(`.answer-row[data-qid="${qid}"]`);
+      if (row) row.classList.toggle('has-comments');
+    });
+  });
+  document.querySelectorAll('[data-action="edit"]').forEach(b => {
+    b.addEventListener('click', () => showToast('Edit dialog opens'));
+  });
+  if ($('reshare-btn')) {
+    $('reshare-btn').addEventListener('click', () => {
+      showToast(`Resent ${flaggedSet.size} flagged questions to ${client.name.split(' ')[0]}`);
+    });
+  }
+  if ($('commit-rest-btn')) {
+    $('commit-rest-btn').addEventListener('click', () => {
+      showToast(`Committed ${okCount} answers to ${client.name.split(' ')[0]}'s file`);
+    });
+  }
+  if ($('commit-all-btn')) {
+    $('commit-all-btn').addEventListener('click', () => {
+      buildIntake.status = 'resolved';
+      showToast(`Committed all ${okCount} answers · ${buildIntake.formIds.length} IRCC form${buildIntake.formIds.length === 1 ? '' : 's'} ready to generate`);
+      setTimeout(() => {
+        currentView = 'index';
+        $('back-to-index').click();
+      }, 1200);
+    });
+  }
+}
+
+function sampleOkaforValue(qid) {
+  const map = {
+    q1: 'Adaeze Chinwe Okafor',
+    q2: '2000-03-18',
+    q3: '4567-8910',
+    q4: 'A1234567, expires 2029-11-04',
+    q5: 'Nigeria / Nigeria',
+    q6: '120 St George St, Toronto, ON M5R 2N6',
+    q7: 'Single',
+    q8: 'Toronto 2022–present (study), Lagos 2018–2022, Abuja 2015–2018',
+    q9: 'Student at U of T 2022–present, intern at MTN Nigeria 2021',
+    q10: '21232 — Computer engineer (PGWP-eligible)',
+    q11: 'Not yet — applying for PGWP first',
+    q12: 'IELTS Academic — L 8.0 / R 7.5 / W 7.0 / S 8.0'
+  };
+  return map[qid] || 'Sample answer';
+}
+
+/* ============ INIT ============ */
+function showToast(text) {
+  $('toast-text').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => $('toast').classList.remove('show'), 2400);
+}
+
+document.getElementById('new-intake-btn').addEventListener('click', () => {
+  openNewIntakeFromTemplate('t-eapr');
+});
+
+renderIndex();
+</script>
+
+</body>
+</html>

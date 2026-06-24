@@ -1,0 +1,2 @@
+export const DEFAULT_ACCELERATOR_FOUNDER_INTAKE_TENANT_SLUG = "accelerator";
+export const DEFAULT_ACCELERATOR_FOUNDER_INTAKE_BRAND_NAME = "Accelerator Program";

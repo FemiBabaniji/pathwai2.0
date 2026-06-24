@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pathwai inbox · Amara Okafor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:            #FBFBFA;
+    --surface:       #FFFFFF;
+    --surface-alt:   #F6F5F2;
+    --surface-hover: #F1F0EC;
+    --ink:           #1B1B18;
+    --ink-2:         #46443E;
+    --ink-3:         #87857C;
+    --ink-4:         #B6B3A8;
+    --line:          rgba(27, 27, 24, 0.08);
+    --line-2:        rgba(27, 27, 24, 0.14);
+    --line-3:        rgba(27, 27, 24, 0.22);
+    --ok:            #1F7A4D;
+    --ok-soft:       #E5F1EA;
+    --warn:          #B07300;
+    --warn-soft:     #FBF3DF;
+    --magic:         #5B3FCC;
+    --magic-soft:    #F0EDFB;
+    --radius:    6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    min-height: 100vh;
+  }
+  button, input, textarea { font-family: inherit; }
+  input:focus, textarea:focus { outline: none; }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  @keyframes dot-breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(31,122,77,0.45); }
+    50%      { box-shadow: 0 0 0 4px rgba(31,122,77,0); }
+  }
+  @keyframes magic-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(91,63,204,0.5); }
+    50%      { box-shadow: 0 0 0 5px rgba(91,63,204,0); }
+  }
+  @keyframes block-fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  /* TOP BAR */
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 28px;
+    border-bottom: 0.5px solid var(--line);
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .top-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .partner {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    font-size: 12px; color: var(--ink-2); font-weight: 500;
+  }
+  .partner .uoft { font-weight: 550; color: var(--ink); }
+  .partner .div { width: 0.5px; height: 12px; background: var(--line-2); }
+  .crumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+  .crumbs .sep { color: var(--ink-4); }
+  .crumbs .here { color: var(--ink); font-weight: 500; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .btn {
+    height: 30px; padding: 0 12px;
+    font-size: 13px; font-weight: 450;
+    color: var(--ink-2); background: var(--surface);
+    border: 0.5px solid var(--line-2); border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 1px 0 rgba(27,27,24,0.02);
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--line-3); color: var(--ink); }
+  .btn-magic { color: var(--magic); }
+  .btn-magic:hover { background: var(--magic-soft); border-color: rgba(91,63,204,0.25); color: var(--magic); }
+  .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+  .btn-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+  .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #000; }
+  .icon { width: 14px; height: 14px; stroke-width: 1.6; }
+
+  .page-bg { max-width: 1100px; margin: 0 auto; padding: 28px; }
+  .hero { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 24px; }
+  .av-lg {
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    background: #EFE6D9; color: #6B4F20;
+    display: grid; place-items: center;
+    font-size: 22px; font-weight: 550;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+  .hero-name {
+    font-size: 22px; font-weight: 500;
+    letter-spacing: -0.018em;
+    margin: 0 0 3px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .verified {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; color: var(--ok);
+    background: var(--ok-soft);
+    padding: 2px 7px; border-radius: 999px;
+    font-weight: 500;
+  }
+  .verified svg { width: 9px; height: 9px; stroke-width: 2.5; }
+  .hero-role { font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
+  .hero-meta { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--ink-3); flex-wrap: wrap; }
+  .hero-meta .item { display: inline-flex; align-items: center; gap: 5px; }
+  .hero-meta .sep { color: var(--ink-4); }
+  .stage-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--warn); display: inline-block; }
+  .stage-dot.live { background: var(--ok); animation: dot-breathe 2.6s ease-in-out infinite; }
+
+  .inbox-trigger {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 30px; padding: 0 12px;
+    background: var(--ink); color: #fff;
+    border: none; border-radius: var(--radius);
+    font-size: 13px; font-weight: 450;
+    cursor: pointer;
+    position: relative;
+  }
+  .inbox-trigger svg { width: 13px; height: 13px; stroke-width: 1.8; }
+  .inbox-trigger .ct {
+    background: #fff; color: var(--ink);
+    font-size: 10.5px; font-weight: 550;
+    padding: 0 5px; border-radius: 9px;
+    height: 14px;
+    display: inline-flex; align-items: center;
+    margin-left: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .inbox-trigger:hover { background: #000; }
+
+  .bg-card {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .bg-card-h {
+    font-size: 11px; color: var(--ink-3);
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .bg-card-h svg { width: 11px; height: 11px; stroke-width: 1.8; }
+  .bg-card p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+
+  /* DRAWER (Layer 1) */
+  .scrim {
+    position: fixed; inset: 0;
+    background: rgba(20, 20, 18, 0.32);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 30;
+    backdrop-filter: blur(2px);
+  }
+  .scrim.show { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(440px, 92vw);
+    background: var(--bg);
+    border-left: 0.5px solid var(--line-2);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 40;
+    display: flex; flex-direction: column;
+    box-shadow: -16px 0 40px rgba(0,0,0,0.06);
+  }
+  .drawer.show { transform: translateX(0); }
+  .drawer-head {
+    padding: 14px 18px 12px;
+    border-bottom: 0.5px solid var(--line);
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    background: var(--bg);
+  }
+  .drawer-eyebrow {
+    font-size: 10.5px; color: var(--magic);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 4px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .drawer-eyebrow svg { width: 11px; height: 11px; stroke-width: 1.8; }
+  .drawer-title {
+    font-size: 18px; font-weight: 500;
+    letter-spacing: -0.014em;
+    margin: 0 0 4px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .drawer-sub { font-size: 12.5px; color: var(--ink-3); line-height: 1.55; margin: 0; }
+  .icon-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: transparent;
+    border: 0.5px solid var(--line-2);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .icon-btn:hover { background: var(--surface-hover); color: var(--ink); border-color: var(--line-3); }
+  .icon-btn svg { width: 13px; height: 13px; stroke-width: 1.8; }
+
+  .drawer-body { flex: 1; overflow-y: auto; padding: 16px 18px 12px; }
+
+  .snapshot {
+    background: var(--magic-soft);
+    border: 0.5px solid rgba(91, 63, 204, 0.15);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .snapshot-h {
+    font-size: 10.5px; color: var(--magic);
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .snapshot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .snap-stat-l {
+    font-size: 10px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .snap-stat-v {
+    font-size: 22px; font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .snap-status-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 7px;
+    background: rgba(91, 63, 204, 0.12);
+    color: var(--magic);
+    border-radius: 999px;
+    font-size: 10.5px; font-weight: 500;
+  }
+  .snap-status-pill .ct {
+    font-variant-numeric: tabular-nums;
+    color: var(--magic);
+    font-weight: 600;
+  }
+
+  /* Submission log shortcut card */
+  .log-shortcut {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .log-shortcut:hover { border-color: var(--line-3); background: var(--surface-alt); }
+  .log-shortcut-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .log-shortcut-icon {
+    width: 28px; height: 28px;
+    background: var(--surface-alt);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    color: var(--ink-2);
+    flex-shrink: 0;
+  }
+  .log-shortcut:hover .log-shortcut-icon { background: var(--magic-soft); color: var(--magic); }
+  .log-shortcut-icon svg { width: 13px; height: 13px; stroke-width: 1.7; }
+  .log-shortcut-text { min-width: 0; }
+  .log-shortcut-name { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.3; margin: 0 0 1px; }
+  .log-shortcut-desc { font-size: 11.5px; color: var(--ink-3); line-height: 1.4; margin: 0; }
+  .log-shortcut-arrow { color: var(--ink-4); flex-shrink: 0; }
+  .log-shortcut-arrow svg { width: 13px; height: 13px; stroke-width: 1.8; }
+
+  .sec-h-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .sec-h {
+    font-size: 11px; color: var(--ink-3);
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .inbox-item {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.12s, box-shadow 0.12s;
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+  }
+  .inbox-item:hover {
+    border-color: var(--line-3);
+    box-shadow: 0 1px 2px rgba(27,27,24,0.04), 0 4px 10px rgba(27,27,24,0.04);
+  }
+  .inbox-item.in-progress {
+    border-color: rgba(91, 63, 204, 0.25);
+    background: linear-gradient(0deg, rgba(91,63,204,0.04), var(--surface));
+  }
+  .inbox-item-head {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .item-status-mark {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 0.5px solid var(--line-3);
+    background: var(--surface);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .item-status-mark.in-progress {
+    background: var(--magic-soft);
+    border-color: var(--magic);
+  }
+  .item-status-mark.in-progress::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--magic);
+    animation: magic-pulse 1.6s ease-in-out infinite;
+  }
+  .inbox-item-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+    margin: 0;
+  }
+  .inbox-item-action {
+    height: 24px; padding: 0 10px;
+    font-size: 11.5px; font-weight: 500;
+    background: var(--ink); color: #fff;
+    border: none; border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: background 0.12s, transform 0.12s;
+    flex-shrink: 0;
+  }
+  .inbox-item-action:hover { background: #000; transform: translateY(-1px); }
+  .inbox-item-action.ghost {
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 0.5px solid var(--line-2);
+  }
+  .inbox-item-action.ghost:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+    border-color: var(--line-3);
+    transform: none;
+  }
+
+  .inbox-item-status-row {
+    display: flex; align-items: center; gap: 8px;
+    margin-left: 32px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10.5px; font-weight: 500;
+  }
+  .status-pill.requested { background: var(--surface-alt); color: var(--ink-3); border: 0.5px solid var(--line); }
+  .status-pill.in-progress { background: var(--magic-soft); color: var(--magic); border: 0.5px solid rgba(91,63,204,0.18); }
+  .status-pill.submitted { background: var(--ok-soft); color: var(--ok); border: 0.5px solid rgba(31,122,77,0.2); }
+  .status-pill .live-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--magic);
+    animation: magic-pulse 1.4s ease-in-out infinite;
+  }
+  .item-due { font-size: 11px; color: var(--ink-3); }
+
+  .inbox-item-desc {
+    font-size: 12px; color: var(--ink-3);
+    line-height: 1.5;
+    margin: 0 0 0 32px;
+  }
+
+  .item-progress {
+    margin: 8px 0 0 32px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--magic);
+    border-radius: 999px;
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .progress-fill.done { background: var(--ok); }
+  .progress-text {
+    font-size: 10.5px; color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .drawer-foot {
+    padding: 12px 18px;
+    border-top: 0.5px solid var(--line);
+    background: var(--bg);
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .drawer-foot-text { flex: 1; font-size: 11.5px; color: var(--ink-3); }
+  .drawer-foot-text b { color: var(--ink-2); font-weight: 500; }
+
+  /* OVERLAY (Layer 2) */
+  .overlay {
+    position: fixed; inset: 0;
+    z-index: 60;
+    background: var(--bg);
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .overlay.show { transform: translateY(0); }
+
+  .overlay-head {
+    padding: 14px 24px;
+    border-bottom: 0.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg);
+    flex-shrink: 0;
+    z-index: 4;
+    position: relative;
+  }
+  .overlay-head-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .overlay-head-l-text { display: flex; flex-direction: column; min-width: 0; }
+  .overlay-eyebrow {
+    font-size: 10.5px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-bottom: 1px;
+  }
+  .overlay-eyebrow svg { width: 11px; height: 11px; color: var(--magic); }
+  .overlay-eyebrow-title {
+    font-size: 13px; color: var(--ink); font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    max-width: 480px;
+  }
+  .overlay-back {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .overlay-back:hover { background: var(--surface-hover); color: var(--ink); border-color: var(--line-3); }
+  .overlay-back svg { width: 14px; height: 14px; stroke-width: 1.8; }
+  .overlay-head-r { display: flex; align-items: center; gap: 10px; }
+
+  .save-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; color: var(--ink-3);
+    padding-right: 4px;
+  }
+  .save-status .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .save-status.saving { color: var(--magic); }
+  .save-status.saving .dot {
+    background: var(--magic);
+    animation: magic-pulse 1.4s ease-in-out infinite;
+  }
+
+  .overlay-body { flex: 1; overflow-y: auto; padding: 0; display: flex; justify-content: center; }
+
+  .top-progress {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: var(--surface-alt);
+    overflow: hidden;
+    z-index: 5;
+  }
+  .top-progress-fill {
+    height: 100%;
+    background: var(--magic);
+    transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border-radius: 0 999px 999px 0;
+    width: 0%;
+  }
+  .top-progress-fill.done { background: var(--ok); }
+
+  .quest { width: 100%; max-width: 680px; padding: 36px 32px 60px; }
+
+  .quest-meta {
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .quest-eyebrow {
+    font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .quest-eyebrow svg { width: 11px; height: 11px; stroke-width: 1.6; }
+  .quest-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 30px; font-weight: 500;
+    letter-spacing: -0.014em;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .quest-desc { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin: 0 0 16px; }
+  .quest-meta-row {
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px; color: var(--ink-3);
+  }
+  .quest-meta-row .item { display: inline-flex; align-items: center; gap: 5px; }
+  .quest-meta-row .sep { color: var(--ink-4); }
+  .quest-meta-row b { color: var(--ink-2); font-weight: 500; }
+
+  .quest-section-h {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px; font-weight: 500;
+    margin: 32px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--line);
+    color: var(--ink);
+  }
+
+  .q { margin-bottom: 24px; scroll-margin-top: 80px; }
+  .q-label {
+    display: flex; align-items: baseline; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .q-label-text {
+    font-size: 14.5px; font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .q-required {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    font-weight: 500;
+    background: var(--surface-alt);
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    line-height: 1;
+    border: 0.5px solid var(--line);
+  }
+  .q-required.met {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-color: rgba(31,122,77,0.18);
+  }
+  .q-help {
+    font-size: 12.5px; color: var(--ink-3);
+    line-height: 1.55;
+    margin: 0 0 10px;
+  }
+  .q-textarea {
+    width: 100%; min-height: 100px;
+    padding: 12px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 14px; color: var(--ink);
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .q-textarea:focus { border-color: var(--ink-3); box-shadow: 0 0 0 3px rgba(27,27,24,0.05); }
+
+  .options-list { display: flex; flex-direction: column; gap: 6px; }
+  .opt-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: var(--radius);
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    text-align: left;
+    color: inherit;
+    width: 100%;
+  }
+  .opt-row:hover { border-color: var(--line-3); }
+  .opt-row.selected { border-color: var(--ink); }
+  .opt-row.selected .opt-marker { background: var(--ink); border-color: var(--ink); }
+  .opt-row.selected .opt-marker::after { opacity: 1; }
+  .opt-marker {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 0.5px solid var(--line-3);
+    background: var(--surface);
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    transition: background 0.12s, border-color 0.12s;
+    position: relative;
+  }
+  .opt-marker::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+  .opt-marker.square { border-radius: 4px; }
+  .opt-marker.square::after {
+    width: 8px; height: 6px;
+    border-radius: 0;
+    background: transparent;
+    border: 1.5px solid #fff;
+    border-top: 0; border-right: 0;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+
+  .scale-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .scale-num {
+    width: 36px; height: 36px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    color: var(--ink-2);
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
+  .scale-num:hover { border-color: var(--ink-3); color: var(--ink); }
+  .scale-num.selected { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .scale-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px; color: var(--ink-3);
+  }
+
+  .overlay-foot {
+    border-top: 0.5px solid var(--line);
+    background: var(--bg);
+    padding: 14px 24px;
+    display: flex; align-items: center; gap: 12px;
+    flex-shrink: 0;
+  }
+  .overlay-foot-l {
+    display: flex; align-items: center; gap: 8px;
+    flex: 1; min-width: 0;
+  }
+  .completion-meter { display: inline-flex; align-items: center; gap: 8px; }
+  .completion-track {
+    width: 100px;
+    height: 4px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .completion-fill {
+    height: 100%;
+    background: var(--magic);
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .completion-fill.done { background: var(--ok); }
+  .completion-text {
+    font-size: 12px; color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .completion-text b { color: var(--ink); font-weight: 500; }
+
+  .submit-btn {
+    height: 34px; padding: 0 18px;
+    background: var(--ink);
+    color: #fff;
+    border: none; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 0.12s, transform 0.12s, opacity 0.12s;
+    flex-shrink: 0;
+  }
+  .submit-btn:hover { background: #000; transform: translateY(-1px); }
+  .submit-btn:disabled {
+    background: var(--surface-alt);
+    color: var(--ink-4);
+    cursor: not-allowed;
+    transform: none;
+  }
+  .submit-btn svg { width: 12px; height: 12px; stroke-width: 2; }
+
+  .submitted-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 100%;
+    padding: 0 24px;
+    text-align: center;
+    width: 100%;
+  }
+  .submitted-screen.show { display: flex; animation: block-fade-up 0.3s ease; }
+  .submitted-check {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--ok-soft);
+    color: var(--ok);
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+    animation: scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .submitted-check svg { width: 26px; height: 26px; stroke-width: 2.4; }
+  .submitted-h {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 24px; font-weight: 500;
+    color: var(--ink); margin: 0 0 8px;
+    letter-spacing: -0.012em;
+  }
+  .submitted-sub {
+    font-size: 13.5px; color: var(--ink-2);
+    margin: 0 0 22px;
+    line-height: 1.55;
+    max-width: 360px;
+  }
+  .submitted-receipt {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 22px;
+    text-align: left;
+  }
+  .submitted-receipt-h {
+    font-size: 10.5px; color: var(--ink-3);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .submitted-receipt-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+  }
+  .receipt-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--line);
+    font-size: 12.5px;
+  }
+  .receipt-row:last-child { border-bottom: none; }
+  .receipt-row .k { color: var(--ink-3); }
+  .receipt-row .v { color: var(--ink); font-weight: 500; }
+  .submitted-actions { display: flex; gap: 8px; }
+
+  /* SUBMISSION LOG (Layer 3) */
+  .log-overlay {
+    position: fixed; inset: 0;
+    z-index: 70;
+    background: var(--bg);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex; flex-direction: column;
+  }
+  .log-overlay.show { transform: translateX(0); }
+
+  .log-body { flex: 1; overflow-y: auto; padding: 28px 32px 60px; }
+  .log-inner { max-width: 800px; margin: 0 auto; }
+  .log-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 24px; font-weight: 500;
+    letter-spacing: -0.014em;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .log-sub {
+    font-size: 13.5px; color: var(--ink-3);
+    line-height: 1.6;
+    margin: 0 0 24px;
+  }
+  .log-tabs {
+    display: flex; gap: 14px;
+    margin-bottom: 16px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .log-tab {
+    background: transparent; border: none;
+    padding: 6px 0;
+    font-size: 13px; color: var(--ink-3);
+    border-bottom: 1.5px solid transparent;
+    margin-bottom: -0.5px;
+    cursor: pointer;
+    font-weight: 450;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .log-tab:hover { color: var(--ink); }
+  .log-tab.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 500; }
+  .log-tab .ct { font-size: 11px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+
+  .log-entry {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+  }
+  .log-entry-head {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .log-entry-name {
+    font-size: 14px; font-weight: 500;
+    color: var(--ink); margin: 0 0 2px;
+    line-height: 1.3;
+  }
+  .log-entry-meta {
+    font-size: 11.5px; color: var(--ink-3);
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: wrap;
+  }
+  .log-entry-meta .sep { color: var(--ink-4); }
+  .log-entry-meta b { color: var(--ink-2); font-weight: 500; }
+  .log-entry-toggle {
+    background: transparent; border: 0.5px solid var(--line-2);
+    border-radius: 999px;
+    padding: 0 10px; height: 24px;
+    font-size: 11.5px; color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    flex-shrink: 0;
+  }
+  .log-entry-toggle:hover { background: var(--surface-hover); border-color: var(--line-3); color: var(--ink); }
+  .log-entry-toggle svg {
+    width: 10px; height: 10px;
+    stroke-width: 1.8;
+    transition: transform 0.15s;
+  }
+  .log-entry.expanded .log-entry-toggle svg { transform: rotate(90deg); }
+
+  .log-entry-body {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--line);
+    display: none;
+  }
+  .log-entry.expanded .log-entry-body { display: block; }
+
+  .answer-row {
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .answer-row:last-child { border-bottom: none; }
+  .answer-q {
+    font-size: 11.5px; color: var(--ink-3);
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+  .answer-a {
+    font-size: 13.5px; color: var(--ink);
+    line-height: 1.55;
+    margin: 0;
+    white-space: pre-line;
+  }
+  .answer-a.empty { color: var(--ink-4); font-style: italic; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(40px);
+    background: var(--ink);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 90;
+    display: flex; align-items: center; gap: 8px;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast svg { width: 12px; height: 12px; color: var(--ok); stroke-width: 2.4; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-l">
+    <div class="partner">
+      <span class="uoft">U of T</span>
+      <span class="div"></span>
+      <span>BFN Incubator</span>
+    </div>
+    <div class="crumbs">
+      <span>Directory</span>
+      <span class="sep">/</span>
+      <span class="here">Amara Okafor</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-magic">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+      Ask AI
+    </button>
+    <button class="btn btn-ghost">Share</button>
+    <button class="inbox-trigger" id="open-inbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+      Pathwai inbox
+      <span class="ct">3</span>
+    </button>
+  </div>
+</div>
+
+<div class="page-bg">
+  <div class="hero">
+    <div class="av-lg">AO</div>
+    <div style="min-width:0; flex:1;">
+      <h1 class="hero-name">
+        Amara Okafor
+        <span class="verified">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+          Verified
+        </span>
+      </h1>
+      <p class="hero-role">Founder, Kina Health</p>
+      <div class="hero-meta">
+        <span class="item">Toronto, ON</span>
+        <span class="sep">·</span>
+        <span class="item"><span class="stage-dot"></span>Pilot stage</span>
+        <span class="sep">·</span>
+        <span class="item">U of T · Cohort 7</span>
+        <span class="sep">·</span>
+        <span class="item" style="color: var(--ok);"><span class="stage-dot live"></span>Recently updated</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-card">
+    <div class="bg-card-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+      Founder note
+    </div>
+    <p>Amara Okafor is building Kina Health after spending years close to the problem. Former operations lead focused on patient navigation and community health programs. Today's obsession is turning strong pilot feedback into a repeatable care-partner pipeline.</p>
+  </div>
+
+  <div class="bg-card">
+    <div class="bg-card-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Venture
+    </div>
+    <p style="font-weight: 500; color: var(--ink); font-size: 16px; margin-bottom: 4px;">Kina Health</p>
+    <p style="color: var(--ink-3); font-size: 13px;">Trusted digital support for care journeys that are usually fragmented or culturally misread.</p>
+  </div>
+</div>
+
+<!-- LAYER 1: DRAWER -->
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+        Pathwai inbox
+      </div>
+      <h2 class="drawer-title">What needs your attention?</h2>
+      <p class="drawer-sub">Respond, review, and keep the founder profile moving forward.</p>
+    </div>
+    <button class="icon-btn" id="close-drawer" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+
+    <div class="snapshot">
+      <div class="snapshot-h">Inbox snapshot</div>
+      <div class="snapshot-grid">
+        <div>
+          <div class="snap-stat-l">Awaiting</div>
+          <div class="snap-stat-v" id="snap-awaiting">3</div>
+        </div>
+        <div>
+          <div class="snap-stat-l">Submitted</div>
+          <div class="snap-stat-v" id="snap-submitted">0</div>
+        </div>
+        <div>
+          <div class="snap-stat-l">Status mix</div>
+          <div style="margin-top: 4px;">
+            <span class="snap-status-pill"><span>Requested</span> <span class="ct" id="snap-requested">3</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="log-shortcut" id="open-log">
+      <span class="log-shortcut-l">
+        <span class="log-shortcut-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        </span>
+        <span class="log-shortcut-text">
+          <p class="log-shortcut-name">Submission log</p>
+          <p class="log-shortcut-desc"><span id="log-count">3</span> past submissions · view archived answers</p>
+        </span>
+      </span>
+      <span class="log-shortcut-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+      </span>
+    </button>
+
+    <div class="sec-h-row">
+      <div class="sec-h">Awaiting · <span id="awaiting-count">3</span></div>
+    </div>
+
+    <div id="inbox-list"></div>
+
+  </div>
+
+  <div class="drawer-foot">
+    <span class="drawer-foot-text">Add something new even if it wasn't requested.</span>
+    <button class="inbox-item-action">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      Add content
+    </button>
+  </div>
+</aside>
+
+<!-- LAYER 2: OVERLAY -->
+<div class="overlay" id="overlay">
+
+  <div class="top-progress">
+    <div class="top-progress-fill" id="top-progress-fill"></div>
+  </div>
+
+  <div class="overlay-head">
+    <div class="overlay-head-l">
+      <button class="overlay-back" id="overlay-back" aria-label="Back to inbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="overlay-head-l-text">
+        <div class="overlay-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+          Questionnaire
+        </div>
+        <div class="overlay-eyebrow-title" id="overlay-title-small">Q3 founder check-in</div>
+      </div>
+    </div>
+    <div class="overlay-head-r">
+      <span class="save-status" id="save-status"><span class="dot"></span>Saved as draft</span>
+      <button class="btn btn-ghost" id="save-draft-btn">Save &amp; close</button>
+    </div>
+  </div>
+
+  <div class="overlay-body" id="overlay-body">
+
+    <div class="quest" id="quest-form">
+
+      <div class="quest-meta">
+        <div class="quest-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          BFN · quarterly check-in
+        </div>
+        <h1 class="quest-title">Q3 founder check-in</h1>
+        <p class="quest-desc">Three-month progress survey covering goals, blockers, fundraising status, and mentor feedback. Your latest response becomes the current saved version on file.</p>
+        <div class="quest-meta-row">
+          <span class="item"><b>5</b> questions</span>
+          <span class="sep">·</span>
+          <span class="item">Estimated <b>6 min</b></span>
+          <span class="sep">·</span>
+          <span class="item">Due <b>May 12</b></span>
+        </div>
+      </div>
+
+      <h2 class="quest-section-h">Progress &amp; goals</h2>
+
+      <div class="q" data-q="1" data-required="true">
+        <div class="q-label">
+          <span class="q-label-text">What changed since the last check-in?</span>
+          <span class="q-required">Required</span>
+        </div>
+        <p class="q-help">Bullet points are fine. Aim for honesty over polish.</p>
+        <textarea class="q-textarea" placeholder="e.g. Closed Hatch contract this quarter. ARC procurement pushed to Q4. Hired engineer #2."></textarea>
+      </div>
+
+      <div class="q" data-q="2" data-required="true">
+        <div class="q-label">
+          <span class="q-label-text">Which cohort goals moved forward the most?</span>
+          <span class="q-required">Required</span>
+        </div>
+        <div class="options-list" data-multiselect="true">
+          <button type="button" class="opt-row">
+            <span class="opt-marker square"></span>
+            Tighten the pilot growth story
+          </button>
+          <button type="button" class="opt-row">
+            <span class="opt-marker square"></span>
+            Create a repeatable pilot-to-paid process
+          </button>
+          <button type="button" class="opt-row">
+            <span class="opt-marker square"></span>
+            Strengthen fundraising and partnership narrative
+          </button>
+          <button type="button" class="opt-row">
+            <span class="opt-marker square"></span>
+            None of the above moved meaningfully
+          </button>
+        </div>
+      </div>
+
+      <h2 class="quest-section-h">Pulse &amp; blockers</h2>
+
+      <div class="q" data-q="3" data-required="true">
+        <div class="q-label">
+          <span class="q-label-text">How confident do you feel about hitting Q3 goals?</span>
+          <span class="q-required">Required</span>
+        </div>
+        <p class="q-help">1 = not confident, 10 = extremely confident</p>
+        <div class="scale-row" data-scale="true">
+          <button type="button" class="scale-num">1</button>
+          <button type="button" class="scale-num">2</button>
+          <button type="button" class="scale-num">3</button>
+          <button type="button" class="scale-num">4</button>
+          <button type="button" class="scale-num">5</button>
+          <button type="button" class="scale-num">6</button>
+          <button type="button" class="scale-num">7</button>
+          <button type="button" class="scale-num">8</button>
+          <button type="button" class="scale-num">9</button>
+          <button type="button" class="scale-num">10</button>
+        </div>
+        <div class="scale-labels">
+          <span>Not confident</span>
+          <span>Extremely confident</span>
+        </div>
+      </div>
+
+      <div class="q" data-q="4" data-required="false">
+        <div class="q-label">
+          <span class="q-label-text">What's your biggest blocker right now?</span>
+        </div>
+        <p class="q-help">Optional — but helps mentors and operators reach out at the right moment.</p>
+        <textarea class="q-textarea" style="min-height: 70px;" placeholder="Sales cycle length, tech debt, hiring, fundraising timing…"></textarea>
+      </div>
+
+      <h2 class="quest-section-h">Mentor &amp; support</h2>
+
+      <div class="q" data-q="5" data-required="true">
+        <div class="q-label">
+          <span class="q-label-text">How is mentor support landing?</span>
+          <span class="q-required">Required</span>
+        </div>
+        <div class="options-list" data-singleselect="true">
+          <button type="button" class="opt-row">
+            <span class="opt-marker"></span>
+            Excellent — I'm getting clear value
+          </button>
+          <button type="button" class="opt-row">
+            <span class="opt-marker"></span>
+            Good — but I'd like more depth
+          </button>
+          <button type="button" class="opt-row">
+            <span class="opt-marker"></span>
+            Mixed — some sessions help, others don't
+          </button>
+          <button type="button" class="opt-row">
+            <span class="opt-marker"></span>
+            Not yet matched with the right mentor
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submitted-screen" id="submitted-screen">
+      <div class="submitted-check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+      </div>
+      <h2 class="submitted-h">Thanks — your check-in is in.</h2>
+      <p class="submitted-sub">The BFN team has been notified. Your latest answers are now the current saved version. You can edit and re-submit anytime before the next quarterly cycle.</p>
+
+      <div class="submitted-receipt">
+        <div class="submitted-receipt-h">
+          <span>Submission receipt</span>
+          <span class="submitted-receipt-id" id="receipt-id">PW-2026-Q3-AO-04</span>
+        </div>
+        <div class="receipt-row"><span class="k">Questionnaire</span><span class="v" id="receipt-name">Q3 founder check-in</span></div>
+        <div class="receipt-row"><span class="k">Submitted by</span><span class="v">Amara Okafor</span></div>
+        <div class="receipt-row"><span class="k">Submitted at</span><span class="v" id="receipt-time">May 6, 2026 · 11:42 ET</span></div>
+        <div class="receipt-row"><span class="k">Questions answered</span><span class="v" id="receipt-questions">5 of 5</span></div>
+      </div>
+
+      <div class="submitted-actions">
+        <button class="btn" id="view-log-btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          View in submission log
+        </button>
+        <button class="btn btn-primary" id="back-to-inbox-btn">Back to inbox</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="overlay-foot" id="overlay-foot">
+    <div class="overlay-foot-l">
+      <div class="completion-meter">
+        <span class="completion-text"><b id="answered-count">0</b> of <b id="total-count">5</b> answered</span>
+        <div class="completion-track">
+          <div class="completion-fill" id="completion-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <span style="font-size: 11.5px; color: var(--ink-3); margin-left: 8px;" id="required-status">3 required remaining</span>
+    </div>
+    <button class="submit-btn" id="submit-btn" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+      Submit
+    </button>
+  </div>
+
+</div>
+
+<!-- LAYER 3: LOG -->
+<div class="log-overlay" id="log-overlay">
+  <div class="overlay-head">
+    <div class="overlay-head-l">
+      <button class="overlay-back" id="log-back" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="overlay-head-l-text">
+        <div class="overlay-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Submission log
+        </div>
+        <div class="overlay-eyebrow-title">Amara Okafor · all submissions</div>
+      </div>
+    </div>
+    <div class="overlay-head-r">
+      <button class="btn btn-ghost">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Export
+      </button>
+    </div>
+  </div>
+
+  <div class="log-body">
+    <div class="log-inner">
+      <h1 class="log-title">Submission log</h1>
+      <p class="log-sub">All questionnaire submissions for this founder profile, with answers archived for operator review.</p>
+
+      <div class="log-tabs">
+        <button class="log-tab active">All <span class="ct" id="log-tab-all">3</span></button>
+        <button class="log-tab">This quarter <span class="ct">1</span></button>
+        <button class="log-tab">Drafts <span class="ct">0</span></button>
+      </div>
+
+      <div id="log-entries"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+  <span id="toast-text"></span>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+const INBOX = [
+  {
+    id: 'q3-checkin-1',
+    title: 'Quarterly founder check-in: Q3',
+    desc: 'Three-month progress survey — goals, blockers, fundraising status, mentor feedback.',
+    status: 'requested',
+    progress: 0,
+    due: 'May 12'
+  },
+  {
+    id: 'q3-checkin-2',
+    title: 'Quarterly founder check-in: Q3 (additional)',
+    desc: 'A second outstanding request from the program team. Same questionnaire, separate submission.',
+    status: 'requested',
+    progress: 0,
+    due: 'May 14'
+  },
+  {
+    id: 'mentor-survey',
+    title: 'Mentor matching survey',
+    desc: 'Quick 5-question survey to refine your mentor matches. Triggered by your readiness score crossing 80.',
+    status: 'requested',
+    progress: 0,
+    due: 'May 20'
+  }
+];
+
+const LOG = [
+  {
+    id: 'PW-2026-Q2-AO-03',
+    name: 'Q2 founder check-in',
+    submittedBy: 'Amara Okafor',
+    submittedAt: 'Feb 14, 2026 · 14:22 ET',
+    questions: [
+      { q: 'What changed since the last check-in?', a: 'Closed Hatch pilot. Onboarded second clinical advisor. Began ARC procurement conversation in late February.' },
+      { q: 'Which cohort goals moved forward the most?', a: 'Tighten the pilot growth story · Create a repeatable pilot-to-paid process' },
+      { q: 'How confident do you feel about hitting Q2 goals?', a: '7 / 10' },
+      { q: 'Biggest blocker', a: 'Sales cycle length with healthcare buyers — averaging 4-5 months from intro to signed pilot.' },
+      { q: 'Mentor support landing?', a: "Good — but I'd like more depth" }
+    ]
+  },
+  {
+    id: 'PW-2026-Q1-AO-02',
+    name: 'Onboarding intake — Cohort 7',
+    submittedBy: 'Amara Okafor',
+    submittedAt: 'Jan 22, 2026 · 09:15 ET',
+    questions: [
+      { q: 'Founder name', a: 'Amara Okafor' },
+      { q: 'Venture name', a: 'Kina Health' },
+      { q: 'What stage is your venture at?', a: 'Pilot' },
+      { q: 'Top 3 goals for this cohort', a: '1) Tighten pilot growth story for care teams\n2) Create repeatable pilot-to-paid process\n3) Stronger fundraising narrative' },
+      { q: 'What kinds of support are you looking for?', a: 'Mentorship · Investor introductions · Pilot partner introductions' }
+    ]
+  },
+  {
+    id: 'PW-2025-Q4-AO-01',
+    name: 'Application — Cohort 7',
+    submittedBy: 'Amara Okafor',
+    submittedAt: 'Dec 8, 2025 · 18:43 ET',
+    questions: [
+      { q: 'Why BFN?', a: "Looking for the kind of operator-led network that takes the pilot phase seriously and matches founders to mentors who've actually shipped in regulated industries." },
+      { q: 'What does Kina Health do?', a: 'Trusted digital support for care journeys that are usually fragmented or culturally misread.' },
+      { q: 'Pre-seed raised?', a: '$750k · Aug 2025' }
+    ]
+  }
+];
+
+let currentInboxItemId = null;
+
+/* ============ INBOX ============ */
+function renderInbox() {
+  const list = $('inbox-list');
+  list.innerHTML = '';
+  const awaiting = INBOX.filter(i => i.status !== 'submitted');
+  const submittedCount = INBOX.filter(i => i.status === 'submitted').length;
+
+  $('snap-awaiting').textContent = awaiting.length;
+  $('snap-submitted').textContent = submittedCount;
+  $('snap-requested').textContent = INBOX.filter(i => i.status === 'requested').length;
+  $('awaiting-count').textContent = awaiting.length;
+  $('log-count').textContent = LOG.length;
+  document.querySelector('.inbox-trigger .ct').textContent = awaiting.length;
+
+  awaiting.forEach(item => {
+    const card = document.createElement('button');
+    card.className = `inbox-item ${item.status === 'in-progress' ? 'in-progress' : ''}`;
+    card.dataset.itemId = item.id;
+
+    let actionLabel = 'Open';
+    let statusPillHTML = '<span class="status-pill requested">Requested</span>';
+
+    if (item.status === 'in-progress') {
+      actionLabel = 'Continue';
+      statusPillHTML = `<span class="status-pill in-progress"><span class="live-dot"></span>In progress</span>`;
+    }
+
+    let progressHTML = '';
+    if (item.status === 'in-progress' && item.progress > 0) {
+      progressHTML = `
+        <div class="item-progress">
+          <div class="progress-track"><div class="progress-fill" style="width: ${item.progress * 100}%;"></div></div>
+          <span class="progress-text">${Math.round(item.progress * 100)}%</span>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="inbox-item-head">
+        <span class="item-status-mark ${item.status}"></span>
+        <p class="inbox-item-title">${item.title}</p>
+        <span class="inbox-item-action">${actionLabel}</span>
+      </div>
+      <div class="inbox-item-status-row">
+        ${statusPillHTML}
+        <span class="item-due">Due ${item.due}</span>
+      </div>
+      <p class="inbox-item-desc">${item.desc}</p>
+      ${progressHTML}
+    `;
+
+    card.addEventListener('click', () => openQuestionnaire(item.id));
+    list.appendChild(card);
+  });
+}
+
+function openDrawer() {
+  $('drawer').classList.add('show');
+  $('scrim').classList.add('show');
+  renderInbox();
+}
+function closeDrawer() {
+  $('drawer').classList.remove('show');
+  $('scrim').classList.remove('show');
+}
+$('open-inbox').addEventListener('click', openDrawer);
+$('close-drawer').addEventListener('click', closeDrawer);
+$('scrim').addEventListener('click', () => {
+  if (!$('overlay').classList.contains('show')) closeDrawer();
+});
+
+/* ============ OVERLAY ============ */
+function openQuestionnaire(itemId) {
+  const item = INBOX.find(i => i.id === itemId);
+  if (!item) return;
+  currentInboxItemId = itemId;
+
+  $('quest-form').style.display = 'block';
+  $('submitted-screen').classList.remove('show');
+  $('overlay-foot').style.display = 'flex';
+  $('overlay-title-small').textContent = item.title;
+
+  document.querySelectorAll('.q-textarea').forEach(el => el.value = '');
+  document.querySelectorAll('.opt-row').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.scale-num').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.q-required').forEach(el => el.classList.remove('met'));
+
+  $('overlay').classList.add('show');
+  updateCompletion();
+
+  if (item.status === 'requested') {
+    item.status = 'in-progress';
+  }
+}
+
+function closeOverlay() {
+  $('overlay').classList.remove('show');
+  if (currentInboxItemId) {
+    const item = INBOX.find(i => i.id === currentInboxItemId);
+    if (item && item.status === 'in-progress') {
+      item.progress = computeProgress();
+    }
+  }
+  renderInbox();
+}
+
+$('overlay-back').addEventListener('click', () => {
+  closeOverlay();
+  showToast('Saved as draft');
+});
+$('save-draft-btn').addEventListener('click', () => {
+  closeOverlay();
+  showToast('Saved as draft');
+});
+
+function computeProgress() {
+  const qs = document.querySelectorAll('#quest-form .q');
+  let answered = 0;
+  qs.forEach(q => { if (isAnswered(q)) answered++; });
+  return answered / qs.length;
+}
+
+function isAnswered(qEl) {
+  const ta = qEl.querySelector('.q-textarea');
+  const opts = qEl.querySelectorAll('.opt-row.selected');
+  const scale = qEl.querySelectorAll('.scale-num.selected');
+  if (ta && ta.value.trim().length > 0) return true;
+  if (opts.length > 0) return true;
+  if (scale.length > 0) return true;
+  return false;
+}
+
+function updateCompletion() {
+  const qs = document.querySelectorAll('#quest-form .q');
+  let answered = 0;
+  let requiredRemaining = 0;
+  qs.forEach(q => {
+    const isReq = q.dataset.required === 'true';
+    const ans = isAnswered(q);
+    if (ans) answered++;
+    if (isReq && !ans) requiredRemaining++;
+    const reqPill = q.querySelector('.q-required');
+    if (reqPill) {
+      if (ans) reqPill.classList.add('met');
+      else reqPill.classList.remove('met');
+    }
+  });
+
+  $('answered-count').textContent = answered;
+  $('total-count').textContent = qs.length;
+  const pct = (answered / qs.length) * 100;
+  $('completion-fill').style.width = pct + '%';
+  $('top-progress-fill').style.width = pct + '%';
+
+  if (pct === 100) {
+    $('completion-fill').classList.add('done');
+    $('top-progress-fill').classList.add('done');
+  } else {
+    $('completion-fill').classList.remove('done');
+    $('top-progress-fill').classList.remove('done');
+  }
+
+  if (requiredRemaining === 0) {
+    $('required-status').textContent = 'All required answered';
+    $('required-status').style.color = 'var(--ok)';
+    $('submit-btn').disabled = false;
+  } else {
+    $('required-status').textContent = `${requiredRemaining} required remaining`;
+    $('required-status').style.color = 'var(--ink-3)';
+    $('submit-btn').disabled = true;
+  }
+}
+
+document.querySelectorAll('.q-textarea').forEach(el => {
+  el.addEventListener('input', () => {
+    flashSaving();
+    updateCompletion();
+  });
+});
+
+let saveFlashTimer;
+function flashSaving() {
+  $('save-status').classList.add('saving');
+  $('save-status').innerHTML = '<span class="dot"></span>Saving…';
+  clearTimeout(saveFlashTimer);
+  saveFlashTimer = setTimeout(() => {
+    $('save-status').classList.remove('saving');
+    $('save-status').innerHTML = '<span class="dot"></span>Saved as draft';
+  }, 600);
+}
+
+document.querySelectorAll('[data-multiselect="true"] .opt-row').forEach(opt => {
+  opt.addEventListener('click', () => {
+    opt.classList.toggle('selected');
+    flashSaving();
+    updateCompletion();
+  });
+});
+
+document.querySelectorAll('[data-singleselect="true"] .opt-row').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const list = opt.closest('[data-singleselect="true"]');
+    list.querySelectorAll('.opt-row').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+    flashSaving();
+    updateCompletion();
+  });
+});
+
+document.querySelectorAll('[data-scale="true"] .scale-num').forEach(num => {
+  num.addEventListener('click', () => {
+    const row = num.parentElement;
+    row.querySelectorAll('.scale-num').forEach(n => n.classList.remove('selected'));
+    num.classList.add('selected');
+    flashSaving();
+    updateCompletion();
+  });
+});
+
+$('submit-btn').addEventListener('click', () => {
+  if ($('submit-btn').disabled) return;
+
+  const answers = [];
+  document.querySelectorAll('#quest-form .q').forEach(q => {
+    const label = q.querySelector('.q-label-text').textContent;
+    const ta = q.querySelector('.q-textarea');
+    const opts = q.querySelectorAll('.opt-row.selected');
+    const scale = q.querySelector('.scale-num.selected');
+    let ans = '';
+    if (ta && ta.value.trim()) ans = ta.value.trim();
+    else if (opts.length > 0) ans = Array.from(opts).map(o => o.textContent.trim()).join(' · ');
+    else if (scale) ans = scale.textContent + ' / 10';
+    answers.push({ q: label, a: ans || '(no answer)' });
+  });
+
+  const now = new Date();
+  const dateStr = `${now.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · ${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })} ET`;
+  const newId = `PW-2026-Q3-AO-0${LOG.length + 1}`;
+  const item = INBOX.find(i => i.id === currentInboxItemId);
+  LOG.unshift({
+    id: newId,
+    name: item ? item.title : 'Submission',
+    submittedBy: 'Amara Okafor',
+    submittedAt: dateStr,
+    questions: answers
+  });
+
+  $('receipt-id').textContent = newId;
+  $('receipt-time').textContent = dateStr;
+  $('receipt-name').textContent = item ? item.title : 'Submission';
+  const totalQ = document.querySelectorAll('#quest-form .q').length;
+  const answeredQ = answers.filter(a => a.a !== '(no answer)').length;
+  $('receipt-questions').textContent = `${answeredQ} of ${totalQ}`;
+
+  if (item) {
+    item.status = 'submitted';
+    item.progress = 1;
+  }
+
+  $('quest-form').style.display = 'none';
+  $('submitted-screen').classList.add('show');
+  $('overlay-foot').style.display = 'none';
+
+  showToast('Submitted to BFN team');
+});
+
+$('back-to-inbox-btn').addEventListener('click', () => {
+  $('overlay').classList.remove('show');
+  renderInbox();
+});
+
+$('view-log-btn').addEventListener('click', () => {
+  $('overlay').classList.remove('show');
+  setTimeout(() => openLog(), 200);
+});
+
+/* ============ LOG ============ */
+function renderLog() {
+  const container = $('log-entries');
+  container.innerHTML = '';
+  $('log-tab-all').textContent = LOG.length;
+
+  LOG.forEach((entry) => {
+    const el = document.createElement('div');
+    el.className = 'log-entry';
+    el.innerHTML = `
+      <div class="log-entry-head">
+        <div>
+          <div class="log-entry-name">${entry.name}</div>
+          <div class="log-entry-meta">
+            <span><b>${entry.submittedBy}</b></span>
+            <span class="sep">·</span>
+            <span>${entry.submittedAt}</span>
+            <span class="sep">·</span>
+            <span class="mono" style="font-size: 10.5px;">${entry.id}</span>
+          </div>
+        </div>
+        <span class="status-pill submitted">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width: 9px; height: 9px;"><path d="M5 12l5 5L20 7"/></svg>
+          Submitted
+        </span>
+        <button class="log-entry-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+          <span class="lbl">View answers</span>
+        </button>
+      </div>
+      <div class="log-entry-body">
+        ${entry.questions.map(qa => `
+          <div class="answer-row">
+            <p class="answer-q">${qa.q}</p>
+            <p class="answer-a${qa.a === '(no answer)' ? ' empty' : ''}">${qa.a}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(el);
+
+    el.querySelector('.log-entry-toggle').addEventListener('click', e => {
+      e.stopPropagation();
+      el.classList.toggle('expanded');
+      const lbl = el.querySelector('.log-entry-toggle .lbl');
+      lbl.textContent = el.classList.contains('expanded') ? 'Hide answers' : 'View answers';
+    });
+  });
+}
+
+function openLog() {
+  renderLog();
+  $('log-overlay').classList.add('show');
+}
+
+$('open-log').addEventListener('click', () => {
+  closeDrawer();
+  setTimeout(openLog, 100);
+});
+
+$('log-back').addEventListener('click', () => {
+  $('log-overlay').classList.remove('show');
+  setTimeout(openDrawer, 100);
+});
+
+/* ============ TOAST ============ */
+function showToast(text) {
+  $('toast-text').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => $('toast').classList.remove('show'), 2400);
+}
+
+renderInbox();
+setTimeout(openDrawer, 200);
+</script>
+
+</body>
+</html>

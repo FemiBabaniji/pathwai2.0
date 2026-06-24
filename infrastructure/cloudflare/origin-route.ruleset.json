@@ -1,0 +1,20 @@
+{
+  "zone_id": "ZONE_ID",
+  "name": "coarray-origin-route",
+  "kind": "zone",
+  "phase": "http_request_origin",
+  "rules": [
+    {
+      "description": "Route protected CoArray public traffic to the Vercel origin",
+      "enabled": true,
+      "action": "route",
+      "expression": "(http.host in {\"APP_HOSTNAME\" \"PORTAL_HOSTNAME\" \"TENANT_WILDCARD_HOSTNAME\"}) and (starts_with(http.request.uri.path, \"/portal/\") or starts_with(http.request.uri.path, \"/portal/owner/\") or starts_with(http.request.uri.path, \"/t/portal/\") or starts_with(http.request.uri.path, \"/auth/login\") or starts_with(http.request.uri.path, \"/intake/owner\") or starts_with(http.request.uri.path, \"/api/portal/\") or starts_with(http.request.uri.path, \"/api/intake/owner\") or starts_with(http.request.uri.path, \"/api/intake/tally\") or starts_with(http.request.uri.path, \"/api/webhooks/\"))",
+      "action_parameters": {
+        "host_header": "VERCEL_ORIGIN_HOSTNAME",
+        "origin": {
+          "host": "VERCEL_ORIGIN_HOSTNAME"
+        }
+      }
+    }
+  ]
+}

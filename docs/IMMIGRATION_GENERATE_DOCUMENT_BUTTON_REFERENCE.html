@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maple Pathway — Priya Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:            #FBFBFA;
+    --surface:       #FFFFFF;
+    --surface-alt:   #F7F6F3;
+    --surface-hover: #F2F1ED;
+    --surface-2:     #FAFAF8;
+    --ink:           #0A0A08;
+    --ink-2:         #2A2925;
+    --ink-3:         #6E6C64;
+    --ink-4:         #A6A39B;
+    --ink-5:         #C9C7BF;
+    --line:          rgba(10, 10, 8, 0.06);
+    --line-2:        rgba(10, 10, 8, 0.10);
+    --line-3:        rgba(10, 10, 8, 0.16);
+
+    --ok:            #1F7A4D;
+    --ok-soft:       #E8F2EC;
+    --ok-deep:       #155F3B;
+    --warn:          #B07300;
+    --warn-soft:     #FBF3DF;
+    --warn-deep:     #8A5A00;
+    --magic:         #5B3FCC;
+    --magic-soft:    #F2EEFC;
+    --magic-deep:    #4A30B0;
+    --blue:          #2563EB;
+    --blue-soft:     #EBF1FF;
+
+    --radius:    5px;
+    --radius-md: 7px;
+    --radius-lg: 10px;
+
+    --shadow-pop:    0 1px 2px rgba(10,10,8,0.04), 0 6px 16px rgba(10,10,8,0.06), 0 24px 48px rgba(10,10,8,0.08);
+    --shadow-card:   0 1px 0 rgba(10,10,8,0.02), 0 1px 3px rgba(10,10,8,0.04);
+    --shadow-card-h: 0 1px 0 rgba(10,10,8,0.02), 0 4px 12px rgba(10,10,8,0.06);
+    --ring:          0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+  button { font-family: inherit; font-size: inherit; cursor: pointer; }
+  input, textarea, select { font-family: inherit; }
+  a { text-decoration: none; color: inherit; }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; }
+
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-bottom-width: 1.5px;
+    border-radius: 4px;
+    padding: 1px 5px;
+    line-height: 1;
+    height: 17px;
+    letter-spacing: 0;
+  }
+  .kbd-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 11px;
+  }
+
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 24px;
+    border-bottom: 0.5px solid var(--line);
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .top-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .partner {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02);
+  }
+  .partner .firm { font-weight: 600; color: var(--ink); }
+  .partner .div { width: 0.5px; height: 12px; background: var(--line-2); }
+  .crumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+  .crumbs .sep { color: var(--ink-4); }
+  .crumbs .here { color: var(--ink); font-weight: 500; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+
+  .cmd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 8px 0 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: 6px;
+    color: var(--ink-3);
+    font-size: 12.5px;
+    font-weight: 450;
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02);
+    transition: border-color 0.12s;
+  }
+  .cmd-trigger:hover { border-color: var(--line-3); }
+  .cmd-trigger svg { width: 13px; height: 13px; stroke-width: 1.6; }
+
+  .btn {
+    height: 30px; padding: 0 12px;
+    font-size: 12.5px; font-weight: 500;
+    color: var(--ink-2); background: var(--surface);
+    border: 0.5px solid var(--line-2); border-radius: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02);
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+    letter-spacing: -0.005em;
+  }
+  .btn:hover { background: var(--surface-hover); border-color: var(--line-3); color: var(--ink); }
+  .btn:focus-visible { outline: none; box-shadow: 0 1px 0 rgba(10,10,8,0.02), var(--ring); }
+  .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+  .btn-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+  .btn-primary {
+    background: var(--ink); border-color: var(--ink); color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 1px 2px rgba(10,10,8,0.12);
+  }
+  .btn-primary:hover { background: #000; }
+  .btn[disabled] { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+  .btn .req-badge {
+    margin-left: 4px; background: var(--ink); color: #fff;
+    font-size: 10.5px; font-weight: 500;
+    padding: 0 5px; border-radius: 9px; height: 14px;
+    display: inline-flex; align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .icon { width: 14px; height: 14px; stroke-width: 1.6; }
+
+  .btn-ai {
+    color: var(--magic);
+    background: var(--surface);
+  }
+  .btn-ai:hover {
+    background: var(--magic-soft);
+    border-color: rgba(91, 63, 204, 0.22);
+    color: var(--magic-deep);
+  }
+  .btn-ai svg { color: var(--magic); }
+
+  .main {
+    min-width: 0;
+  }
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 32px 80px;
+    transition: filter 0.25s;
+  }
+  .page.layered { filter: blur(1px); }
+
+  .hero { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+  .av-lg {
+    width: 60px; height: 60px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F0E5D2, #DCC9A8);
+    color: #5C3F0F;
+    display: grid; place-items: center;
+    font-size: 20px; font-weight: 600;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+    box-shadow: 0 1px 2px rgba(10,10,8,0.08), inset 0 1px 0 rgba(255,255,255,0.5);
+    transition: background 0.2s;
+  }
+  .av-lg.spouse { background: linear-gradient(135deg, #D8E5F0, #A8C2DC); color: #1F3F5C; }
+  .av-lg.child  { background: linear-gradient(135deg, #E5F0D8, #BFDCA8); color: #2F5C1F; }
+
+  .hero-name {
+    font-size: 22px; font-weight: 600;
+    letter-spacing: -0.022em;
+    margin: 0 0 3px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .verified {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px;
+    color: var(--ok-deep);
+    background: var(--ok-soft);
+    padding: 2px 7px; border-radius: 999px;
+    font-weight: 500;
+    border: 0.5px solid rgba(31,122,77,0.15);
+  }
+  .verified svg { width: 9px; height: 9px; stroke-width: 2.5; }
+  .hero-role { font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+  .hero-meta { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--ink-3); flex-wrap: wrap; }
+  .hero-meta .item { display: inline-flex; align-items: center; gap: 5px; }
+  .hero-meta .sep { color: var(--ink-4); }
+  .stage-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--warn);
+    display: inline-block;
+    box-shadow: 0 0 0 2px rgba(176,115,0,0.12);
+  }
+
+  .app-shell {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    min-height: calc(100vh - 53px);
+  }
+
+  .sidebar {
+    border-right: 0.5px solid var(--line);
+    background: var(--surface-2);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 53px;
+    height: calc(100vh - 53px);
+    overflow-y: auto;
+  }
+  .sb-section-h {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 8px 6px;
+    margin: 0;
+  }
+  .sb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .fs-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: background 0.12s, color 0.12s;
+    letter-spacing: -0.005em;
+    text-align: left;
+    width: 100%;
+  }
+  .fs-tab:hover { background: var(--surface-hover); color: var(--ink); }
+  .fs-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02), 0 1px 3px rgba(10,10,8,0.06);
+    border: 0.5px solid var(--line-2);
+    padding: 6.5px 7.5px;
+  }
+  .fs-av {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: grid; place-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 1px rgba(10,10,8,0.04);
+  }
+  .fs-av.applicant { background: linear-gradient(135deg, #F0E5D2, #DCC9A8); color: #5C3F0F; }
+  .fs-av.spouse    { background: linear-gradient(135deg, #D8E5F0, #A8C2DC); color: #1F3F5C; }
+  .fs-av.child     { background: linear-gradient(135deg, #E5F0D8, #BFDCA8); color: #2F5C1F; }
+  .fs-text {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .fs-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+  .fs-role {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 450;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .fs-tab.active .fs-role { color: var(--ink-3); }
+
+  .page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+  .page-actions-l {
+    display: flex; gap: 6px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .btn-generate-root {
+    background: var(--ink); border-color: var(--ink); color: #fff;
+    height: 32px; padding: 0 14px; font-weight: 500;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 1px 2px rgba(10,10,8,0.12), 0 4px 8px rgba(10,10,8,0.06);
+    font-size: 13px;
+  }
+  .btn-generate-root:hover { background: #000; color: #fff; border-color: var(--ink); }
+  .btn-generate-root svg.plus { width: 12px; height: 12px; stroke-width: 2.2; }
+  .btn-generate-root .kbd-mini {
+    margin-left: 6px;
+    font-size: 10px;
+    padding: 1px 5px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 3px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    line-height: 1; height: 16px;
+    display: inline-flex; align-items: center;
+  }
+
+  .gen-dd-root-dd {
+    left: 0;
+    right: auto;
+    transform-origin: top left;
+  }
+
+  .gen-dd {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 420px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: 10px;
+    box-shadow: var(--shadow-pop);
+    padding: 6px;
+    z-index: 50;
+    opacity: 0; pointer-events: none;
+    transform: translateY(-4px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.16s, transform 0.16s;
+    max-height: 480px; overflow-y: auto;
+  }
+  .gen-dd.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+  .gen-dd-search {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 0.5px solid var(--line);
+    margin: -6px -6px 4px;
+  }
+  .gen-dd-search svg { width: 13px; height: 13px; color: var(--ink-3); stroke-width: 1.6; }
+  .gen-dd-search input {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 13px; color: var(--ink);
+  }
+  .gen-dd-search input::placeholder { color: var(--ink-3); }
+  .gen-dd-cat {
+    padding: 8px 10px 4px;
+    font-size: 10.5px; color: var(--ink-3);
+    font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .gen-dd-item {
+    display: grid; grid-template-columns: 26px 1fr auto;
+    gap: 10px; padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer; align-items: center; text-align: left;
+    background: transparent; border: none;
+    width: 100%;
+    transition: background 0.1s;
+  }
+  .gen-dd-item:hover { background: var(--surface-alt); }
+  .gen-dd-icon {
+    width: 26px; height: 26px;
+    border-radius: 5px;
+    background: var(--surface-alt);
+    color: var(--ink-2);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    border: 0.5px solid var(--line);
+  }
+  .gen-dd-icon svg { width: 11px; height: 11px; stroke-width: 1.6; }
+  .gen-dd-text { min-width: 0; }
+  .gen-dd-code {
+    font-size: 10px; color: var(--ink-3);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    margin-bottom: 1px;
+    font-weight: 500;
+  }
+  .gen-dd-name { font-size: 12.5px; color: var(--ink); font-weight: 500; }
+  .gen-dd-pct {
+    font-size: 11px; color: var(--ok-deep); font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    background: var(--ok-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 0.5px solid rgba(31,122,77,0.12);
+  }
+  .gen-dd-pct.partial {
+    color: var(--warn-deep); background: var(--warn-soft);
+    border-color: rgba(176,115,0,0.15);
+  }
+  .gen-dd-pct.low {
+    color: var(--ink-3); background: var(--surface-alt);
+    border-color: var(--line);
+  }
+
+  .scrim {
+    position: fixed; inset: 0;
+    background: rgba(10, 10, 8, 0.36);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 20;
+    backdrop-filter: blur(3px);
+  }
+  .scrim.show { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(1180px, 96vw);
+    background: var(--bg);
+    border-left: 0.5px solid var(--line-2);
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.22, 0.85, 0.18, 1);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -24px 0 64px rgba(10,10,8,0.10);
+  }
+  .drawer.show { transform: translateX(0); }
+
+  .d-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 0.5px solid var(--line);
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+  .d-crumbs {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    min-width: 0;
+    overflow: hidden;
+  }
+  .d-crumb {
+    background: transparent; border: none;
+    padding: 3px 7px; border-radius: 4px;
+    color: var(--ink-3);
+    font-family: inherit; font-size: 12.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    font-weight: 450;
+  }
+  .d-crumb:hover { background: var(--surface-hover); color: var(--ink); }
+  .d-crumb.here { color: var(--ink); font-weight: 500; cursor: default; }
+  .d-crumb.here:hover { background: transparent; }
+  .d-crumbs .sep { color: var(--ink-4); padding: 0 1px; }
+  .d-back {
+    width: 28px; height: 28px;
+    border: none; background: transparent;
+    border-radius: 5px;
+    color: var(--ink-3);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .d-back:hover { background: var(--surface-hover); color: var(--ink); }
+  .d-back svg { width: 14px; height: 14px; stroke-width: 1.8; }
+
+  .d-head-r { display: flex; align-items: center; gap: 6px; }
+
+  .d-body { flex: 1; overflow: auto; padding: 28px 32px 60px; }
+
+  .d-title { font-size: 19px; font-weight: 600; letter-spacing: -0.018em; margin: 0 0 4px; }
+  .d-sub { font-size: 13px; color: var(--ink-3); margin: 0 0 22px; line-height: 1.55; }
+
+  .qp-hero {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 24px; align-items: flex-start;
+    margin-bottom: 22px;
+  }
+  .qp-hero-l { min-width: 0; }
+  .qp-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-3);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .qp-hero-eyebrow .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4); }
+  .qp-hero h2 {
+    font-size: 24px; font-weight: 600;
+    letter-spacing: -0.024em;
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  .qp-hero-desc {
+    font-size: 13.5px; color: var(--ink-2);
+    margin: 0; line-height: 1.55; max-width: 60ch;
+  }
+  .qp-hero-pct { text-align: right; flex-shrink: 0; }
+  .qp-hero-pct-v {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, var(--ok) 0%, var(--ok-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 4px;
+  }
+  .qp-hero-pct-v.partial {
+    background: linear-gradient(180deg, var(--warn) 0%, var(--warn-deep) 100%);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .qp-hero-pct-v.low {
+    background: linear-gradient(180deg, var(--ink-3) 0%, var(--ink-2) 100%);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .qp-hero-pct-l {
+    font-size: 11px; color: var(--ink-3);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  .qp-toolbar {
+    position: sticky;
+    top: 53px;
+    z-index: 4;
+    background: rgba(251, 251, 250, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    margin: 0 -32px;
+    padding: 12px 32px;
+    border-top: 0.5px solid var(--line);
+    border-bottom: 0.5px solid var(--line);
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+  .qp-toolbar-status {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px;
+    color: var(--ink-3);
+    line-height: 1.4;
+  }
+  .qp-toolbar-status .status-text { color: var(--ink-3); }
+  .qp-toolbar-status .status-text b { color: var(--ink); font-weight: 500; }
+  .qp-toolbar-status .status-text b.warn { color: var(--warn-deep); }
+  .qp-toolbar-status .status-text b.ok { color: var(--ok-deep); }
+  .qp-toolbar-status .status-text b.magic { color: var(--magic-deep); }
+  .qp-toolbar-status .sep { color: var(--ink-4); }
+
+  .qp-stats-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 4px;
+  }
+  .qp-stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .qp-stat-chip b {
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .qp-stat-chip.ok b { color: var(--ok-deep); }
+  .qp-stat-chip.warn b { color: var(--warn-deep); }
+  .qp-stat-chip.magic b { color: var(--magic-deep); }
+  .qp-stat-chip .glyph {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .qp-stat-chip.warn .glyph { background: var(--warn); }
+  .qp-stat-chip.magic .glyph { background: var(--magic); }
+  .qp-stat-chip-divider { width: 0.5px; height: 12px; background: var(--line-2); }
+
+  .qp-toolbar-actions { display: flex; align-items: center; gap: 6px; }
+
+  .qp-progress-thin {
+    height: 2px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border: 0.5px solid var(--line);
+  }
+  .qp-progress-thin > i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--ok), var(--ok-deep));
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-request-all {
+    color: var(--magic-deep);
+    background: var(--surface);
+    border-color: rgba(91, 63, 204, 0.18);
+  }
+  .btn-request-all:hover {
+    background: var(--magic-soft);
+    border-color: rgba(91, 63, 204, 0.32);
+    color: var(--magic-deep);
+  }
+  .btn-request-all svg { color: var(--magic); }
+
+  .qp-bulk {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px 10px 14px;
+    background: var(--magic-soft);
+    border: 0.5px solid rgba(91,63,204,0.18);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    gap: 12px;
+    box-shadow: 0 1px 0 rgba(91,63,204,0.04);
+  }
+  .qp-bulk-l { display: flex; align-items: center; gap: 10px; }
+  .qp-bulk-icon {
+    width: 24px; height: 24px;
+    border-radius: 5px;
+    background: var(--magic);
+    color: #fff;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(91,63,204,0.3);
+  }
+  .qp-bulk-icon svg { width: 11px; height: 11px; stroke-width: 2; }
+  .qp-bulk-text { font-size: 13px; color: var(--magic-deep); line-height: 1.3; }
+  .qp-bulk-text b { font-weight: 600; }
+  .qp-bulk-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .qp-bulk-btn {
+    padding: 5px 11px;
+    background: var(--magic); color: #fff;
+    border: none; border-radius: 5px;
+    font-size: 12px; font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 1px 2px rgba(91,63,204,0.2);
+  }
+  .qp-bulk-btn:hover { background: var(--magic-deep); }
+  .qp-bulk-btn.ghost {
+    background: transparent; color: var(--magic-deep);
+    border: 0.5px solid rgba(91,63,204,0.25);
+    box-shadow: none;
+  }
+  .qp-bulk-btn.ghost:hover { background: rgba(255,255,255,0.5); }
+
+  .qp-table-wrap {
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .qp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .qp-table thead th {
+    background: var(--surface-2);
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 0.5px solid var(--line);
+    white-space: nowrap;
+  }
+  .qp-table thead th.col-status { width: 36px; padding-left: 16px; padding-right: 8px; }
+  .qp-table thead th.col-mapping { width: 220px; }
+  .qp-table thead th.col-type { width: 110px; }
+
+  .qp-row {
+    border-bottom: 0.5px solid var(--line);
+    cursor: pointer;
+    transition: background 0.1s;
+    position: relative;
+  }
+  .qp-row:last-of-type { border-bottom: none; }
+  .qp-row:hover { background: var(--surface-alt); }
+  .qp-row.editing { background: var(--surface-alt); }
+
+  .qp-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: transparent;
+    transition: background 0.16s, opacity 0.16s;
+  }
+  .qp-row.flagged::before { background: var(--warn); opacity: 1; }
+  .qp-row.requested::before { background: var(--magic); opacity: 1; }
+  .qp-row.editing::before { background: var(--ink); opacity: 1; }
+
+  .qp-row td {
+    padding: 14px 16px;
+    vertical-align: top;
+  }
+  .qp-row td.col-status {
+    text-align: center;
+    padding: 18px 8px 14px 16px;
+  }
+  .qp-status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    display: inline-block;
+  }
+  .qp-row.empty .qp-status-dot { background: var(--ink-4); }
+  .qp-row.flagged .qp-status-dot {
+    background: var(--warn);
+    box-shadow: 0 0 0 2px rgba(176,115,0,0.15);
+  }
+  .qp-row.requested .qp-status-dot {
+    background: var(--magic);
+    box-shadow: 0 0 0 2px rgba(91,63,204,0.15);
+  }
+
+  .qp-question {
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 13.5px;
+    letter-spacing: -0.008em;
+    line-height: 1.4;
+  }
+  .qp-q-meta {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .qp-q-meta .req-required { color: var(--ink-2); font-weight: 500; }
+  .qp-q-meta .req-optional { color: var(--ink-4); }
+  .qp-q-meta .meta-sep { color: var(--ink-5); }
+
+  .qp-mapping-pill {
+    display: inline-block;
+    padding: 4px 9px;
+    background: var(--magic-soft);
+    border: 0.5px solid rgba(91,63,204,0.18);
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--magic-deep);
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1.2;
+    box-shadow: 0 1px 0 rgba(91,63,204,0.04);
+  }
+  .qp-type-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: 5px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1.2;
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02);
+  }
+
+  .qp-edit-row td {
+    padding: 0 0 16px 0;
+    background: var(--surface-alt);
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .qp-edit-inline {
+    padding: 14px 16px 0 32px;
+  }
+
+  .qp-mode {
+    display: inline-flex;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: 6px;
+    padding: 2px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02);
+  }
+  .qp-mode-btn {
+    height: 24px; padding: 0 10px;
+    font-size: 12px; font-weight: 500;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: var(--ink-3);
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+    letter-spacing: -0.005em;
+  }
+  .qp-mode-btn svg { width: 11px; height: 11px; stroke-width: 1.8; }
+  .qp-mode-btn:hover { color: var(--ink-2); }
+  .qp-mode-btn.active {
+    background: var(--ink); color: #fff;
+    box-shadow: 0 1px 2px rgba(10,10,8,0.16);
+  }
+  .qp-mode-btn.active svg { color: #fff; }
+
+  .qp-flag-line {
+    display: flex; align-items: flex-start; gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--warn-deep);
+    line-height: 1.5;
+  }
+  .qp-flag-av {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--warn);
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 8.5px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .qp-flag-line b { font-weight: 600; color: var(--warn-deep); }
+
+  .qp-prompt {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .qp-edit-input {
+    width: 100%;
+    max-width: 540px;
+    padding: 8px 12px;
+    border: 0.5px solid var(--line-2);
+    border-radius: 6px;
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    transition: border-color 0.12s, box-shadow 0.12s;
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02) inset;
+  }
+  .qp-edit-input:focus { outline: none; border-color: var(--blue); box-shadow: var(--ring); }
+  textarea.qp-edit-input { min-height: 64px; resize: vertical; line-height: 1.55; }
+
+  .qp-request-line {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .qp-request-line svg {
+    width: 14px; height: 14px;
+    color: var(--ink-3);
+    flex-shrink: 0;
+    stroke-width: 1.6;
+  }
+
+  .qp-edit-actions {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .qp-edit-actions .hint {
+    font-size: 11px; color: var(--ink-3);
+    margin-right: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .qp-edit-actions .btn { height: 28px; font-size: 12px; padding: 0 11px; }
+
+  .btn-magic-fill {
+    background: var(--magic); border-color: var(--magic); color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 1px 2px rgba(91,63,204,0.2);
+  }
+  .btn-magic-fill:hover { background: var(--magic-deep); border-color: var(--magic-deep); color: #fff; }
+
+  .qp-preview-wrap { padding: 0 0 16px; }
+  .qp-preview-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+  }
+  .qp-preview-bar-l {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+  .qp-preview-bar-l b { color: var(--ink); font-weight: 500; }
+
+  .preview-frame {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 0.5px solid var(--line-2);
+    border-radius: 12px;
+    padding: 36px 40px;
+    box-shadow: 0 2px 4px rgba(10,10,8,0.04), 0 12px 32px rgba(10,10,8,0.06);
+  }
+  .preview-eyebrow {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .preview-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 10px;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+  .preview-desc {
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0 0 20px;
+  }
+  .preview-meta {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 0.5px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .preview-meta b { color: var(--ink-2); font-weight: 500; }
+  .preview-meta .sep { color: var(--ink-4); }
+
+  .preview-q { margin-bottom: 22px; }
+  .preview-q-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .preview-q-label {
+    font-size: 14.5px; font-weight: 500;
+    color: var(--ink); margin: 0 0 4px;
+    line-height: 1.4;
+  }
+  .preview-q-required {
+    color: var(--warn);
+    margin-left: 2px;
+  }
+  .preview-q-help {
+    font-size: 12.5px; color: var(--ink-3);
+    margin: 0 0 10px;
+    line-height: 1.5;
+  }
+  .preview-q-value {
+    font-size: 14px;
+    color: var(--ink);
+    padding: 8px 12px;
+    background: var(--surface-alt);
+    border: 0.5px solid var(--line);
+    border-radius: 6px;
+    line-height: 1.5;
+  }
+  .preview-q-value.empty {
+    color: var(--ink-4);
+    font-style: italic;
+    border-style: dashed;
+  }
+  .preview-q-value.requested {
+    background: var(--magic-soft);
+    border-color: rgba(91,63,204,0.18);
+    color: var(--magic-deep);
+    font-style: italic;
+  }
+  .preview-q-value.flagged {
+    background: var(--warn-soft);
+    border-color: rgba(176,115,0,0.18);
+    color: var(--warn-deep);
+    font-style: italic;
+  }
+
+  .preview-foot {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 0.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .pdf-head {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px; margin-bottom: 18px;
+  }
+  .pdf-head h2 {
+    font-size: 19px; font-weight: 600;
+    margin: 0 0 4px;
+    letter-spacing: -0.022em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pdf-success {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; color: var(--ok-deep);
+    background: var(--ok-soft);
+    padding: 2px 8px; border-radius: 999px;
+    font-weight: 500;
+    border: 0.5px solid rgba(31,122,77,0.15);
+  }
+  .pdf-success svg { width: 9px; height: 9px; stroke-width: 2.5; }
+  .pdf-head-sub { font-size: 13px; color: var(--ink-3); margin: 0; }
+
+  .pdf-doc {
+    background: #fff;
+    border: 0.5px solid var(--line-2);
+    border-radius: 8px;
+    padding: 36px 40px;
+    box-shadow: 0 1px 0 rgba(10,10,8,0.02), 0 4px 12px rgba(10,10,8,0.06), 0 24px 48px rgba(10,10,8,0.06);
+    margin: 0 auto 16px;
+    max-width: 720px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .pdf-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-2);
+    margin-bottom: 24px;
+  }
+  .pdf-header-l { display: flex; align-items: center; gap: 10px; }
+  .pdf-logo {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    background: var(--ink); color: #fff;
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .pdf-logo-text { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .pdf-logo-sub { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+  .pdf-header-r { text-align: right; font-size: 10.5px; color: var(--ink-3); line-height: 1.5; }
+  .pdf-header-r b { color: var(--ink); font-weight: 500; font-size: 11px; }
+  .pdf-form-title { text-align: center; margin-bottom: 28px; }
+  .pdf-form-code {
+    font-size: 9.5px; color: var(--ink-3);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .pdf-form-name { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.018em; }
+  .pdf-form-sub { font-size: 11.5px; color: var(--ink-3); margin: 0; }
+  .pdf-section { margin-bottom: 18px; }
+  .pdf-section-h {
+    font-size: 9.5px; color: var(--ink);
+    font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-bottom: 5px;
+    border-bottom: 0.5px solid var(--line-2);
+    margin-bottom: 10px;
+  }
+  .pdf-row {
+    display: grid; grid-template-columns: 160px 1fr;
+    gap: 12px; padding: 5px 0;
+    font-size: 11.5px;
+    border-bottom: 0.5px solid var(--line);
+  }
+  .pdf-row:last-child { border-bottom: none; }
+  .pdf-row-l {
+    color: var(--ink-3); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    font-weight: 500; padding-top: 1px;
+  }
+  .pdf-row-v { color: var(--ink); font-weight: 450; }
+  .pdf-row-v.empty { color: var(--ink-4); font-style: italic; }
+  .pdf-footer {
+    margin-top: 28px; padding-top: 14px;
+    border-top: 0.5px solid var(--line-2);
+    display: flex; justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px; color: var(--ink-3);
+  }
+  .pdf-watermark {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 9.5px; color: var(--magic-deep);
+    background: var(--magic-soft);
+    padding: 3px 7px; border-radius: 999px;
+    font-weight: 500;
+    border: 0.5px solid rgba(91,63,204,0.15);
+  }
+  .pdf-watermark svg { width: 8px; height: 8px; stroke-width: 2.5; }
+  .pdf-actions-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: 8px;
+    gap: 10px; flex-wrap: wrap;
+    max-width: 720px; margin: 0 auto;
+    box-shadow: var(--shadow-card);
+  }
+  .pdf-actions-meta { font-size: 12.5px; color: var(--ink-2); }
+  .pdf-actions-meta b { color: var(--ink); font-weight: 500; }
+  .pdf-actions-buttons { display: flex; gap: 6px; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--ink); color: #fff;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12.5px; font-weight: 500;
+    box-shadow: 0 4px 16px rgba(10,10,8,0.24), 0 1px 0 rgba(255,255,255,0.06) inset;
+    z-index: 100;
+    display: flex; align-items: center; gap: 8px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s cubic-bezier(0.22,0.85,0.18,1);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast svg { width: 12px; height: 12px; stroke-width: 2.5; color: #6FE0A6; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-l">
+    <div class="partner">
+      <span class="firm">Maple Pathway</span>
+      <span class="div"></span>
+      <span>Immigration Consulting · RCIC</span>
+    </div>
+    <div class="crumbs">
+      <span>Clients</span>
+      <span class="sep">/</span>
+      <span class="here" id="crumb-name">Priya Sharma</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="cmd-trigger" id="cmdk-trigger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <span>Search or jump to…</span>
+      <span class="kbd"><span class="kbd-key">⌘</span><span class="kbd-key">K</span></span>
+    </button>
+    <button class="btn btn-ai">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+      Ask AI
+    </button>
+    <button class="btn">Action items <span class="req-badge">3</span></button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="sb-section-h">Family</div>
+      <div class="sb-list" id="family-switcher" role="tablist" aria-label="Family member"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page" id="page">
+      <div class="page-actions">
+        <div class="page-actions-l">
+          <button class="btn btn-generate-root" id="btn-generate-root">
+            <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            Generate document
+            <span class="kbd-mini">G</span>
+          </button>
+          <div class="gen-dd gen-dd-root-dd" id="gen-dd-root"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="d-head">
+    <div style="display:flex; align-items:center; gap: 8px; min-width: 0;">
+      <button class="d-back" id="d-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      <div class="d-crumbs" id="d-crumbs"></div>
+    </div>
+    <div class="d-head-r">
+      <span class="kbd" style="font-size: 10.5px;"><span class="kbd-key">esc</span></span>
+    </div>
+  </div>
+  <div class="d-body" id="d-body"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const page  = document.getElementById('page');
+const scrim = document.getElementById('scrim');
+const drawer = document.getElementById('drawer');
+const dBody = document.getElementById('d-body');
+const dCrumbs = document.getElementById('d-crumbs');
+
+const navStack = [];
+let editingBank = null;
+let editingMode = 'fill';
+let viewMode = 'edit';
+
+const FAMILY = [
+  {
+    id: 'priya',
+    initials: 'PS',
+    name: 'Priya Sharma',
+    role: 'Principal applicant',
+    avClass: 'applicant',
+    heroRole: 'Express Entry · Federal Skilled Worker (FSW)',
+    heroMeta: 'Bengaluru, IN → Toronto, ON',
+  },
+  {
+    id: 'rohan',
+    initials: 'RS',
+    name: 'Rohan Sharma',
+    role: 'Spouse',
+    avClass: 'spouse',
+    heroRole: 'Accompanying spouse · Express Entry',
+    heroMeta: 'Bengaluru, IN → Toronto, ON',
+  },
+  {
+    id: 'aarav',
+    initials: 'AS',
+    name: 'Aarav Sharma',
+    role: 'Dependent child',
+    avClass: 'child',
+    heroRole: 'Dependent child (age 4) · Express Entry',
+    heroMeta: 'Bengaluru, IN → Toronto, ON',
+  },
+];
+let activeMember = FAMILY[0].id;
+
+function renderFamilySwitcher() {
+  const el = document.getElementById('family-switcher');
+  el.innerHTML = FAMILY.map(m => `
+    <button class="fs-tab ${m.id === activeMember ? 'active' : ''}" data-member="${m.id}" role="tab" aria-selected="${m.id === activeMember}">
+      <span class="fs-av ${m.avClass}">${m.initials}</span>
+      <span class="fs-text">
+        <span class="fs-name">${m.name}</span>
+        <span class="fs-role">${m.role}</span>
+      </span>
+    </button>
+  `).join('');
+  el.querySelectorAll('.fs-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeMember = tab.dataset.member;
+      applyMember();
+      renderFamilySwitcher();
+      buildRootDropdown();
+    });
+  });
+}
+
+function applyMember() {
+  const m = FAMILY.find(x => x.id === activeMember);
+  document.getElementById('crumb-name').textContent = m.name;
+}
+
+renderFamilySwitcher();
+
+function navigate(view) { navStack.push(view); render(); }
+function back() {
+  navStack.pop();
+  if (navStack.length === 0) close();
+  else render();
+}
+function close() {
+  navStack.length = 0;
+  drawer.classList.remove('show');
+  scrim.classList.remove('show');
+  page.classList.remove('layered');
+}
+function openDrawer(view) {
+  navStack.length = 0;
+  navStack.push(view);
+  drawer.classList.add('show');
+  scrim.classList.add('show');
+  page.classList.add('layered');
+  render();
+}
+
+function render() {
+  if (navStack.length === 0) return;
+  const view = navStack[navStack.length - 1];
+
+  dCrumbs.innerHTML = view.crumbs.map((c, i) => {
+    const isLast = i === view.crumbs.length - 1;
+    const cls = isLast ? 'd-crumb here' : 'd-crumb';
+    return `<button class="${cls}" data-go="${i}">${c}</button>`
+      + (isLast ? '' : '<span class="sep">/</span>');
+  }).join('');
+  dCrumbs.querySelectorAll('[data-go]').forEach(b => {
+    b.addEventListener('click', () => {
+      const idx = parseInt(b.dataset.go, 10);
+      if (idx === navStack.length - 1) return;
+      while (navStack.length > idx + 1) navStack.pop();
+      render();
+    });
+  });
+
+  dBody.innerHTML = view.body();
+  if (typeof view.afterRender === 'function') view.afterRender();
+}
+
+document.getElementById('d-back').addEventListener('click', back);
+scrim.addEventListener('click', close);
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg> ${msg}`;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+const CLIENT_BANK = {
+  'client.family_name':     { value: 'Sharma', source: 'Passport · OCR', confirmed: true },
+  'client.given_names':     { value: 'Priya', source: 'Passport · OCR', confirmed: true },
+  'client.dob':             { value: '1994-03-14', source: 'Passport · OCR', confirmed: true },
+  'client.sex':             { value: 'Female', source: 'Passport · OCR', confirmed: true },
+  'client.country_of_birth':{ value: 'India', source: 'Passport · OCR', confirmed: true },
+  'client.city_of_birth':   { value: 'Bengaluru', source: 'Intake', confirmed: true },
+  'client.country_of_citizenship': { value: 'India', source: 'Passport · OCR', confirmed: true },
+  'client.uci':             { value: '1234-5678', source: 'IRCC portal', confirmed: true },
+  'client.passport_no':     { value: 'M8765432', source: 'Passport · OCR', confirmed: true },
+  'client.passport_expiry': { value: '2031-08-22', source: 'Passport · OCR', confirmed: true },
+  'client.email':           { value: 'priya.sharma@example.com', source: 'Intake', confirmed: true },
+  'client.phone':           { value: '+91 98765 43210', source: 'Intake', confirmed: true },
+  'client.address_current': { value: '42 MG Road, Indiranagar, Bengaluru, KA 560038, India', source: 'Intake', confirmed: true },
+  'client.address_since':   { value: '2021-08-15', source: 'Intake', confirmed: true },
+  'client.address_prev_1':  { value: '14B Brigade Gardens, Koramangala, Bengaluru, KA 560034, India', source: 'Intake', confirmed: true },
+  'client.address_prev_1_dates': { value: 'Aug 2018 – Aug 2021', source: 'Intake', confirmed: true },
+  'client.address_prev_2':  { value: null, source: null, confirmed: false, flag: 'Sarah flagged: gap between Aug 2018 and earlier IIT Madras hostel address' },
+  'client.marital_status':  { value: 'Married', source: 'Intake', confirmed: true },
+  'spouse.full_name':       { value: 'Rohan Sharma', source: 'Intake', confirmed: true },
+  'spouse.dob':             { value: '1991-07-22', source: 'Marriage cert · OCR', confirmed: true },
+  'spouse.country_citizen': { value: 'India', source: 'Marriage cert · OCR', confirmed: true },
+  'spouse.accompanying':    { value: 'Yes', source: 'Intake', confirmed: true },
+  'children.count':         { value: '1', source: 'Intake', confirmed: true },
+  'children.list':          { value: 'Aarav Sharma · b. 2021-09-03', source: 'Intake', confirmed: true },
+  'client.education_highest':{ value: "Master's degree", source: 'WES ECA', confirmed: true },
+  'client.eca_reference':   { value: 'WES-CA-9847261', source: 'WES ECA', confirmed: true },
+  'client.language_test':   { value: 'IELTS General', source: 'IELTS TRF', confirmed: true },
+  'client.language_listening': { value: '8.5 (CLB 10)', source: 'IELTS TRF', confirmed: true },
+  'client.language_reading':{ value: '8.0 (CLB 9)', source: 'IELTS TRF', confirmed: true },
+  'client.language_writing':{ value: '7.5 (CLB 9)', source: 'IELTS TRF', confirmed: true },
+  'client.language_speaking': { value: '8.0 (CLB 9)', source: 'IELTS TRF', confirmed: true },
+  'client.noc_code':        { value: '21231', source: 'Intake', confirmed: true },
+  'client.occupation':      { value: 'Software engineer (senior)', source: 'Intake', confirmed: true },
+  'client.employer_current':{ value: 'Bengaluru Tech Pvt Ltd', source: 'Employment letter', confirmed: true },
+  'client.employer_since':  { value: '2021-09-01', source: 'Employment letter', confirmed: true },
+  'client.employment_history_10y': { value: null, source: null, confirmed: false, flag: 'Section 9 of IMM 5669 — needs 10-year employment history detail' },
+  'client.memberships':     { value: null, source: null, confirmed: false, flag: 'Confirm IEEE membership and any other professional/social orgs' },
+  'client.govt_positions':  { value: 'No', source: 'Intake', confirmed: true },
+  'client.military_service':{ value: 'No', source: 'Intake', confirmed: true },
+  'client.travel_history':  { value: '3 trips · UAE (2023), Singapore (2022), USA (2019)', source: 'Travel doc', confirmed: true },
+};
+
+const REQUESTED_FIELDS = new Set();
+
+const FORM_LIBRARY = [
+  {
+    id: 'imm0008', code: 'IMM 0008', name: 'Generic Application Form for Canada',
+    desc: 'Principal applicant form — required for every PR application',
+    category: 'Core PR forms',
+    fields: [
+      { question: 'What is your family name (last name) as shown on your passport?', bank: 'client.family_name', type: 'Short answer', required: true },
+      { question: 'What are your given (first and middle) names as shown on your passport?', bank: 'client.given_names', type: 'Short answer', required: false },
+      { question: 'What is your date of birth?', bank: 'client.dob', type: 'Date', required: true },
+      { question: 'What is the sex marker on your current passport or ID?', bank: 'client.sex', type: 'Select', required: true },
+      { question: 'In which country were you born?', bank: 'client.country_of_birth', type: 'Select', required: true },
+      { question: 'In which city or town were you born?', bank: 'client.city_of_birth', type: 'Short answer', required: true },
+      { question: 'What is your country of citizenship?', bank: 'client.country_of_citizenship', type: 'Select', required: true },
+      { question: 'What is your IRCC Unique Client Identifier (UCI)?', bank: 'client.uci', type: 'Short answer', required: false },
+      { question: 'What is your passport number?', bank: 'client.passport_no', type: 'Short answer', required: true },
+      { question: 'When does your passport expire?', bank: 'client.passport_expiry', type: 'Date', required: true },
+      { question: 'What is your current home address?', bank: 'client.address_current', type: 'Long answer', required: true, long: true },
+      { question: 'What is your email address?', bank: 'client.email', type: 'Email', required: true },
+      { question: 'What is your phone number?', bank: 'client.phone', type: 'Phone', required: true },
+      { question: 'What is your current marital status?', bank: 'client.marital_status', type: 'Select', required: true },
+      { question: 'What is your highest level of completed education?', bank: 'client.education_highest', type: 'Select', required: true },
+      { question: 'What is the NOC code for your current occupation?', bank: 'client.noc_code', type: 'Short answer', required: true },
+    ],
+  },
+  {
+    id: 'sched4', code: 'Schedule 4', name: 'Economic Classes — Federal Skilled Worker',
+    desc: 'FSW-specific declarations and selection criteria',
+    category: 'Core PR forms',
+    fields: [
+      { question: 'What is your family name (last name) as shown on your passport?', bank: 'client.family_name', type: 'Short answer', required: true },
+      { question: 'What are your given (first and middle) names as shown on your passport?', bank: 'client.given_names', type: 'Short answer', required: false },
+      { question: 'What is your date of birth?', bank: 'client.dob', type: 'Date', required: true },
+      { question: 'What is the NOC code for your current occupation?', bank: 'client.noc_code', type: 'Short answer', required: true },
+      { question: 'What is your current job title or occupation?', bank: 'client.occupation', type: 'Short answer', required: true },
+      { question: 'Who is your current employer?', bank: 'client.employer_current', type: 'Short answer', required: true },
+      { question: 'When did you start your current job?', bank: 'client.employer_since', type: 'Date', required: true },
+      { question: 'What is your highest level of completed education?', bank: 'client.education_highest', type: 'Select', required: true },
+      { question: 'What is your ECA reference number?', bank: 'client.eca_reference', type: 'Short answer', required: true },
+      { question: 'Which language test did you take?', bank: 'client.language_test', type: 'Select', required: true },
+      { question: 'What was your IELTS Listening score?', bank: 'client.language_listening', type: 'Short answer', required: true },
+      { question: 'What was your IELTS Reading score?', bank: 'client.language_reading', type: 'Short answer', required: true },
+      { question: 'What was your IELTS Writing score?', bank: 'client.language_writing', type: 'Short answer', required: true },
+      { question: 'What was your IELTS Speaking score?', bank: 'client.language_speaking', type: 'Short answer', required: true },
+    ],
+  },
+  {
+    id: 'imm5669', code: 'IMM 5669', name: 'Schedule A — Background / Declaration',
+    desc: '10-year address & employment history, memberships, criminal disclosures',
+    category: 'Core PR forms',
+    fields: [
+      { question: 'What is your family name (last name) as shown on your passport?', bank: 'client.family_name', type: 'Short answer', required: true },
+      { question: 'What are your given (first and middle) names as shown on your passport?', bank: 'client.given_names', type: 'Short answer', required: false },
+      { question: 'What is your date of birth?', bank: 'client.dob', type: 'Date', required: true },
+      { question: 'What is your IRCC Unique Client Identifier (UCI)?', bank: 'client.uci', type: 'Short answer', required: false },
+      { question: 'In which country were you born?', bank: 'client.country_of_birth', type: 'Select', required: true },
+      { question: 'What is your current home address?', bank: 'client.address_current', type: 'Long answer', required: true, long: true },
+      { question: 'When did you move to your current address?', bank: 'client.address_since', type: 'Date', required: true },
+      { question: 'What was your previous address?', bank: 'client.address_prev_1', type: 'Long answer', required: true, long: true },
+      { question: 'What were the dates you lived at your previous address?', bank: 'client.address_prev_1_dates', type: 'Short answer', required: true },
+      { question: 'Where did you live before that (Aug 2015 – Aug 2018)?', bank: 'client.address_prev_2', type: 'Long answer', required: true, long: true, prompt: 'Address you lived at between graduation and your first Bengaluru job. Even short stays count.' },
+      { question: 'List your employment history for the past 10 years.', bank: 'client.employment_history_10y', type: 'Long answer', required: true, long: true, prompt: 'List every job in the past 10 years: employer, position, dates, location.' },
+      { question: 'Describe your international travel history.', bank: 'client.travel_history', type: 'Long answer', required: true, long: true },
+      { question: 'List your memberships in any organizations.', bank: 'client.memberships', type: 'Long answer', required: true, long: true, prompt: 'Professional, social, religious, political, or cultural memberships. Include IEEE, alumni associations, etc.' },
+      { question: 'Have you ever held a government position?', bank: 'client.govt_positions', type: 'Yes / No', required: true },
+      { question: 'Have you ever served in the military?', bank: 'client.military_service', type: 'Yes / No', required: true },
+    ],
+  },
+  {
+    id: 'imm5406', code: 'IMM 5406', name: 'Additional Family Information — Spouse',
+    desc: "Rohan's family information form", category: 'Family forms',
+    fields: [
+      { question: "What is your spouse's full name?", bank: 'spouse.full_name', type: 'Short answer', required: true },
+      { question: "What is your spouse's date of birth?", bank: 'spouse.dob', type: 'Date', required: true },
+      { question: "What is your spouse's country of citizenship?", bank: 'spouse.country_citizen', type: 'Select', required: true },
+      { question: 'Is your spouse accompanying you to Canada?', bank: 'spouse.accompanying', type: 'Yes / No', required: true },
+      { question: 'What is the family name of the principal applicant?', bank: 'client.family_name', type: 'Short answer', required: true },
+      { question: 'What is the date of birth of the principal applicant?', bank: 'client.dob', type: 'Date', required: true },
+      { question: 'What is your marital status?', bank: 'client.marital_status', type: 'Select', required: true },
+    ],
+  },
+  {
+    id: 'imm5707', code: 'IMM 5707', name: 'Family Information — Dependent Child',
+    desc: "Aarav's family information form", category: 'Family forms',
+    fields: [
+      { question: 'List each dependent child with name and date of birth.', bank: 'children.list', type: 'Long answer', required: true, long: true },
+      { question: 'How many children do you have?', bank: 'children.count', type: 'Number', required: true },
+      { question: 'What is the family name of the principal applicant?', bank: 'client.family_name', type: 'Short answer', required: true },
+      { question: 'What is the date of birth of the principal applicant?', bank: 'client.dob', type: 'Date', required: true },
+      { question: "What is your spouse's full name?", bank: 'spouse.full_name', type: 'Short answer', required: true },
+    ],
+  },
+  {
+    id: 'imm5476', code: 'IMM 5476', name: 'Use of a Representative',
+    desc: 'Authorizes Sarah Chen, RCIC R512847 to represent you',
+    category: 'Authorization',
+    fields: [
+      { question: 'What is your family name (last name) as shown on your passport?', bank: 'client.family_name', type: 'Short answer', required: true },
+      { question: 'What are your given (first and middle) names as shown on your passport?', bank: 'client.given_names', type: 'Short answer', required: false },
+      { question: 'What is your date of birth?', bank: 'client.dob', type: 'Date', required: true },
+      { question: 'What is your IRCC Unique Client Identifier (UCI)?', bank: 'client.uci', type: 'Short answer', required: false },
+      { question: 'What is your email address?', bank: 'client.email', type: 'Email', required: true },
+    ],
+  },
+];
+
+function fieldState(f) {
+  const entry = CLIENT_BANK[f.bank];
+  if (REQUESTED_FIELDS.has(f.bank)) return 'requested';
+  if (!entry) return 'empty';
+  if (entry.flag) return 'flagged';
+  if (entry.value !== null && entry.value !== undefined && entry.value !== '' && entry.confirmed) return 'mapped';
+  return 'empty';
+}
+
+function computeReadiness(form) {
+  const total = form.fields.length;
+  let mapped = 0, missing = 0, flagged = 0, requested = 0;
+  form.fields.forEach(f => {
+    const s = fieldState(f);
+    if (s === 'mapped') mapped++;
+    else if (s === 'flagged') flagged++;
+    else if (s === 'requested') requested++;
+    else missing++;
+  });
+  return { total, mapped, missing, flagged, requested, pct: Math.round((mapped / total) * 100) };
+}
+
+function viewQuestionnaire(formId) {
+  const form = FORM_LIBRARY.find(f => f.id === formId);
+  return {
+    crumbs: ['Generate', form.code],
+    body: () => {
+      const r = computeReadiness(form);
+      const cls = r.pct >= 80 ? '' : r.pct >= 50 ? 'partial' : 'low';
+      const requestedCount = REQUESTED_FIELDS.size;
+      const missingTotal = r.missing + r.flagged;
+      const canGenerate = missingTotal === 0;
+
+      const statusText = canGenerate
+        ? r.requested > 0
+          ? `<b class="ok">All required fields filled</b> <span class="sep">·</span> <b class="magic">${r.requested}</b> requested from client`
+          : `<b class="ok">All ${r.total} fields ready</b> <span class="sep">·</span> generate the PDF`
+        : `<b class="warn">${missingTotal}</b> field${missingTotal === 1 ? '' : 's'} need input${r.requested > 0 ? ` <span class="sep">·</span> <b class="magic">${r.requested}</b> requested` : ''}`;
+
+      const bulkBar = requestedCount > 0 ? `
+        <div class="qp-bulk">
+          <div class="qp-bulk-l">
+            <div class="qp-bulk-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </div>
+            <div class="qp-bulk-text">
+              <b>${requestedCount} field${requestedCount === 1 ? '' : 's'}</b> queued to send as a smart intake
+            </div>
+          </div>
+          <div class="qp-bulk-actions">
+            <button class="qp-bulk-btn ghost" id="btn-cancel-requests">Clear</button>
+            <button class="qp-bulk-btn" id="btn-send-requests">Send intake</button>
+          </div>
+        </div>
+      ` : '';
+
+      const toolbar = `
+        <div class="qp-toolbar">
+          <div class="qp-toolbar-status">
+            <span class="status-text">${statusText}</span>
+            <div class="qp-stats-inline">
+              <span class="qp-stat-chip ok"><span class="glyph"></span><b>${r.mapped}</b> mapped</span>
+              <span class="qp-stat-chip-divider"></span>
+              <span class="qp-stat-chip ${missingTotal > 0 ? 'warn' : ''}">${missingTotal > 0 ? '<span class="glyph"></span>' : ''}<b>${missingTotal}</b> need input</span>
+              ${r.requested > 0 ? `
+                <span class="qp-stat-chip-divider"></span>
+                <span class="qp-stat-chip magic"><span class="glyph"></span><b>${r.requested}</b> requested</span>
+              ` : ''}
+            </div>
+          </div>
+          <div class="qp-toolbar-actions">
+            ${missingTotal > 0 ? `
+              <button class="btn btn-request-all" id="btn-request-all">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                Request all ${missingTotal} from client
+              </button>
+            ` : ''}
+            <button class="btn" id="btn-toggle-preview">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              ${viewMode === 'edit' ? 'Preview' : 'Back to edit'}
+            </button>
+            <button class="btn btn-primary" id="btn-generate-pdf" ${canGenerate ? '' : 'disabled'}>
+              Generate PDF
+              <span class="kbd" style="background: rgba(255,255,255,0.12); border-color: transparent; color: rgba(255,255,255,0.75); margin-left: 4px;"><span class="kbd-key">⌘</span><span class="kbd-key">↵</span></span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const heroAndProgress = `
+        <div class="qp-hero">
+          <div class="qp-hero-l">
+            <div class="qp-hero-eyebrow">${form.code} <span class="dot"></span> ${form.category}</div>
+            <h2>${form.name}</h2>
+            <p class="qp-hero-desc">${form.desc}</p>
+          </div>
+          <div class="qp-hero-pct">
+            <div class="qp-hero-pct-v ${cls}">${r.pct}<span style="font-size: 22px; font-weight: 500;">%</span></div>
+            <div class="qp-hero-pct-l">Mapping coverage</div>
+          </div>
+        </div>
+      `;
+
+      const mainContent = viewMode === 'preview'
+        ? renderPreviewContent(form)
+        : renderTableContent(form);
+
+      const progressThin = `<div class="qp-progress-thin"><i style="width: ${r.pct}%;"></i></div>`;
+
+      return heroAndProgress + toolbar + progressThin + bulkBar + mainContent;
+    },
+    afterRender: () => wireQuestionnaire(form),
+  };
+}
+
+function renderTableContent(form) {
+  const rows = form.fields.map(f => renderTableRow(f)).join('');
+  return `
+    <div class="qp-table-wrap">
+      <table class="qp-table">
+        <thead>
+          <tr>
+            <th class="col-status"></th>
+            <th>Question</th>
+            <th class="col-mapping">Mapping</th>
+            <th class="col-type">Type</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderPreviewContent(form) {
+  const r = computeReadiness(form);
+  const today = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  const member = FAMILY.find(m => m.id === activeMember);
+
+  const previewBar = `
+    <div class="qp-preview-bar">
+      <div class="qp-preview-bar-l">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:13px;height:13px;color:var(--ink-3);stroke-width:1.6;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Preview as it will appear · <b>${r.mapped}/${r.total}</b> fields populated</span>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button class="btn" id="btn-open-tab">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
+          Open in new tab
+        </button>
+      </div>
+    </div>
+  `;
+
+  const fieldRows = form.fields.map((f, i) => {
+    const entry = CLIENT_BANK[f.bank];
+    const state = fieldState(f);
+    let value, valueCls;
+    if (state === 'mapped') {
+      value = entry.value;
+      valueCls = '';
+    } else if (state === 'flagged') {
+      value = `Flagged for review — ${entry.flag}`;
+      valueCls = 'flagged';
+    } else if (state === 'requested') {
+      value = 'Requested from client — pending response';
+      valueCls = 'requested';
+    } else {
+      value = 'Empty — not yet collected';
+      valueCls = 'empty';
+    }
+
+    return `
+      <div class="preview-q">
+        <div class="preview-q-num">
+          <span>${escapeHtml(f.bank)}</span>
+        </div>
+        <div class="preview-q-label">${escapeHtml(f.question)}${f.required ? '<span class="preview-q-required">*</span>' : ''}</div>
+        ${f.prompt ? `<div class="preview-q-help">${escapeHtml(f.prompt)}</div>` : ''}
+        <div class="preview-q-value ${valueCls}">${escapeHtml(String(value))}</div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    ${previewBar}
+    <div class="qp-preview-wrap">
+      <div class="preview-frame">
+        <div class="preview-eyebrow">${form.code} · ${form.category}</div>
+        <h1 class="preview-title">${form.name}</h1>
+        <p class="preview-desc">${form.desc}</p>
+        <div class="preview-meta">
+          <span>File <b>MP-2026-0418</b></span>
+          <span class="sep">·</span>
+          <span>${member.name}</span>
+          <span class="sep">·</span>
+          <span>Generated ${today}</span>
+        </div>
+
+        ${fieldRows}
+
+        <div class="preview-foot">
+          <span><b>${r.mapped}</b> of <b>${r.total}</b> fields complete · ${r.pct}%</span>
+          <span style="font-size: 11px;">Maple Pathway · Sarah Chen, RCIC R512847</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTableRow(f) {
+  const state = fieldState(f);
+  const isEditing = editingBank === f.bank;
+  const reqCls = f.required ? 'req-required' : 'req-optional';
+  const reqLabel = f.required ? 'Required' : 'Optional';
+  const editRow = isEditing ? renderEditRow(f) : '';
+
+  return `
+    <tr class="qp-row ${state} ${isEditing ? 'editing' : ''}" data-bank="${f.bank}" data-action="toggle">
+      <td class="col-status">
+        <span class="qp-status-dot"></span>
+      </td>
+      <td>
+        <div class="qp-question">${escapeHtml(f.question)}</div>
+        <div class="qp-q-meta">
+          <span class="${reqCls}">${reqLabel}</span>
+        </div>
+      </td>
+      <td>
+        <span class="qp-mapping-pill">${escapeHtml(f.bank)}</span>
+      </td>
+      <td>
+        <span class="qp-type-pill">${f.type}</span>
+      </td>
+    </tr>
+    ${editRow}
+  `;
+}
+
+function renderEditRow(f) {
+  const state = fieldState(f);
+  const entry = CLIENT_BANK[f.bank];
+  const inputValue = state === 'mapped' ? entry.value : '';
+  const inputType = f.long ? 'textarea' : 'input';
+
+  if (editingMode == null || editingMode === undefined) {
+    editingMode = state === 'requested' ? 'request' : 'fill';
+  }
+
+  const flagNote = state === 'flagged' ? `
+    <div class="qp-flag-line">
+      <div class="qp-flag-av">SC</div>
+      <div><b>Sarah —</b> ${escapeHtml(entry.flag)}</div>
+    </div>
+  ` : '';
+
+  const promptHtml = f.prompt ? `<div class="qp-prompt">${escapeHtml(f.prompt)}</div>` : '';
+
+  const inputHtml = inputType === 'textarea'
+    ? `<textarea class="qp-edit-input" placeholder="Type the answer here…" autofocus>${escapeHtml(inputValue || '')}</textarea>`
+    : `<input class="qp-edit-input" placeholder="Type the answer here…" value="${escapeHtml(inputValue || '')}" autofocus />`;
+
+  const requestActionLabel = REQUESTED_FIELDS.has(f.bank) ? 'Cancel request' : 'Request from client';
+
+  return `
+    <tr class="qp-edit-row">
+      <td colspan="4">
+        <div class="qp-edit-inline">
+          ${flagNote}
+          ${promptHtml}
+
+          <div class="qp-mode" data-bank="${f.bank}">
+            <button class="qp-mode-btn ${editingMode === 'fill' ? 'active' : ''}" data-mode="fill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Fill now
+            </button>
+            <button class="qp-mode-btn ${editingMode === 'request' ? 'active' : ''}" data-mode="request">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+              Request from client
+            </button>
+          </div>
+
+          ${editingMode === 'fill' ? `
+            ${inputHtml}
+            <div class="qp-edit-actions">
+              <span class="hint"><span class="kbd"><span class="kbd-key">⌘</span><span class="kbd-key">↵</span></span> to save</span>
+              <button class="btn btn-ghost" data-action="cancel-edit">Cancel</button>
+              <button class="btn btn-primary" data-action="save" data-bank="${f.bank}">Save</button>
+            </div>
+          ` : `
+            <div class="qp-request-line">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+              <span>This question gets added to the client's next intake. Their answer will populate this field automatically.</span>
+            </div>
+            <div class="qp-edit-actions">
+              <span class="hint"></span>
+              <button class="btn btn-ghost" data-action="cancel-edit">Cancel</button>
+              <button class="btn btn-magic-fill" data-action="request" data-bank="${f.bank}">${requestActionLabel}</button>
+            </div>
+          `}
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+function wireQuestionnaire(form) {
+  document.querySelectorAll('.qp-mode-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      editingMode = btn.dataset.mode;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.qp-row').forEach(row => {
+    row.addEventListener('click', (e) => {
+      const bank = row.dataset.bank;
+      if (editingBank === bank) {
+        editingBank = null;
+      } else {
+        editingBank = bank;
+        const f = form.fields.find(x => x.bank === bank);
+        const state = fieldState(f);
+        editingMode = state === 'requested' ? 'request' : 'fill';
+      }
+      render();
+    });
+  });
+
+  document.querySelectorAll('.qp-edit-row').forEach(r => {
+    r.addEventListener('click', (e) => e.stopPropagation());
+  });
+
+  document.querySelectorAll('[data-action="cancel-edit"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      editingBank = null;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-action="save"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      doSave(btn.dataset.bank);
+    });
+  });
+
+  document.querySelectorAll('.qp-edit-input').forEach(input => {
+    input.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault();
+        const bank = input.closest('.qp-edit-inline').querySelector('[data-action="save"]')?.dataset.bank;
+        if (bank) doSave(bank);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-action="request"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const bank = btn.dataset.bank;
+      if (REQUESTED_FIELDS.has(bank)) {
+        REQUESTED_FIELDS.delete(bank);
+        showToast('Request cancelled');
+      } else {
+        REQUESTED_FIELDS.add(bank);
+        showToast('Added to client intake');
+      }
+      editingBank = null;
+      render();
+    });
+  });
+
+  const sendBtn = document.getElementById('btn-send-requests');
+  if (sendBtn) {
+    sendBtn.addEventListener('click', () => {
+      const count = REQUESTED_FIELDS.size;
+      REQUESTED_FIELDS.clear();
+      editingBank = null;
+      showToast(`Smart intake sent · ${count} question${count === 1 ? '' : 's'}`);
+      render();
+    });
+  }
+  const cancelReqBtn = document.getElementById('btn-cancel-requests');
+  if (cancelReqBtn) {
+    cancelReqBtn.addEventListener('click', () => {
+      REQUESTED_FIELDS.clear();
+      editingBank = null;
+      showToast('Cleared client requests');
+      render();
+    });
+  }
+
+  const requestAllBtn = document.getElementById('btn-request-all');
+  if (requestAllBtn) {
+    requestAllBtn.addEventListener('click', () => {
+      let count = 0;
+      form.fields.forEach(f => {
+        const state = fieldState(f);
+        if (state === 'empty' || state === 'flagged') {
+          REQUESTED_FIELDS.add(f.bank);
+          count++;
+        }
+      });
+      editingBank = null;
+      showToast(`Queued ${count} field${count === 1 ? '' : 's'} to request`);
+      render();
+    });
+  }
+
+  const previewBtn = document.getElementById('btn-toggle-preview');
+  if (previewBtn) {
+    previewBtn.addEventListener('click', () => {
+      viewMode = viewMode === 'edit' ? 'preview' : 'edit';
+      editingBank = null;
+      render();
+    });
+  }
+
+  const openTabBtn = document.getElementById('btn-open-tab');
+  if (openTabBtn) {
+    openTabBtn.addEventListener('click', () => {
+      openPreviewInNewTab(form);
+    });
+  }
+
+  const genBtn = document.getElementById('btn-generate-pdf');
+  if (genBtn && !genBtn.disabled) {
+    genBtn.addEventListener('click', () => {
+      editingBank = null;
+      navigate(viewPdfPreview(form.id));
+    });
+  }
+}
+
+function doSave(bank) {
+  const input = document.querySelector(`.qp-edit-inline .qp-edit-input`);
+  if (!input) return;
+  const val = input.value.trim();
+  if (!val) { input.focus(); return; }
+  CLIENT_BANK[bank] = { value: val, source: 'Operator', confirmed: true };
+  REQUESTED_FIELDS.delete(bank);
+  editingBank = null;
+  showToast('Saved to client bank');
+  render();
+}
+
+function openPreviewInNewTab(form) {
+  const r = computeReadiness(form);
+  const today = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  const member = FAMILY.find(m => m.id === activeMember);
+
+  const fieldRows = form.fields.map((f, i) => {
+    const entry = CLIENT_BANK[f.bank];
+    const state = fieldState(f);
+    let value, valueCls;
+    if (state === 'mapped') { value = entry.value; valueCls = ''; }
+    else if (state === 'flagged') { value = `Flagged for review — ${entry.flag}`; valueCls = 'flagged'; }
+    else if (state === 'requested') { value = 'Requested from client — pending'; valueCls = 'requested'; }
+    else { value = 'Empty — not yet collected'; valueCls = 'empty'; }
+
+    return `
+      <div class="preview-q">
+        <div class="preview-q-num">
+          <span>${escapeHtml(f.bank)}</span>
+        </div>
+        <div class="preview-q-label">${escapeHtml(f.question)}${f.required ? '<span class="preview-q-required">*</span>' : ''}</div>
+        ${f.prompt ? `<div class="preview-q-help">${escapeHtml(f.prompt)}</div>` : ''}
+        <div class="preview-q-value ${valueCls}">${escapeHtml(String(value))}</div>
+      </div>
+    `;
+  }).join('');
+
+  const html = `<!DOCTYPE html>
+<html><head>
+<title>${form.code} — ${form.name}</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; background: #FBFBFA; color: #0A0A08; margin: 0; padding: 40px 20px; font-size: 13px; line-height: 1.5; letter-spacing: -0.005em; }
+  .frame { max-width: 720px; margin: 0 auto; background: #FFFFFF; border: 0.5px solid rgba(10,10,8,0.10); border-radius: 12px; padding: 48px 56px; box-shadow: 0 2px 4px rgba(10,10,8,0.04), 0 12px 32px rgba(10,10,8,0.06); }
+  .eyebrow { font-size: 10.5px; color: #6E6C64; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 500; margin: 0 0 10px; line-height: 1.25; letter-spacing: -0.018em; }
+  .desc { font-size: 14px; color: #2A2925; line-height: 1.6; margin: 0 0 20px; }
+  .meta { display: flex; align-items: center; gap: 10px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 0.5px solid rgba(10,10,8,0.06); font-size: 12px; color: #6E6C64; }
+  .meta b { color: #2A2925; font-weight: 500; }
+  .sep { color: #A6A39B; }
+  .preview-q { margin-bottom: 22px; }
+  .preview-q-num { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #6E6C64; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+  .preview-q-label { font-size: 14.5px; font-weight: 500; color: #0A0A08; margin: 0 0 4px; line-height: 1.4; }
+  .preview-q-required { color: #B07300; margin-left: 2px; }
+  .preview-q-help { font-size: 12.5px; color: #6E6C64; margin: 0 0 10px; line-height: 1.5; }
+  .preview-q-value { font-size: 14px; color: #0A0A08; padding: 8px 12px; background: #F7F6F3; border: 0.5px solid rgba(10,10,8,0.06); border-radius: 6px; line-height: 1.5; }
+  .preview-q-value.empty { color: #A6A39B; font-style: italic; border-style: dashed; }
+  .preview-q-value.requested { background: #F2EEFC; border-color: rgba(91,63,204,0.18); color: #4A30B0; font-style: italic; }
+  .preview-q-value.flagged { background: #FBF3DF; border-color: rgba(176,115,0,0.18); color: #8A5A00; font-style: italic; }
+  .foot { margin-top: 32px; padding-top: 18px; border-top: 0.5px solid rgba(10,10,8,0.06); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #6E6C64; }
+  .foot b { color: #0A0A08; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="eyebrow">${form.code} · ${form.category}</div>
+  <h1>${form.name}</h1>
+  <p class="desc">${form.desc}</p>
+  <div class="meta">
+    <span>File <b>MP-2026-0418</b></span>
+    <span class="sep">·</span>
+    <span>${member.name}</span>
+    <span class="sep">·</span>
+    <span>Generated ${today}</span>
+  </div>
+  ${fieldRows}
+  <div class="foot">
+    <span><b>${r.mapped}</b> of <b>${r.total}</b> fields complete · ${r.pct}%</span>
+    <span style="font-size: 11px;">Maple Pathway · Sarah Chen, RCIC R512847</span>
+  </div>
+</div>
+</body>
+</html>`;
+
+  const win = window.open('', '_blank');
+  if (win) {
+    win.document.write(html);
+    win.document.close();
+  }
+}
+
+function viewPdfPreview(formId) {
+  const form = FORM_LIBRARY.find(f => f.id === formId);
+  return {
+    crumbs: ['Generate', form.code, 'PDF'],
+    body: () => {
+      const r = computeReadiness(form);
+      const today = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+      const member = FAMILY.find(m => m.id === activeMember);
+      const renderField = (f) => {
+        const entry = CLIENT_BANK[f.bank];
+        const filled = entry && entry.value && entry.confirmed && !entry.flag;
+        const label = f.bank.replace(/^client\./, '').replace(/^spouse\./, 'spouse ').replace(/^children\./, 'children ').replace(/_/g, ' ');
+        return `
+          <div class="pdf-row">
+            <div class="pdf-row-l">${escapeHtml(label)}</div>
+            <div class="pdf-row-v ${filled ? '' : 'empty'}">${filled ? escapeHtml(String(entry.value)) : '— blank —'}</div>
+          </div>
+        `;
+      };
+      const half = Math.ceil(form.fields.length / 2);
+      const sec1 = form.fields.slice(0, half);
+      const sec2 = form.fields.slice(half);
+
+      return `
+        <div class="pdf-head">
+          <div>
+            <h2>
+              ${form.code} generated
+              <span class="pdf-success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 7"/></svg>
+                Ready
+              </span>
+            </h2>
+            <p class="pdf-head-sub">${r.mapped} fields populated · ${r.missing + r.flagged + r.requested > 0 ? `${r.missing + r.flagged + r.requested} blank` : 'all fields filled'}</p>
+          </div>
+        </div>
+
+        <div class="pdf-doc">
+          <div class="pdf-header">
+            <div class="pdf-header-l">
+              <div class="pdf-logo">M</div>
+              <div>
+                <div class="pdf-logo-text">Maple Pathway</div>
+                <div class="pdf-logo-sub">Immigration Consulting · RCIC R512847</div>
+              </div>
+            </div>
+            <div class="pdf-header-r">
+              <b>File MP-2026-0418</b><br>
+              ${member.name}<br>
+              Generated ${today}
+            </div>
+          </div>
+
+          <div class="pdf-form-title">
+            <div class="pdf-form-code">${form.code}</div>
+            <h1 class="pdf-form-name">${form.name}</h1>
+            <p class="pdf-form-sub">${form.desc}</p>
+          </div>
+
+          <div class="pdf-section">
+            <div class="pdf-section-h">Section 1 · Applicant information</div>
+            ${sec1.map(renderField).join('')}
+          </div>
+
+          ${sec2.length > 0 ? `
+            <div class="pdf-section">
+              <div class="pdf-section-h">Section 2 · Additional details</div>
+              ${sec2.map(renderField).join('')}
+            </div>
+          ` : ''}
+
+          <div class="pdf-footer">
+            <div>Maple Pathway · Prepared by Sarah Chen, RCIC</div>
+            <span class="pdf-watermark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
+              AI-assisted draft
+            </span>
+          </div>
+        </div>
+
+        <div class="pdf-actions-bar">
+          <div class="pdf-actions-meta">
+            <b>${form.code}</b> · ${r.mapped}/${r.total} fields · <b>${r.pct}% complete</b>
+          </div>
+          <div class="pdf-actions-buttons">
+            <button class="btn btn-ghost">Print</button>
+            <button class="btn">Download PDF</button>
+            <button class="btn btn-primary">Send to Sarah for review</button>
+          </div>
+        </div>
+      `;
+    },
+  };
+}
+
+function buildRootDropdown(filter = '') {
+  const dd = document.getElementById('gen-dd-root');
+  if (!dd) return;
+
+  const cats = {};
+  FORM_LIBRARY.forEach(f => {
+    if (filter && !(`${f.code} ${f.name}`.toLowerCase().includes(filter.toLowerCase()))) return;
+    if (!cats[f.category]) cats[f.category] = [];
+    cats[f.category].push(f);
+  });
+
+  let html = `
+    <div class="gen-dd-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="gen-dd-root-input" placeholder="Search forms…" autocomplete="off" />
+    </div>
+  `;
+  Object.keys(cats).forEach((c) => {
+    html += `<div class="gen-dd-cat">${c}</div>`;
+    cats[c].forEach(form => {
+      const r = computeReadiness(form);
+      const pctCls = r.pct >= 80 ? '' : r.pct >= 50 ? 'partial' : 'low';
+      html += `
+        <button class="gen-dd-item" data-form="${form.id}">
+          <div class="gen-dd-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <div class="gen-dd-text">
+            <div class="gen-dd-code">${form.code}</div>
+            <div class="gen-dd-name">${form.name}</div>
+          </div>
+          <div class="gen-dd-pct ${pctCls}">${r.pct}%</div>
+        </button>
+      `;
+    });
+  });
+  if (Object.keys(cats).length === 0) {
+    html += `<div style="padding: 24px; text-align: center; color: var(--ink-3); font-size: 12.5px;">No forms match "${escapeHtml(filter)}"</div>`;
+  }
+  dd.innerHTML = html;
+
+  const input = document.getElementById('gen-dd-root-input');
+  if (input) {
+    input.addEventListener('input', (e) => buildRootDropdown(e.target.value));
+    if (filter) input.value = filter;
+  }
+  dd.querySelectorAll('.gen-dd-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dd.classList.remove('show');
+      editingBank = null;
+      viewMode = 'edit';
+      openDrawer(viewQuestionnaire(item.dataset.form));
+    });
+  });
+}
+
+const rootGenBtn = document.getElementById('btn-generate-root');
+const rootGenDd  = document.getElementById('gen-dd-root');
+if (rootGenBtn && rootGenDd) {
+  buildRootDropdown();
+
+  rootGenBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    rootGenDd.classList.toggle('show');
+    if (rootGenDd.classList.contains('show')) {
+      setTimeout(() => document.getElementById('gen-dd-root-input')?.focus(), 50);
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!rootGenDd.contains(e.target) && e.target !== rootGenBtn && !rootGenBtn.contains(e.target)) {
+      rootGenDd.classList.remove('show');
+    }
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (drawer.classList.contains('show')) back();
+    if (rootGenDd && rootGenDd.classList.contains('show')) rootGenDd.classList.remove('show');
+  }
+  if (e.key === 'g' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (drawer.classList.contains('show')) return;
+    e.preventDefault();
+    if (rootGenBtn) rootGenBtn.click();
+  }
+});
+</script>
+
+</body>
+</html>

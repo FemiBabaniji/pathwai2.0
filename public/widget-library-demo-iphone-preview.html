@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting to iPhone Preview</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3efe7;
+        --panel: rgba(255, 252, 246, 0.92);
+        --muted: #6f675c;
+        --text: #181714;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(214, 201, 185, 0.45), transparent 28%),
+          linear-gradient(180deg, #f8f4ed 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .card {
+        width: min(100%, 720px);
+        display: grid;
+        gap: 16px;
+        padding: 24px;
+        border: 1px solid rgba(24, 23, 20, 0.08);
+        border-radius: 28px;
+        background: var(--panel);
+        box-shadow: 0 24px 60px rgba(24, 23, 20, 0.08);
+        backdrop-filter: blur(18px);
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 32px;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      a {
+        color: inherit;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="eyebrow">Live mobile preview</div>
+      <h1>Redirecting to the working iPhone preview</h1>
+      <p>
+        This file path now forwards to the same-origin widget preview so the live composition route can render correctly.
+      </p>
+      <p>
+        If the redirect does not happen automatically, open
+        <a id="target-link" href="http://lvh.me:3000/widget-library-demo/iphone?src=%2Fwidget-library-demo%3Ftab%3Dcomposition%26view%3Dtop">
+          http://lvh.me:3000/widget-library-demo/iphone?src=%2Fwidget-library-demo%3Ftab%3Dcomposition%26view%3Dtop
+        </a>
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const src = params.get("src") || "/widget-library-demo?tab=composition&view=top";
+        const target = new URL("http://lvh.me:3000/widget-library-demo/iphone");
+        target.searchParams.set("src", src);
+
+        const targetLink = document.getElementById("target-link");
+        if (targetLink) {
+          targetLink.setAttribute("href", target.toString());
+          targetLink.textContent = target.toString();
+        }
+
+        window.location.replace(target.toString());
+      })();
+    </script>
+  </body>
+</html>
