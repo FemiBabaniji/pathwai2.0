@@ -406,7 +406,7 @@ function projectProposalForViewer(args: {
   proposal: AcceleratorRecordProposal;
   viewer: ResolvedAcceleratorPortfolioViewer;
   redactions: PortfolioViewerRedaction[];
-}) {
+}): AcceleratorRecordProposal | null {
   const allowedFieldPaths = args.proposal.proposedFieldPaths.filter((fieldPath) => {
     const rule = resolvePortfolioCanonicalFieldPolicyRule(fieldPath);
     const allowed = canViewerAccessRule({ viewer: args.viewer, rule });

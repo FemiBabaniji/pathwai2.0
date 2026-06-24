@@ -42,6 +42,7 @@ The core paths exist and are wired, but the repo still needs hardening before ex
 
    ```bash
    npm run handoff:verify
+   npm run handoff:typecheck
    npm run handoff:smoke
    ```
 
@@ -129,6 +130,7 @@ AI and integration-assisted features:
 
 - README, `HANDOFF.md`, and architecture docs stay current.
 - `npm run handoff:verify` passes.
+- `npm run handoff:typecheck` passes.
 - `npm run handoff:smoke` passes.
 - `npm run typecheck` passes.
 - `npm run lint` passes.

@@ -48,6 +48,7 @@ const dirtyEntries = gitStatusLines
 const nodeVersion = run("node", ["--version"]);
 const packageJson = readJson("package.json");
 const handoffVerify = run("npm", ["run", "handoff:verify"]);
+const handoffTypecheck = run("npm", ["run", "handoff:typecheck"]);
 const handoffSmoke = run("npm", ["run", "handoff:smoke"]);
 
 const requiredDocs = [
@@ -105,6 +106,7 @@ const lines = [
   "## Current Green Gate",
   "",
   `- \`npm run handoff:verify\`: ${handoffVerify.ok ? "pass" : "fail"}`,
+  `- \`npm run handoff:typecheck\`: ${handoffTypecheck.ok ? "pass" : "fail"}`,
   `- \`npm run handoff:smoke\`: ${handoffSmoke.ok ? "pass" : "fail"}`,
   "",
   "## Promotion Gates",

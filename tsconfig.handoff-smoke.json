@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": false,
+    "incremental": false,
+    "noEmit": true,
+    "types": ["node", "vitest/globals"]
+  },
+  "include": [
+    "next-env.d.ts",
+    "tests/helpers/supabase.ts",
+    "tests/unit/accelerator-tenant-preset-registry.test.ts",
+    "tests/unit/bfn-tenant-config.test.ts",
+    "tests/unit/accelerator-client-portal-publish-guards.test.ts",
+    "tests/unit/accelerator-temporal-worker-contracts.test.ts"
+  ]
+}

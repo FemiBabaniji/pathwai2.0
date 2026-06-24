@@ -55,7 +55,11 @@ function releaseAndRuntimeMethods(state: InMemoryControlState) {
     recordReleaseGraphBinding: (binding: AcceleratorReleaseGraphBinding) => {
       state.releaseBindings.set(binding.releaseGraph.releaseId, binding);
       upsertLineageEvent(state, buildLineageEvent({
-        scope: binding.releaseGraph,
+        scope: {
+          tenantId: binding.releaseGraph.tenantId,
+          portalId: binding.releaseGraph.portalId ?? "portal:unbound",
+          releaseId: binding.releaseGraph.releaseId,
+        },
         source: "release",
         summary: `Release graph bound with ${binding.releaseGraph.nodes.length} nodes.`,
         childLatch: binding.releaseGraph.releaseGraphId,
