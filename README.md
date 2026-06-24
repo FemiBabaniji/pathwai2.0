@@ -1,62 +1,86 @@
-# CoArray
+# Pathwai Handoff
 
-CoArray is a private product preview for consulting teams that want live engagement visibility.
+Pathwai Handoff is a standalone project snapshot for continuing the accelerator/BFN product work without needing the original CoArray workspace. It contains the Superadmin solution builder, Temporal-backed portal-app provisioning, primitive runtime surfaces, BFN directory experience, Supabase migrations, and a focused test suite for the accelerator platform.
 
-## Development
+## What This Repo Can Demo
 
-Install dependencies and start the Turbopack dev server:
+- Superadmin solution creation at `/admin/accelerator/solutions`
+- Superadmin primitive inspection and execution surfaces at `/admin/accelerator/primitives`
+- BFN tenant workspace and directory routes such as `/bfn-uoft/directory`
+- Temporal-backed publish flow for generated portal/network apps
+- BFN demo founder seed data and directory quality tooling
+- Local Docker composition for Next.js, Temporal, Temporal UI, and the accelerator Temporal worker
+
+## First Run
 
 ```bash
-npm install
+npm ci
+cp .env.example .env.local
+npm run handoff:verify
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the app.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Docker
+The default `.env.example` keeps `USE_SUPABASE=false`, which is enough for static/runtime import checks and many UI surfaces. Database-backed publish, tenant, and directory flows require Supabase credentials and migrations.
 
-Local Docker development uses `compose.yml` and runs the Next.js dev server inside a container with live file watching enabled.
+## Temporal Local Runtime
 
-1. Copy the example env file:
-
-```bash
-cp .env.example .env
-```
-
-2. Start the app:
+Start the app and Temporal services:
 
 ```bash
 docker compose up --build
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000).
-
-Useful commands:
+Start the Temporal worker profile:
 
 ```bash
-docker compose down
-docker compose logs -f app
-docker compose exec app sh
+docker compose --profile workers up --build temporal-worker
 ```
 
-The compose setup bind-mounts the repo into the container and keeps `node_modules` in a Docker volume so host and container dependencies do not conflict.
+Useful URLs:
 
-For a production-style local image:
+- App: [http://localhost:3000](http://localhost:3000)
+- Temporal UI: [http://localhost:8233](http://localhost:8233)
+
+The worker uses `TEMPORAL_TASK_QUEUE=accelerator-primitives` and stores generated portal-app artifacts in `ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR`.
+
+## Validation
+
+Run the handoff structural verifier first:
 
 ```bash
-docker build --target runner -t coarray:local .
-docker run --rm -p 3000:3000 --env-file .env coarray:local
+npm run handoff:verify
 ```
 
-## Scripts
+Then run the normal quality gates:
 
-- `npm run dev` starts Next.js in development mode with Turbopack.
-- `npm run dev:turbo` starts the same Turbopack dev server explicitly.
-- `npm run dev:webpack` starts the webpack dev server as a fallback.
-- `npm run build` builds the production bundle.
-- `npm run start` runs the production server.
-- `npm run lint` runs ESLint.
-- `npm run test` runs the Vitest suite.
-- `npm run jobs:process` runs the background job processor locally against your configured Supabase project.
-- `npm run cron:configure:db` configures the database-native `/api/cron/process-jobs` scheduler. See [docs/PROCESS_JOBS_DB_CRON_SETUP.md](/Users/femiade/CoArray/docs/PROCESS_JOBS_DB_CRON_SETUP.md).
-- `npm run simulate:bfn-tenant-intake-webhook` posts a local Airtable tenant intake webhook. See [docs/BFN_AIRTABLE_TENANT_INTAKE.md](/Users/femiade/CoArray/docs/BFN_AIRTABLE_TENANT_INTAKE.md).
+```bash
+npm run typecheck
+npm run lint
+npm run test:accelerator:platform
+npm run test:temporal:worker
+```
+
+At the current handoff point, `npm run handoff:verify` is expected to pass. Full typecheck/lint/test gates are tracked as promotion gates in [docs/KNOWN_LIMITATIONS.md](./docs/KNOWN_LIMITATIONS.md) until the extracted snapshot errors are cleaned up.
+
+For a full local app smoke, use:
+
+```bash
+npm run smoke:local-dev
+```
+
+## Important Files
+
+- [HANDOFF.md](./HANDOFF.md): first document for the next developer
+- [ARCHITECTURE.md](./ARCHITECTURE.md): system map for the handoff scope
+- [docs/HANDOFF_DEMO_SCRIPT.md](./docs/HANDOFF_DEMO_SCRIPT.md): demo walkthrough
+- [docs/NEXT_DEVELOPER_MAP.md](./docs/NEXT_DEVELOPER_MAP.md): file ownership and where to start
+- [docs/KNOWN_LIMITATIONS.md](./docs/KNOWN_LIMITATIONS.md): current gaps and dependencies
+- [compose.yml](./compose.yml): local app plus Temporal services
+
+## GitHub Repository
+
+Standalone repo: [FemiBabaniji/pathwai-handoff](https://github.com/FemiBabaniji/pathwai-handoff)
+
+This repo intentionally excludes generated Python dependency folders and large temporary immigration form artifacts from the original snapshot. Those are not required for the Pathwai accelerator/BFN handoff path.

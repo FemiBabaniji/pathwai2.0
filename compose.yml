@@ -3,7 +3,7 @@ services:
     build:
       context: .
       target: dev
-    container_name: coarray-app
+    container_name: pathwai-handoff-app
     depends_on:
       - temporal
     ports:
@@ -28,18 +28,18 @@ services:
       TEMPORAL_ADDRESS: ${TEMPORAL_ADDRESS:-temporal:7233}
       TEMPORAL_NAMESPACE: ${TEMPORAL_NAMESPACE:-default}
       TEMPORAL_TASK_QUEUE: ${TEMPORAL_TASK_QUEUE:-accelerator-primitives}
-      ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR: ${ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR:-/var/lib/coarray/portal-app-artifacts}
+      ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR: ${ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR:-/var/lib/pathwai/portal-app-artifacts}
     volumes:
       - .:/app
       - node_modules:/app/node_modules
       - next_cache:/app/.next
-      - portal_app_artifacts:/var/lib/coarray/portal-app-artifacts
+      - portal_app_artifacts:/var/lib/pathwai/portal-app-artifacts
     stdin_open: true
     tty: true
 
   temporal-db:
     image: postgres:16-alpine
-    container_name: coarray-temporal-db
+    container_name: pathwai-handoff-temporal-db
     environment:
       POSTGRES_DB: temporal
       POSTGRES_USER: temporal
@@ -56,7 +56,7 @@ services:
 
   temporal:
     image: temporalio/auto-setup:${TEMPORAL_VERSION:-1.25.2}
-    container_name: coarray-temporal
+    container_name: pathwai-handoff-temporal
     depends_on:
       temporal-db:
         condition: service_healthy
@@ -72,7 +72,7 @@ services:
 
   temporal-ui:
     image: temporalio/ui:${TEMPORAL_UI_VERSION:-2.31.2}
-    container_name: coarray-temporal-ui
+    container_name: pathwai-handoff-temporal-ui
     depends_on:
       - temporal
     environment:
@@ -85,7 +85,7 @@ services:
     build:
       context: .
       target: temporal-worker
-    container_name: coarray-temporal-worker
+    container_name: pathwai-handoff-temporal-worker
     profiles:
       - workers
     depends_on:
@@ -97,11 +97,11 @@ services:
       TEMPORAL_NAMESPACE: ${TEMPORAL_NAMESPACE:-default}
       TEMPORAL_TASK_QUEUE: ${TEMPORAL_TASK_QUEUE:-accelerator-primitives}
       TEMPORAL_WORKER_IDENTITY: ${TEMPORAL_WORKER_IDENTITY:-accelerator-temporal-worker-compose}
-      ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR: ${ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR:-/var/lib/coarray/portal-app-artifacts}
+      ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR: ${ACCELERATOR_PORTAL_APP_OBJECT_STORE_DIR:-/var/lib/pathwai/portal-app-artifacts}
       NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
     volumes:
-      - portal_app_artifacts:/var/lib/coarray/portal-app-artifacts
+      - portal_app_artifacts:/var/lib/pathwai/portal-app-artifacts
 
 volumes:
   node_modules:

@@ -1,0 +1,24 @@
+name: Handoff CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  handoff:
+    name: Handoff verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run handoff:verify
+      - name: Promotion gate notice
+        run: |
+          echo "Full typecheck, lint, accelerator platform tests, and Temporal worker tests are documented promotion gates."
+          echo "They are intentionally not enforced in the first standalone handoff workflow until extracted-snapshot cleanup is complete."
