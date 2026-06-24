@@ -125,7 +125,7 @@ AI and integration-assisted features:
 - Generated temp dependency folders from the source snapshot were intentionally excluded from the standalone repo.
 - GitHub workflow files are included now; if pushes fail with workflow-scope errors, use SSH or a token with workflow permissions.
 - Full-repo `npm run typecheck` is currently not green after extraction. Treat this as a promotion blocker, not as a blocker to understanding the handoff scope. The first cleanup tranche should either fix the extracted snapshot errors or narrow legacy tests/configuration so the handoff target has a meaningful green gate.
-- `npm audit --audit-level=high` currently reports high/critical dependency advisories. Do not promote this repo beyond internal handoff until dependency remediation is planned.
+- `npm audit --audit-level=high` is green after package-lock remediation. Plain `npm audit` still reports low/moderate advisories, including a `next`/`postcss` path whose npm-suggested fix is breaking.
 
 ## Definition Of Done For 9/10 Handoff
 

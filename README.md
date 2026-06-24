@@ -514,11 +514,11 @@ This repo is ready for an internal developer to continue the Pathwai/BFN handoff
 
 - Full-repo typecheck currently fails after extraction.
 - Full-repo lint currently fails after extraction.
-- Dependency audit currently reports high/critical advisories.
+- High/critical dependency audit is green after package-lock remediation; low/moderate audit advisories remain for review.
 - Supabase-backed flows need credentials, migrated schema, and seeded tenant state.
 - Temporal publish must be verified with the worker and database running together.
 
-The intended path to 9/10 readiness is to keep `handoff:verify` green while cleaning up typecheck, lint, accelerator platform tests, Temporal worker tests, and audit findings.
+The intended path to 9/10 readiness is to keep the focused handoff quality gates green while cleaning up full-repo typecheck, full lint, accelerator platform tests, full Temporal worker tests, and remaining low/moderate audit findings.
 
 ## GitHub
 
