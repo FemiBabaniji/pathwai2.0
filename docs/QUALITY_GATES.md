@@ -7,6 +7,8 @@ This document defines how the repo moves from extracted snapshot to production-a
 | Gate | Purpose | Current Role |
 | --- | --- | --- |
 | `npm run handoff:verify` | Confirms the handoff package has the expected docs, scripts, env keys, and critical source files. | Required green gate. |
+| `npm run handoff:smoke` | Runs focused BFN preset/config, signed publish guard, tenant preset, and Temporal worker contract tests. | Required green gate. |
+| `npm run handoff:quality` | Runs required handoff verification plus the focused smoke suite. | Required green gate. |
 | `npm run handoff:status` | Writes `docs/HANDOFF_STATUS.md` with current repo and validation status. | Required after meaningful handoff changes. |
 | `npm run typecheck` | Full TypeScript correctness across app, tests, scripts, and product families. | Promotion gate. |
 | `npm run lint` | Next.js, TypeScript, import boundary, and maintainability linting. | Promotion gate. |
@@ -25,11 +27,12 @@ These are not substitutes for tests, but they make the project easier to own:
 
 ## Current Policy
 
-The standalone repository must keep `handoff:verify` green on every push. Full typecheck, lint, test, and audit gates are not yet enforced in CI because the extracted snapshot has known failures. Those failures are documented in `docs/KNOWN_LIMITATIONS.md`.
+The standalone repository must keep `handoff:verify` and `handoff:smoke` green on every push. Full typecheck, lint, broad accelerator platform tests, full Temporal worker tests, and audit gates are not yet enforced in CI because the extracted snapshot has known failures. Those failures are documented in `docs/KNOWN_LIMITATIONS.md`.
 
 The repo reaches a 9/10 handoff quality bar when:
 
 - `handoff:verify` is green.
+- `handoff:smoke` is green.
 - `handoff:status` has been refreshed on the current commit.
 - `typecheck` is green.
 - `lint` is green or warnings are explicitly waived.

@@ -18,7 +18,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run handoff:verify
+      - run: npm run handoff:smoke
       - name: Promotion gate notice
         run: |
-          echo "Full typecheck, lint, accelerator platform tests, and Temporal worker tests are documented promotion gates."
+          echo "handoff:smoke runs focused BFN, Superadmin publish-guard, tenant-preset, and Temporal worker contract tests."
+          echo "Full typecheck, lint, accelerator platform tests, and full Temporal worker tests are documented promotion gates."
           echo "They are intentionally not enforced in the first standalone handoff workflow until extracted-snapshot cleanup is complete."

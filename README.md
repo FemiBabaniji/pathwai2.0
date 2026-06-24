@@ -479,6 +479,7 @@ Start with the handoff structural gate:
 
 ```bash
 npm run handoff:verify
+npm run handoff:smoke
 ```
 
 Promotion gates:
@@ -491,7 +492,7 @@ npm run test:temporal:worker
 npm audit --audit-level=high
 ```
 
-At this handoff point, `npm run handoff:verify` is expected to pass. Full typecheck, lint, tests, and audit are intentionally documented as promotion gates because the extracted snapshot still has known cross-product issues. See [docs/KNOWN_LIMITATIONS.md](./docs/KNOWN_LIMITATIONS.md).
+At this handoff point, `npm run handoff:verify` and `npm run handoff:smoke` are expected to pass. Full typecheck, lint, broad tests, and audit are intentionally documented as promotion gates because the extracted snapshot still has known cross-product issues. See [docs/KNOWN_LIMITATIONS.md](./docs/KNOWN_LIMITATIONS.md).
 
 ## Handoff Documentation
 

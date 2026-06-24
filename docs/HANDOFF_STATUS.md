@@ -1,11 +1,11 @@
 # Handoff Status
 
-Generated: 2026-06-24T20:12:19.227Z
+Generated: 2026-06-24T20:38:34.378Z
 
 ## Snapshot
 
 - Package: `pathwai-handoff@0.1.0`
-- Commit: `d23772f`
+- Commit: `a0275f5`
 - Node: `v20.16.0`
 - Branch: `## main...origin/main [ahead 1]`
 - Dirty entries at generation: 0
@@ -36,6 +36,7 @@ Generated: 2026-06-24T20:12:19.227Z
 ## Current Green Gate
 
 - `npm run handoff:verify`: pass
+- `npm run handoff:smoke`: pass
 
 ## Promotion Gates
 

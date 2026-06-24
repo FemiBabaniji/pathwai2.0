@@ -49,6 +49,7 @@ const requiredPackageScripts = [
   "lint",
   "typecheck",
   "handoff:verify",
+  "handoff:smoke",
   "handoff:status",
   "worker:temporal:accelerator",
   "worker:temporal:accelerator:dev",

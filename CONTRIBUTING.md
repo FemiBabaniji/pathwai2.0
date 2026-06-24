@@ -16,6 +16,7 @@ This repository is a handoff package for the Pathwai accelerator/BFN Superadmin 
 nvm use
 npm ci
 npm run handoff:verify
+npm run handoff:smoke
 npm run handoff:status
 ```
 
@@ -44,6 +45,7 @@ Always run:
 
 ```bash
 npm run handoff:verify
+npm run handoff:smoke
 ```
 
 When touching app/runtime code, also run the narrowest relevant gate:

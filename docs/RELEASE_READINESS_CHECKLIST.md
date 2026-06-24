@@ -14,10 +14,12 @@ Use this checklist before claiming the handoff is ready for a new developer, dem
 
 ```bash
 npm run handoff:verify
+npm run handoff:smoke
 npm run handoff:status
 ```
 
 - [ ] `handoff:verify` passes.
+- [ ] `handoff:smoke` passes.
 - [ ] `docs/HANDOFF_STATUS.md` is refreshed after meaningful changes.
 - [ ] Any new blocker is recorded in `docs/KNOWN_LIMITATIONS.md`.
 
@@ -94,4 +96,3 @@ When promoting, record:
 - Supabase/Temporal/provider requirements used;
 - known accepted risks;
 - owner for the next remediation tranche.
-
