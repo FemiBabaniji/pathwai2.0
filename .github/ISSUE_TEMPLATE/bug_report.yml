@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a reproducible issue in the Pathwai handoff project.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when behavior is broken or a documented command no longer matches reality.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - Superadmin solution builder
+        - Temporal worker/provisioning
+        - Primitive runtime
+        - BFN directory/workspace
+        - Setup or environment
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction Steps
+      placeholder: |
+        1. Run ...
+        2. Open ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paste command output, screenshots, logs, or route/API details.
+      render: shell
+  - type: checkboxes
+    id: runtime
+    attributes:
+      label: Runtime Requirements
+      options:
+        - label: Reproduces without Supabase
+        - label: Requires Supabase
+        - label: Requires Temporal server
+        - label: Requires Temporal worker
+        - label: Requires external provider credentials
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands Already Run
+      placeholder: |
+        npm run handoff:verify
+        npm run typecheck
+

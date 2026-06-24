@@ -501,7 +501,9 @@ Read these in order:
 2. [ARCHITECTURE.md](./ARCHITECTURE.md): map of Superadmin, Temporal, primitive, BFN, and data layers.
 3. [docs/HANDOFF_DEMO_SCRIPT.md](./docs/HANDOFF_DEMO_SCRIPT.md): reproducible demo path for the next developer.
 4. [docs/NEXT_DEVELOPER_MAP.md](./docs/NEXT_DEVELOPER_MAP.md): which folders to touch first and which product families to avoid.
-5. [docs/KNOWN_LIMITATIONS.md](./docs/KNOWN_LIMITATIONS.md): current blockers, validation log, and dependency/security notes.
+5. [docs/QUALITY_GATES.md](./docs/QUALITY_GATES.md): required green gate, promotion gates, and ownership gates.
+6. [docs/RELEASE_READINESS_CHECKLIST.md](./docs/RELEASE_READINESS_CHECKLIST.md): release-candidate checklist for Superadmin, Temporal, primitives, BFN, and handoff evidence.
+7. [docs/KNOWN_LIMITATIONS.md](./docs/KNOWN_LIMITATIONS.md): current blockers, validation log, and dependency/security notes.
 
 ## Current Readiness
 

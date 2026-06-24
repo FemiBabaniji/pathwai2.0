@@ -67,6 +67,21 @@ Every PR should include:
 - Any known failing gate that remains
 - Whether Supabase, Temporal, or external providers were required
 
+Use `.github/PULL_REQUEST_TEMPLATE.md` for every pull request. It intentionally asks for handoff impact, commands run, promotion-gate status, runtime dependencies, and remaining risk.
+
+## Issue Shape
+
+Use the GitHub issue templates instead of free-form issues when possible:
+
+- `.github/ISSUE_TEMPLATE/bug_report.yml` for reproducible broken behavior.
+- `.github/ISSUE_TEMPLATE/readiness_gap.yml` for work that moves code quality, component quality, operational readiness, or handoff readiness toward the 9/10 bar.
+
+Before opening a readiness issue, identify the evidence that proves the gap exists and the evidence that would prove it is resolved. This keeps the project from collecting vague cleanup work that nobody can finish.
+
+## Release Readiness
+
+Use `docs/RELEASE_READINESS_CHECKLIST.md` before claiming a release candidate or handoff milestone is ready. The checklist covers repository hygiene, required gates, Superadmin app creation, Temporal/primitive runtime, BFN, and handoff evidence.
+
 ## What Not To Do
 
 - Do not remove tests just to make a broad command pass.

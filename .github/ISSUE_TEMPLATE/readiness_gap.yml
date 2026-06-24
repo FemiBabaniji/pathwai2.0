@@ -1,0 +1,50 @@
+name: Readiness Gap
+description: Track work needed to move the repo closer to a 9/10 handoff.
+title: "[Readiness]: "
+labels:
+  - readiness
+body:
+  - type: dropdown
+    id: rating-area
+    attributes:
+      label: Rating Area
+      options:
+        - Code quality
+        - Component quality
+        - Operational readiness
+        - Handoff readiness
+        - Security/dependency posture
+        - Developer experience
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Gap
+      description: What prevents this project from feeling clean, ownable, or production-adjacent?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Current Evidence
+      description: Link files, commands, failing checks, docs, or runtime behavior that prove the gap exists.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition Of Done
+      description: What evidence would prove this gap is resolved?
+      placeholder: |
+        - Command passes:
+        - File updated:
+        - Runtime flow verified:
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Any known constraints, dependencies, or sequencing.
+

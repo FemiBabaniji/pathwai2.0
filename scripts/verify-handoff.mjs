@@ -16,12 +16,16 @@ const requiredPaths = [
   "docs/NEXT_DEVELOPER_MAP.md",
   "docs/KNOWN_LIMITATIONS.md",
   "docs/QUALITY_GATES.md",
+  "docs/RELEASE_READINESS_CHECKLIST.md",
   ".env.example",
   "compose.yml",
   "Dockerfile",
   "package.json",
   "package-lock.json",
   ".nvmrc",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+  ".github/ISSUE_TEMPLATE/bug_report.yml",
+  ".github/ISSUE_TEMPLATE/readiness_gap.yml",
   ".github/workflows/handoff-ci.yml",
   "src/app/admin/accelerator/solutions/page.tsx",
   "src/app/admin/accelerator/primitives/page.tsx",
@@ -154,7 +158,7 @@ if (exists("compose.yml")) {
   }
 }
 
-for (const docPath of ["HANDOFF.md", "ARCHITECTURE.md", "CONTRIBUTING.md", "docs/HANDOFF_DEMO_SCRIPT.md", "docs/QUALITY_GATES.md"]) {
+for (const docPath of ["HANDOFF.md", "ARCHITECTURE.md", "CONTRIBUTING.md", "docs/HANDOFF_DEMO_SCRIPT.md", "docs/QUALITY_GATES.md", "docs/RELEASE_READINESS_CHECKLIST.md"]) {
   if (!exists(docPath)) continue;
   const doc = readFile(docPath);
   for (const phrase of ["Temporal", "Superadmin", "BFN"]) {

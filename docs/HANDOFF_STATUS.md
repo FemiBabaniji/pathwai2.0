@@ -1,11 +1,11 @@
 # Handoff Status
 
-Generated: 2026-06-24T19:40:41.818Z
+Generated: 2026-06-24T20:12:19.227Z
 
 ## Snapshot
 
 - Package: `pathwai-handoff@0.1.0`
-- Commit: `2915585`
+- Commit: `d23772f`
 - Node: `v20.16.0`
 - Branch: `## main...origin/main [ahead 1]`
 - Dirty entries at generation: 0
@@ -22,7 +22,16 @@ Generated: 2026-06-24T19:40:41.818Z
 | `docs/HANDOFF_ENVIRONMENT.md` | present |
 | `docs/NEXT_DEVELOPER_MAP.md` | present |
 | `docs/QUALITY_GATES.md` | present |
+| `docs/RELEASE_READINESS_CHECKLIST.md` | present |
 | `docs/KNOWN_LIMITATIONS.md` | present |
+
+## Ownership Artifacts
+
+| Artifact | Status |
+| --- | --- |
+| `.github/PULL_REQUEST_TEMPLATE.md` | present |
+| `.github/ISSUE_TEMPLATE/bug_report.yml` | present |
+| `.github/ISSUE_TEMPLATE/readiness_gap.yml` | present |
 
 ## Current Green Gate
 

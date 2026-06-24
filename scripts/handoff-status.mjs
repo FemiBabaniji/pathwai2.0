@@ -58,7 +58,14 @@ const requiredDocs = [
   "docs/HANDOFF_ENVIRONMENT.md",
   "docs/NEXT_DEVELOPER_MAP.md",
   "docs/QUALITY_GATES.md",
+  "docs/RELEASE_READINESS_CHECKLIST.md",
   "docs/KNOWN_LIMITATIONS.md",
+];
+
+const ownershipArtifacts = [
+  ".github/PULL_REQUEST_TEMPLATE.md",
+  ".github/ISSUE_TEMPLATE/bug_report.yml",
+  ".github/ISSUE_TEMPLATE/readiness_gap.yml",
 ];
 
 const promotionGates = [
@@ -87,6 +94,12 @@ const lines = [
   "| Document | Status |",
   "| --- | --- |",
   ...requiredDocs.map((doc) => `| \`${doc}\` | ${fileExists(doc) ? "present" : "missing"} |`),
+  "",
+  "## Ownership Artifacts",
+  "",
+  "| Artifact | Status |",
+  "| --- | --- |",
+  ...ownershipArtifacts.map((artifact) => `| \`${artifact}\` | ${fileExists(artifact) ? "present" : "missing"} |`),
   "",
   "## Current Green Gate",
   "",
