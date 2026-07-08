@@ -51,9 +51,86 @@ describe("generated portal community entry", () => {
       userLabel: "Member One",
     }));
 
-    expect(html).toContain("Projection awaiting display fields");
-    expect(html).toContain("No display fields have been produced");
+    expect(html).toContain("Member canvas");
+    expect(html).toContain("Profile");
+    expect(html).toContain("Documents");
+    expect(html).toContain("Readiness");
+    expect(html).toContain("Requests");
+    expect(html).toContain("Your profile details will collect here");
+    expect(html).toContain("Getting started");
+    expect(html).not.toContain("Projection awaiting display fields");
+    expect(html).not.toContain("source events");
+    expect(html).not.toContain("primitive");
     expect(html).not.toContain("Your workspace is ready");
     expect(html).not.toContain("Synced projection ready");
+  });
+
+  it("renders logged-in members into a simple module canvas", () => {
+    const html = renderToStaticMarkup(createElement(GeneratedPortalRuntimeView, {
+      portalApp: {
+        memberSetup: { sourceIntake: null },
+      } as never,
+      runtimeState: {
+        capturedCount: 1,
+        fields: {
+          company: "Northstar Labs",
+          displayName: "Ari Founder",
+          oneLiner: "AI workflow tooling for operators",
+        },
+        objectEventCount: 1,
+        projectedWidgets: [{
+          fields: {
+            company: "Northstar Labs",
+            oneLiner: "AI workflow tooling for operators",
+          },
+          outputRef: "widget_projection://founder_snapshot/source_evt_1",
+          projection: {
+            channel: "object_projection.widget",
+            objectId: "managed_object_1",
+            outputRef: "widget_projection://founder_snapshot/source_evt_1",
+            projectionId: "projection_1",
+            sourceEventId: "source_evt_1",
+            status: "succeeded",
+          },
+          requirement: {
+            consumesObjectFields: ["company", "oneLiner"],
+            runtimeKind: "profile_module",
+            widgetId: "founder_snapshot",
+          },
+        }],
+        projections: [{
+          channel: "object_projection.widget",
+          objectId: "managed_object_1",
+          outputRef: "widget_projection://founder_snapshot/source_evt_1",
+          projectionId: "projection_1",
+          sourceEventId: "source_evt_1",
+          status: "succeeded",
+        }],
+        requiredCount: 1,
+        request: null,
+        sourceEvents: [{
+          normalizedPayload: {
+            company: "Northstar Labs",
+            oneLiner: "AI workflow tooling for operators",
+          },
+          sourceEventId: "source_evt_1",
+        }],
+        status: "ready",
+        submission: null,
+      } as never,
+      userLabel: "ari@example.com",
+    }));
+
+    expect(html).toContain("Member canvas");
+    expect(html).toContain("Ari Founder");
+    expect(html).toContain("Founder Snapshot");
+    expect(html).toContain("Northstar Labs");
+    expect(html).toContain("Open");
+    expect(html).toContain("Up to date");
+    expect(html).toContain("Review or update");
+    expect(html).not.toContain("Run module");
+    expect(html).not.toContain("Primitive input context");
+    expect(html).not.toContain("managedObjectId");
+    expect(html).not.toContain("managed_object_1");
   });
 });
