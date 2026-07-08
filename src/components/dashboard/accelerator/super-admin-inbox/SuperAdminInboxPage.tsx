@@ -160,7 +160,6 @@ function Header({
           <div className="flex flex-wrap items-center gap-2 pb-1.5">
             <HeaderChip label={`${itemCount} item${itemCount === 1 ? "" : "s"}`} />
             <HeaderChip label={selectedItem ? selectedItem.automationStage.replaceAll("_", " ") : "empty"} />
-            <HeaderChip label="90-day handoff" />
           </div>
         </div>
         <p className="coarray-type-body mt-4 max-w-3xl">
